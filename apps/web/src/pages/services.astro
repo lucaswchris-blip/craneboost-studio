@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Button from '../components/ui/Button.astro';
+import PricingSection from '../components/sections/PricingSection.astro';
+import {
+  getPricingPackages,
+  getPricingSettings,
+  getServices,
+  getSiteSettings,
+} from '../lib/sanity';
+
+const [settings, services, pricingPackages, pricingSettings] = await Promise.all([
+  getSiteSettings(),
+  getServices(),
+  getPricingPackages(),
+  getPricingSettings(),
+]);
+
+const activeServices = services.filter((s) => s.published !== false);
+---
+
+<BaseLayout
+  title="Services & Packages"
+  description="Explore CraneBoost creative services and transparent Nigerian Naira social media management packages for startups, entrepreneurs, and growing brands."
+  settings={settings}
+>
+  <!-- Services Hero -->
+  <section class="cb-sky-surface border-b border-[var(--color-border)] py-16 sm:py-20 lg:py-24">
+    <Container as="div">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <Eyebrow>Services & Capabilities</Eyebrow>
+          <h1 class="mt-4 type-h1 text-[var(--color-ink)]">
+            Clear creative direction and reliable social media execution.
+          </h1>
+          <p class="mt-5 type-lead">
+            Whether you need a distinctive brand identity, high-clarity promotional design, motion edits, or monthly social media management, every service is delivered with direct senior oversight.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+          <Button href="#packages" variant="secondary" size="md">
+            View Naira Packages ↓
+          </Button>
+          <Button href="/contact" variant="primary" size="md">
+            Request a Proposal →
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Plain-Language Editorial Breakdown of All 8 Services -->
+  <section class="py-[var(--section-space-md)] bg-white border-b border-[var(--color-border)]">
+    <Container as="div">
+      <div class="max-w-2xl mb-12">
+        <Eyebrow>Core Disciplines</Eyebrow>
+        <h2 class="mt-3 type-h2 text-[var(--color-ink)]">What we do for your brand</h2>
+      </div>
+
+      <div class="divide-y divide-[var(--color-border)] border-t border-b border-[var(--color-border)]">
+        {
+          activeServices.map((service, index) => (
+            <article
+              id={service.slug}
+              class="scroll-mt-28 py-9 sm:py-11 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10"
+              data-reveal
+            >
+              <div class="lg:col-span-4">
+                <div class="flex items-center gap-3">
+                  <span class="font-display text-xs font-bold tracking-[0.14em] text-[var(--color-brand-primary)]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="text-xs font-semibold uppercase tracking-[0.09em] text-[var(--color-ink-subtle)]">
+                    {service.category}
+                  </span>
+                </div>
+                <h3 class="mt-2 font-display text-2xl font-bold tracking-[-0.025em] text-[var(--color-ink)]">
+                  {service.title}
+                </h3>
+              </div>
+
+              <div class="lg:col-span-5">
+                <p class="text-[0.975rem] leading-relaxed text-[var(--color-ink-muted)]">
+                  {service.description}
+                </p>
+                {service.deliverables && service.deliverables.length > 0 && (
+                  <ul class="mt-4 space-y-2">
+                    {service.deliverables.map((item) => (
+                      <li class="flex items-start gap-2.5 text-sm text-[var(--color-ink)]">
+                        <span aria-hidden="true" class="text-[var(--color-brand-primary)] font-bold">
+                          —
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div class="lg:col-span-3 flex lg:justify-end lg:items-start">
+                <Button
+                  href={`/contact?service=${encodeURIComponent(service.title)}`}
+                  variant="secondary"
+                  size="sm"
+                >
+                  {service.enquiryLabel || 'Request a Proposal'} →
+                </Button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <!-- Social Media Management Packages (₦50,000 / ₦90,000 Recommended / ₦150,000) -->
+  <PricingSection
+    id="packages"
+    packages={pricingPackages}
+    pricingSettings={pricingSettings}
+    showBottomCta={true}
+    eyebrow="Monthly Packages (NGN)"
+  />
+</BaseLayout>

@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import Button from '../../components/ui/Button.astro';
+import ProjectShowcaseCard from '../../components/portfolio/ProjectShowcaseCard.astro';
+import { getProjects, getSiteSettings } from '../../lib/sanity';
+import type { ProjectItem } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project, allProjects: projects },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+  allProjects: ProjectItem[];
+}
+
+const { project, allProjects } = Astro.props;
+const settings = await getSiteSettings();
+
+const relatedProjects = allProjects
+  .filter((p) => p.slug !== project.slug)
+  .sort((a, b) => {
+    const aShared = a.categories.filter((c) => project.categories.includes(c)).length;
+    const bShared = b.categories.filter((c) => project.categories.includes(c)).length;
+    return bShared - aShared;
+  })
+  .slice(0, 2);
+
+const hasGallery = project.gallery && project.gallery.length > 0;
+const hasVideos = project.videoEmbeds && project.videoEmbeds.length > 0;
+---
+
+<BaseLayout
+  title={project.seoTitle || project.title}
+  description={project.seoDescription || project.summary}
+  ogImage={project.coverImage?.url}
+  settings={settings}
+>
+  <!-- Case Study Hero -->
+  <section class="bg-white border-b border-[var(--color-border)] pt-10 pb-14 sm:pt-14 sm:pb-20">
+    <Container as="div">
+      <nav aria-label="Breadcrumb" class="mb-8 text-sm font-medium text-[var(--color-ink-muted)]">
+        <a href="/work" class="inline-flex items-center gap-2 hover:text-[var(--color-brand-primary)]">
+          <span aria-hidden="true">←</span>
+          <span>Back to Our Work</span>
+        </a>
+      </nav>
+
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <Eyebrow>{project.categories.join(' · ')}</Eyebrow>
+          <h1 class="mt-4 type-h1 text-[var(--color-ink)]">{project.title}</h1>
+          <p class="mt-6 type-lead">{project.introduction}</p>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+          {
+            project.behanceUrl && (
+              <Button href={project.behanceUrl} variant="primary" size="md" external>
+                View on Behance ↗
+              </Button>
+            )
+          }
+          <Button
+            href={`/contact?service=${encodeURIComponent(project.categories[0] || 'Creative Design')}`}
+            variant="secondary"
+            size="md"
+          >
+            Start a Similar Project
+          </Button>
+        </div>
+      </div>
+
+      <!-- Structured Project Metadata Strip -->
+      <dl
+        class="mt-12 grid grid-cols-2 gap-6 border-t border-[var(--color-border)] pt-7 sm:grid-cols-4"
+      >
+        <div>
+          <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
+            Categories
+          </dt>
+          <dd class="mt-1.5 text-sm font-semibold text-[var(--color-ink)]">
+            {project.categories.join(', ')}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
+            Creative Fields
+          </dt>
+          <dd class="mt-1.5 text-sm font-semibold text-[var(--color-ink)]">
+            {project.creativeFields.join(', ') || 'Creative Direction'}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
+            Tools Used
+          </dt>
+          <dd class="mt-1.5 text-sm font-semibold text-[var(--color-ink)]">
+            {project.tools.join(', ') || 'Adobe Creative Suite'}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
+            Published
+          </dt>
+          <dd class="mt-1.5 text-sm font-semibold text-[var(--color-ink)]">
+            {project.publishedDate || '2026'}
+          </dd>
+        </div>
+      </dl>
+    </Container>
+  </section>
+
+  <!-- Video Reels Showcase (for Motion Graphics / Video & Animations) -->
+  {
+    hasVideos && (
+      <section class="py-[var(--section-space-md)] bg-[var(--color-brand-navy)] text-white">
+        <Container as="div">
+          <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <Eyebrow tone="inverse">Motion & Video Reels</Eyebrow>
+              <h2 class="mt-3 type-h2 text-white">Watch the motion showcase</h2>
+            </div>
+            {project.behanceUrl && (
+              <Button href={project.behanceUrl} variant="inverse-outline" size="sm" external>
+                Watch Full Presentation on Behance ↗
+              </Button>
+            )}
+          </div>
+
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            {project.videoEmbeds!.map((vid) => (
+              <div class="overflow-hidden rounded-[14px] border border-white/15 bg-[var(--color-brand-abyss)]">
+                <div class="aspect-video w-full bg-black">
+                  <iframe
+                    src={vid.embedUrl}
+                    title={vid.title}
+                    loading="lazy"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowfullscreen
+                    class="h-full w-full border-0"
+                  />
+                </div>
+                <div class="p-5">
+                  <h3 class="font-display text-base font-bold text-white">{vid.title}</h3>
+                  {vid.description && <p class="mt-1 text-xs text-[#bfd6f5]">{vid.description}</p>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+    )
+  }
+
+  <!-- Large Original Artwork Presentation -->
+  {
+    hasGallery && (
+      <section class="py-[var(--section-space-md)] bg-[var(--color-surface-paper)]">
+        <Container as="div">
+          <div class="space-y-8">
+            {project.gallery[0]?.aspect === 'wide' ? (
+              <div class="space-y-8">
+                {project.gallery.map((item) => (
+                  <figure
+                    class="overflow-hidden rounded-[14px] border border-[var(--color-border)] bg-white shadow-[var(--shadow-subtle)]"
+                  >
+                    <img
+                      src={item.url}
+                      alt={item.alt}
+                      loading="eager"
+                      decoding="async"
+                      class="w-full h-auto block"
+                    />
+                    {item.caption && (
+                      <figcaption class="px-5 py-3.5 text-sm text-[var(--color-ink-muted)] border-t border-[var(--color-border)]">
+                        {item.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+                {project.gallery.map((item, idx) => (
+                  <figure
+                    class={`overflow-hidden rounded-[14px] border border-[var(--color-border)] bg-white shadow-[var(--shadow-subtle)] ${
+                      idx === 0 ? 'md:col-span-2' : ''
+                    }`}
+                  >
+                    <div class="bg-[var(--color-surface-paper)] flex items-center justify-center">
+                      <img
+                        src={item.url}
+                        alt={item.alt}
+                        loading={idx < 4 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        class={`w-full h-auto block ${idx === 0 ? 'max-h-[760px] object-contain mx-auto' : 'object-cover'}`}
+                      />
+                    </div>
+                    {item.caption && (
+                      <figcaption class="px-5 py-3.5 text-sm text-[var(--color-ink-muted)] border-t border-[var(--color-border)] bg-white">
+                        {item.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                ))}
+              </div>
+            )}
+          </div>
+        </Container>
+      </section>
+    )
+  }
+
+  <!-- Verified Design Decisions & Behance Attribution -->
+  {
+    project.designDecisions && project.designDecisions.length > 0 && (
+      <section class="py-[var(--section-space-sm)] bg-white border-y border-[var(--color-border)]">
+        <Container as="div">
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-4">
+              <Eyebrow>Design Notes</Eyebrow>
+              <h2 class="mt-3 type-h3 text-[var(--color-ink)]">Craft & direction highlights</h2>
+            </div>
+
+            <div class="lg:col-span-8">
+              <ul class="space-y-4">
+                {project.designDecisions.map((decision, idx) => (
+                  <li class="flex items-start gap-4 border-b border-[var(--color-border)] pb-4 last:border-b-0">
+                    <span class="font-display text-xs font-bold tracking-[0.12em] text-[var(--color-brand-primary)] pt-1">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <p class="text-[0.975rem] leading-relaxed text-[var(--color-ink-muted)]">
+                      {decision}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+
+              {project.behanceUrl && (
+                <div class="mt-7 pt-5 border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-4">
+                  <p class="text-sm text-[var(--color-ink-muted)]">
+                    Want to explore the complete Behance upload for this project?
+                  </p>
+                  <Button href={project.behanceUrl} variant="secondary" size="sm" external>
+                    Open Original Project on Behance ↗
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+        </Container>
+      </section>
+    )
+  }
+
+  <!-- Related Projects -->
+  {
+    relatedProjects.length > 0 && (
+      <section class="py-[var(--section-space-md)] bg-white">
+        <Container as="div">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
+            <div>
+              <Eyebrow>Continue Exploring</Eyebrow>
+              <h2 class="mt-3 type-h2 text-[var(--color-ink)]">Related Projects</h2>
+            </div>
+            <Button href="/work" variant="ghost" size="sm">
+              All Projects →
+            </Button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {relatedProjects.map((rel) => (
+              <ProjectShowcaseCard project={rel} size="standard" />
+            ))}
+          </div>
+        </Container>
+      </section>
+    )
+  }
+</BaseLayout>

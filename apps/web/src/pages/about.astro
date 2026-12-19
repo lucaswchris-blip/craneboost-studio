@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Button from '../components/ui/Button.astro';
+import { getAboutPageData, getSiteSettings } from '../lib/sanity';
+
+const [settings, about] = await Promise.all([getSiteSettings(), getAboutPageData()]);
+---
+
+<BaseLayout
+  title="About CraneBoost"
+  description="Meet CraneBoost — a founder-led social media management and creative design studio (CRANEBOOST LIMITED, RC: 8173314) based in Lagos, Nigeria."
+  settings={settings}
+>
+  <!-- Editorial Studio Opening -->
+  <section class="bg-white border-b border-[var(--color-border)] py-16 sm:py-20 lg:py-24">
+    <Container as="div">
+      <div class="max-w-4xl">
+        <Eyebrow>{about.eyebrow}</Eyebrow>
+        <h1 class="mt-4 type-h1 text-[var(--color-ink)]">{about.headline}</h1>
+        <p class="mt-6 type-lead">{about.introduction}</p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Founder & Corporate Legitimacy Split (Verified Inside Craneboost Facts) -->
+  <section class="py-[var(--section-space-md)] bg-[var(--color-surface-paper)] border-b border-[var(--color-border)]">
+    <Container as="div">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7" data-reveal>
+          <div class="overflow-hidden rounded-[14px] border border-[var(--color-border)] bg-white shadow-[var(--shadow-card)]">
+            <img
+              src={about.founderPortrait.url}
+              alt={about.founderPortrait.alt}
+              loading="eager"
+              decoding="async"
+              class="w-full h-auto block"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-5" data-reveal>
+          <Eyebrow>Founder & Lead</Eyebrow>
+          <h2 class="mt-3 type-h2 text-[var(--color-ink)]">{about.founderName}</h2>
+          <p class="mt-1.5 text-sm font-semibold text-[var(--color-brand-primary)]">
+            {about.founderRole}
+          </p>
+          <p class="mt-5 text-[1rem] leading-relaxed text-[var(--color-ink-muted)]">
+            {about.founderBio}
+          </p>
+
+          <div class="mt-7 rounded-[12px] border border-[var(--color-brand-primary)]/20 bg-[var(--color-surface-sky)]/55 p-5">
+            <p class="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-brand-primary)]">
+              Incorporated Entity
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink)] font-medium">
+              {about.incorporationNote}
+            </p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Creative Philosophy & The CraneBoost Edge -->
+  <section class="py-[var(--section-space-md)] bg-white">
+    <Container as="div">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-6" data-reveal>
+          <Eyebrow>{about.philosophyHeading}</Eyebrow>
+          <h2 class="mt-3 type-h2 text-[var(--color-ink)]">
+            Balanced between polished craft and authentic expression.
+          </h2>
+          <p class="mt-5 text-[1rem] leading-relaxed text-[var(--color-ink-muted)]">
+            {about.philosophyBody}
+          </p>
+        </div>
+
+        <div class="lg:col-span-6" data-reveal>
+          <Eyebrow>{about.edgeHeading}</Eyebrow>
+          <h2 class="mt-3 type-h2 text-[var(--color-ink)]">
+            Art direction united with active digital management.
+          </h2>
+          <p class="mt-5 text-[1rem] leading-relaxed text-[var(--color-ink-muted)]">
+            {about.edgeBody}
+          </p>
+        </div>
+      </div>
+
+      <!-- Approach Pillars -->
+      <div class="mt-16 pt-14 border-t border-[var(--color-border)]">
+        <Eyebrow>{about.approachHeading}</Eyebrow>
+        <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {
+            about.approachPoints.map((pt, idx) => (
+              <div class="pt-5 border-t-2 border-[var(--color-brand-primary)]" data-reveal>
+                <span class="font-display text-xs font-bold tracking-[0.14em] text-[var(--color-brand-primary)]">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3 class="mt-2 font-display text-xl font-bold text-[var(--color-ink)]">
+                  {pt.title}
+                </h3>
+                <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
+                  {pt.description}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Verified Tools & Experience Timeline (from Inside Craneboost) -->
+  <section class="py-[var(--section-space-md)] bg-[var(--color-surface-paper)] border-y border-[var(--color-border)]">
+    <Container as="div">
+      <div class="grid grid-cols-1 gap-14 lg:grid-cols-12">
+        <!-- Studio Tool Stack -->
+        <div class="lg:col-span-5" data-reveal>
+          <Eyebrow>Production Fluency</Eyebrow>
+          <h2 class="mt-3 type-h2 text-[var(--color-ink)]">Tools & workflow</h2>
+          <p class="mt-4 text-[0.95rem] leading-relaxed text-[var(--color-ink-muted)]">
+            Every design system, promotional campaign, and short-form video edit is crafted using industry-standard creative software alongside emerging AI tools for concept development and exploration.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2.5">
+            {
+              about.tools.map((tool) => (
+                <li class="rounded-full border border-[var(--color-border-strong)] bg-white px-4 py-2 font-display text-sm font-semibold text-[var(--color-ink)]">
+                  {tool}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- Experience Timeline -->
+        <div class="lg:col-span-7" data-reveal>
+          <Eyebrow>Background</Eyebrow>
+          <h2 class="mt-3 type-h2 text-[var(--color-ink)]">Creative track record</h2>
+          <ol class="mt-6 divide-y divide-[var(--color-border-strong)]/80 border-t border-b border-[var(--color-border-strong)]/80">
+            {
+              about.experienceTimeline.map((item) => (
+                <li class="py-4 grid grid-cols-1 gap-1 sm:grid-cols-12 sm:items-baseline">
+                  <span class="sm:col-span-4 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-brand-primary)]">
+                    {item.period}
+                  </span>
+                  <span class="sm:col-span-5 font-display text-[0.975rem] font-bold text-[var(--color-ink)]">
+                    {item.role}
+                  </span>
+                  <span class="sm:col-span-3 text-sm text-[var(--color-ink-muted)] sm:text-right">
+                    {item.organization}
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Work With Us CTA -->
+  <section class="py-[var(--section-space-md)] bg-white">
+    <Container as="div">
+      <div
+        class="rounded-[18px] bg-[var(--color-brand-navy)] px-7 py-12 sm:px-14 sm:py-16 text-white flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
+      >
+        <div class="max-w-xl">
+          <h2 class="type-h2 text-white">{about.ctaHeading}</h2>
+          <p class="mt-3 text-base leading-relaxed text-[#d3e4fa]">{about.ctaText}</p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <Button href="/contact" variant="inverse" size="lg">
+            {about.ctaButtonLabel || 'Work With Us'} →
+          </Button>
+          <Button href="/work" variant="inverse-outline" size="lg">
+            Explore Our Work
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

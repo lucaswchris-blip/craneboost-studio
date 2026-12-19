@@ -1,0 +1,63 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import ProjectShowcaseCard from '../portfolio/ProjectShowcaseCard.astro';
+import type { HomepageSection, ProjectItem } from '../../lib/types';
+
+interface Props {
+  section: HomepageSection;
+  projects: ProjectItem[];
+}
+
+const { section, projects } = Astro.props;
+
+const selectedProjects =
+  section.featuredProjectSlugs && section.featuredProjectSlugs.length > 0
+    ? section.featuredProjectSlugs
+        .map((slug) => projects.find((p) => p.slug === slug))
+        .filter((p): p is ProjectItem => Boolean(p))
+    : projects.filter((p) => p.featured).slice(0, 4);
+---
+
+<section class="py-[var(--section-space-md)] bg-white">
+  <Container as="div">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <SectionHeading
+        eyebrow={section.eyebrow || 'Selected Work'}
+        heading={section.heading || 'Real client work built for clarity and presence.'}
+        subheading={section.subheading}
+      />
+      <div class="shrink-0">
+        <Button href={section.primaryCtaHref || '/work'} variant="secondary" size="md">
+          {section.primaryCtaLabel || 'View All Projects'}
+          <span aria-hidden="true">→</span>
+        </Button>
+      </div>
+    </div>
+
+    <!-- Asymmetric Editorial 12-Col Grid -->
+    <div class="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-12">
+      {
+        selectedProjects.map((project, idx) => {
+          const spanClass =
+            idx % 4 === 0
+              ? 'md:col-span-7'
+              : idx % 4 === 1
+                ? 'md:col-span-5'
+                : idx % 4 === 2
+                  ? 'md:col-span-5'
+                  : 'md:col-span-7';
+          return (
+            <div class={spanClass}>
+              <ProjectShowcaseCard
+                project={project}
+                size={idx % 4 === 0 || idx % 4 === 3 ? 'large' : 'standard'}
+              />
+            </div>
+          );
+        })
+      }
+    </div>
+  </Container>
+</section>

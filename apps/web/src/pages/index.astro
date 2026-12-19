@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionRenderer from '../components/sections/SectionRenderer.astro';
+import {
+  getHomepageData,
+  getPricingPackages,
+  getPricingSettings,
+  getProjects,
+  getServices,
+  getSiteSettings,
+  getTestimonials,
+} from '../lib/sanity';
+
+const [settings, homepage, projects, services, pricingPackages, pricingSettings, testimonials] =
+  await Promise.all([
+    getSiteSettings(),
+    getHomepageData(),
+    getProjects(),
+    getServices(),
+    getPricingPackages(),
+    getPricingSettings(),
+    getTestimonials(),
+  ]);
+---
+
+<BaseLayout
+  title={homepage.seoTitle ? undefined : undefined}
+  description={homepage.seoDescription || settings.seoDefaultDescription}
+  settings={settings}
+>
+  <SectionRenderer
+    sections={homepage.sections}
+    projects={projects}
+    services={services}
+    pricingPackages={pricingPackages}
+    pricingSettings={pricingSettings}
+    testimonials={testimonials}
+    settings={settings}
+  />
+</BaseLayout>

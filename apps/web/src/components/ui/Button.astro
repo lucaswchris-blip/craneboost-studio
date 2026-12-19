@@ -1,0 +1,66 @@
+---
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'inverse' | 'inverse-outline';
+  size?: 'sm' | 'md' | 'lg';
+  external?: boolean;
+  class?: string;
+  id?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  external = false,
+  class: className = '',
+  id,
+  ariaLabel,
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 font-display font-semibold tracking-[-0.015em] rounded-[10px] cursor-pointer select-none whitespace-nowrap transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]';
+
+const sizes: Record<string, string> = {
+  sm: 'min-h-[40px] px-4 py-2 text-sm',
+  md: 'min-h-[46px] px-6 py-2.5 text-[0.9375rem]',
+  lg: 'min-h-[52px] px-7 py-3.5 text-base',
+};
+
+const variants: Record<string, string> = {
+  primary:
+    'bg-[var(--color-brand-primary)] text-white hover:bg-[var(--color-brand-hover)] shadow-[0_1px_2px_rgba(3,36,90,0.12)] active:translate-y-[1px]',
+  secondary:
+    'bg-white text-[var(--color-ink)] border border-[var(--color-border-strong)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] hover:bg-[var(--color-surface-sky)]/40',
+  ghost:
+    'bg-transparent text-[var(--color-brand-primary)] hover:bg-[var(--color-surface-sky)]/60',
+  inverse:
+    'bg-white text-[var(--color-brand-navy)] hover:bg-[var(--color-surface-sky)] shadow-[0_2px_10px_rgba(0,0,0,0.16)]',
+  'inverse-outline':
+    'bg-transparent text-white border border-white/30 hover:border-white hover:bg-white/10',
+};
+
+const classes = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
+---
+
+{
+  href ? (
+    <a
+      id={id}
+      href={href}
+      class={classes}
+      aria-label={ariaLabel}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button id={id} type={type} class={classes} aria-label={ariaLabel}>
+      <slot />
+    </button>
+  )
+}

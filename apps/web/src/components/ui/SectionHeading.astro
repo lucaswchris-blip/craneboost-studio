@@ -1,0 +1,48 @@
+---
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  subheading?: string;
+  tone?: 'light' | 'dark';
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  heading,
+  subheading,
+  tone = 'light',
+  align = 'left',
+  class: className = '',
+} = Astro.props;
+
+const isDark = tone === 'dark';
+const isCenter = align === 'center';
+---
+
+<div class={`${isCenter ? 'mx-auto text-center max-w-3xl' : 'max-w-3xl'} ${className}`}>
+  {
+    eyebrow && (
+      <div class={isCenter ? 'flex justify-center mb-4' : 'mb-4'}>
+        <Eyebrow tone={isDark ? 'inverse' : 'cobalt'}>{eyebrow}</Eyebrow>
+      </div>
+    )
+  }
+  <h2 class={`type-h2 ${isDark ? 'text-white' : 'text-[var(--color-ink)]'}`}>
+    {heading}
+  </h2>
+  {
+    subheading && (
+      <p
+        class={`mt-4 text-[1.0625rem] sm:text-[1.125rem] leading-relaxed ${
+          isDark ? 'text-[#d3e4fa]' : 'text-[var(--color-ink-muted)]'
+        } ${isCenter ? 'mx-auto max-w-2xl' : 'max-w-[60ch]'}`}
+      >
+        {subheading}
+      </p>
+    )
+  }
+</div>

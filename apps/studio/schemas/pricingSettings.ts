@@ -1,0 +1,83 @@
+import { defineField, defineType } from 'sanity';
+
+export const pricingSettingsSchema = defineType({
+  name: 'pricingSettings',
+  title: 'Pricing Section & Add-Ons',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'sectionTitle',
+      title: 'Section Title',
+      type: 'string',
+      initialValue: 'Social Media Management Packages',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'subtitle',
+      title: 'Section Subtitle',
+      type: 'text',
+      rows: 2,
+      initialValue:
+        'Choose the right package to build your online presence, engage your audience, and grow your business.',
+    }),
+    defineField({
+      name: 'addOnsTitle',
+      title: 'Add-Ons Heading',
+      type: 'string',
+      initialValue: 'Optional Add-Ons',
+    }),
+    defineField({
+      name: 'addOns',
+      title: 'Optional Add-Ons',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            defineField({ name: 'title', title: 'Add-On Name', type: 'string', validation: (R) => R.required() }),
+            defineField({ name: 'price', title: 'Price (in ₦)', type: 'string', validation: (R) => R.required() }),
+          ],
+          preview: {
+            select: { title: 'title', subtitle: 'price' },
+          },
+        },
+      ],
+    }),
+    defineField({
+      name: 'importantInfoTitle',
+      title: 'Important Information Heading',
+      type: 'string',
+      initialValue: 'Important Information',
+    }),
+    defineField({
+      name: 'importantNotes',
+      title: 'Important Information Items',
+      type: 'array',
+      of: [{ type: 'string' }],
+    }),
+    defineField({
+      name: 'ctaHeading',
+      title: 'Bottom CTA Heading',
+      type: 'string',
+      initialValue: 'Ready to grow your brand?',
+    }),
+    defineField({
+      name: 'ctaText',
+      title: 'Bottom CTA Text',
+      type: 'text',
+      rows: 2,
+      initialValue: 'Choose a CraneBoost package and let us handle your social media presence.',
+    }),
+    defineField({
+      name: 'ctaButtonLabel',
+      title: 'Bottom CTA Button Label',
+      type: 'string',
+      initialValue: 'Get Started',
+    }),
+  ],
+  preview: {
+    prepare() {
+      return { title: 'Pricing Settings, Add-Ons & Terms', subtitle: 'Social Media Management Packages' };
+    },
+  },
+});

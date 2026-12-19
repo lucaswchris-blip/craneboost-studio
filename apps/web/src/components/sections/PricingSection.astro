@@ -1,0 +1,209 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import type { PricingPackage, PricingSettings } from '../../lib/types';
+
+interface Props {
+  packages: PricingPackage[];
+  pricingSettings: PricingSettings;
+  id?: string;
+  showBottomCta?: boolean;
+  eyebrow?: string;
+}
+
+const {
+  packages,
+  pricingSettings,
+  id = 'packages',
+  showBottomCta = true,
+  eyebrow = 'Social Media Pricing',
+} = Astro.props;
+
+const activePackages = packages.filter((p) => p.published !== false);
+---
+
+<section id={id} class="py-[var(--section-space-md)] bg-white scroll-mt-24">
+  <Container as="div">
+    <SectionHeading
+      eyebrow={eyebrow}
+      heading={pricingSettings.sectionTitle}
+      subheading={pricingSettings.subtitle}
+      align="center"
+    />
+
+    <!-- Three Pricing Cards: Side-by-Side on Desktop, Stacked on Mobile -->
+    <div class="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-3 lg:items-stretch">
+      {
+        activePackages.map((pkg) => {
+          const packageParam = `${pkg.name} Package (${pkg.priceDisplay}${pkg.billingPeriod})`;
+          const enquiryHref = `/contact?service=${encodeURIComponent('Social Media Management')}&package=${encodeURIComponent(packageParam)}`;
+          const isRecommended = Boolean(pkg.recommended);
+
+          return (
+            <article
+              data-reveal
+              class={`relative flex flex-col rounded-[16px] p-7 sm:p-8 transition-all duration-200 ${
+                isRecommended
+                  ? 'border-2 border-[var(--color-brand-primary)] bg-white shadow-[var(--shadow-featured)] lg:-translate-y-1.5'
+                  : 'border border-[var(--color-border)] bg-white shadow-[var(--shadow-card)] hover:border-[var(--color-border-strong)]'
+              }`}
+            >
+              {isRecommended && (
+                <div class="mb-5 flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center rounded-full bg-[var(--color-brand-primary)] px-3.5 py-1 font-display text-xs font-bold uppercase tracking-[0.1em] text-white">
+                    {pkg.badge || 'Recommended'}
+                  </span>
+                </div>
+              )}
+
+              <div>
+                <h3 class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--color-ink)]">
+                  {pkg.name}
+                </h3>
+                <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
+                  {pkg.description}
+                </p>
+              </div>
+
+              <!-- Prominent Price -->
+              <div class="mt-6 pb-6 border-b border-[var(--color-border)]">
+                <div class="flex items-baseline gap-1">
+                  <span class="font-display text-4xl sm:text-[2.65rem] font-extrabold tracking-[-0.04em] text-[var(--color-brand-navy)]">
+                    {pkg.priceDisplay}
+                  </span>
+                  <span class="text-sm font-medium text-[var(--color-ink-subtle)]">
+                    {pkg.billingPeriod}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Features List -->
+              <ul class="mt-6 flex-1 space-y-3.5 text-[0.9375rem] text-[var(--color-ink)]">
+                {pkg.features.map((feature) => (
+                  <li class="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      class={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                        isRecommended
+                          ? 'bg-[var(--color-brand-primary)] text-white'
+                          : 'bg-[var(--color-surface-sky)] text-[var(--color-brand-primary)]'
+                      }`}
+                    >
+                      ✓
+                    </span>
+                    <span class="leading-snug">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <!-- Card Action -->
+              <div class="mt-8 pt-2">
+                <Button
+                  href={enquiryHref}
+                  variant={isRecommended ? 'primary' : 'secondary'}
+                  size="lg"
+                  class="w-full"
+                  ariaLabel={`Get Started with the ${pkg.name} package (${pkg.priceDisplay}${pkg.billingPeriod})`}
+                >
+                  {pkg.ctaLabel || 'Get Started'}
+                  <span aria-hidden="true">→</span>
+                </Button>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Optional Add-Ons & Important Information -->
+    <div class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <!-- Optional Add-Ons -->
+      <div
+        class="lg:col-span-7 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-7 sm:p-8"
+        data-reveal
+      >
+        <h3 class="font-display text-xl font-bold text-[var(--color-ink)]">
+          {pricingSettings.addOnsTitle || 'Optional Add-Ons'}
+        </h3>
+        <p class="mt-1.5 text-sm text-[var(--color-ink-muted)]">
+          Customize any package with additional platforms, creative output, or brand identity support.
+        </p>
+
+        <ul class="mt-6 divide-y divide-[var(--color-border)] border-t border-[var(--color-border)]">
+          {
+            pricingSettings.addOns.map((addon) => (
+              <li class="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <span class="text-[0.95rem] font-medium text-[var(--color-ink)]">
+                  {addon.title}
+                </span>
+                <span class="font-display text-[0.95rem] font-bold text-[var(--color-brand-primary)] shrink-0">
+                  {addon.price}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Important Information -->
+      <div
+        class="lg:col-span-5 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-surface-sky)]/45 p-7 sm:p-8 flex flex-col justify-between"
+        data-reveal
+      >
+        <div>
+          <h3 class="font-display text-xl font-bold text-[var(--color-brand-navy)]">
+            {pricingSettings.importantInfoTitle || 'Important Information'}
+          </h3>
+          <ul class="mt-5 space-y-3.5 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
+            {
+              pricingSettings.importantNotes.map((note) => (
+                <li class="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand-primary)]"
+                  />
+                  <span>{note}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <p class="mt-6 pt-5 border-t border-[var(--color-border-strong)]/60 text-xs font-medium text-[var(--color-ink-muted)]">
+          All prices are listed in Nigerian Naira (₦). Need a tailored multi-brand scope? Request a custom quote via our enquiry form.
+        </p>
+      </div>
+    </div>
+
+    <!-- Pricing Section Bottom Call to Action -->
+    {
+      showBottomCta && (
+        <div
+          class="mt-12 rounded-[16px] bg-[var(--color-brand-navy)] px-7 py-10 sm:px-12 sm:py-12 text-white flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
+          data-reveal
+        >
+          <div class="max-w-xl">
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-white">
+              {pricingSettings.ctaHeading || 'Ready to grow your brand?'}
+            </h3>
+            <p class="mt-2.5 text-base leading-relaxed text-[#d3e4fa]">
+              {pricingSettings.ctaText ||
+                'Choose a CraneBoost package and let us handle your social media presence.'}
+            </p>
+          </div>
+          <div class="shrink-0">
+            <Button
+              href={`/contact?service=${encodeURIComponent('Social Media Management')}&package=${encodeURIComponent('Social Media Management Package Enquiry')}`}
+              variant="inverse"
+              size="lg"
+            >
+              {pricingSettings.ctaButtonLabel || 'Get Started'}
+              <span aria-hidden="true">→</span>
+            </Button>
+          </div>
+        </div>
+      )
+    }
+  </Container>
+</section>

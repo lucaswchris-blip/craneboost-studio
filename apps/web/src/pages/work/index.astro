@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import Button from '../../components/ui/Button.astro';
+import PortfolioGrid from '../../components/portfolio/PortfolioGrid.astro';
+import { getProjects, getSiteSettings } from '../../lib/sanity';
+
+const [settings, projects] = await Promise.all([getSiteSettings(), getProjects()]);
+---
+
+<BaseLayout
+  title="Our Work"
+  description="Explore verified CraneBoost portfolio projects across brand identity, social media design, advertising flyers, music covers, and motion graphics."
+  settings={settings}
+>
+  <!-- Editorial Portfolio Header -->
+  <section class="cb-sky-surface border-b border-[var(--color-border)] py-16 sm:py-20 lg:py-24">
+    <Container as="div">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <Eyebrow>Our Work</Eyebrow>
+          <h1 class="mt-4 type-h1 text-[var(--color-ink)]">
+            Selected portfolio across identity, campaigns, and motion.
+          </h1>
+          <p class="mt-5 type-lead">
+            Every case study below showcases real CraneBoost work—preserved at original visual integrity and linked directly to our official Behance archive.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+          <Button href={settings.behanceUrl} variant="secondary" size="md" external>
+            Official Behance Profile ↗
+          </Button>
+          <Button href="/contact" variant="primary" size="md">
+            Start a Project →
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Filterable Portfolio Grid -->
+  <section class="py-[var(--section-space-md)] bg-white">
+    <Container as="div">
+      <PortfolioGrid projects={projects} />
+    </Container>
+  </section>
+
+  <!-- Closing Studio CTA -->
+  <section class="py-[var(--section-space-sm)] bg-[var(--color-surface-paper)] border-t border-[var(--color-border)]">
+    <Container as="div" class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 class="type-h3 text-[var(--color-ink)]">Have a project in mind?</h2>
+        <p class="mt-1.5 text-[0.95rem] text-[var(--color-ink-muted)]">
+          Tell us about your brand goals and we will craft a clear creative plan.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <Button href="/services#packages" variant="secondary" size="md">
+          View Pricing Packages
+        </Button>
+        <Button href="/contact" variant="primary" size="md">
+          Start a Project →
+        </Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

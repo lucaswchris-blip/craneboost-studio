@@ -1,0 +1,21 @@
+---
+interface Props {
+  tone?: 'cobalt' | 'muted' | 'inverse';
+  class?: string;
+}
+
+const { tone = 'cobalt', class: className = '' } = Astro.props;
+const toneMap = {
+  cobalt: 'text-[var(--color-brand-primary)]',
+  muted: 'text-[var(--color-ink-subtle)]',
+  inverse: 'text-[var(--color-surface-sky)]',
+};
+---
+
+<p class={`type-eyebrow inline-flex items-center gap-2.5 ${toneMap[tone]} ${className}`}>
+  <span
+    aria-hidden="true"
+    class={`h-[2px] w-5 rounded-full ${tone === 'inverse' ? 'bg-[var(--color-brand-azure)]' : 'bg-[var(--color-brand-primary)]'}`}
+  ></span>
+  <slot />
+</p>

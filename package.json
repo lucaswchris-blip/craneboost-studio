@@ -1,0 +1,15 @@
+{
+  "name": "craneboost-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CraneBoost creative design and social media management studio — Astro website and Sanity CMS",
+  "scripts": {
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:studio": "npm --prefix apps/studio run dev",
+    "build:web": "npm --prefix apps/web run build",
+    "build:studio": "npm --prefix apps/studio run build",
+    "build": "npm run build:web && npm run build:studio",
+    "check:web": "npm --prefix apps/web run check",
+    "seed:cms": "npm --prefix apps/studio run seed"
+  }
+}

@@ -1,0 +1,79 @@
+---
+import HeroSection from './HeroSection.astro';
+import SelectedWorkSection from './SelectedWorkSection.astro';
+import WhatWeDoSection from './WhatWeDoSection.astro';
+import WhyCraneBoostSection from './WhyCraneBoostSection.astro';
+import OurApproachSection from './OurApproachSection.astro';
+import FeaturedProjectsSection from './FeaturedProjectsSection.astro';
+import PricingSection from './PricingSection.astro';
+import TestimonialsSection from './TestimonialsSection.astro';
+import EnquiryCtaSection from './EnquiryCtaSection.astro';
+import type {
+  HomepageSection,
+  PricingPackage,
+  PricingSettings,
+  ProjectItem,
+  ServiceItem,
+  SiteSettings,
+  TestimonialItem,
+} from '../../lib/types';
+
+interface Props {
+  sections: HomepageSection[];
+  projects: ProjectItem[];
+  services: ServiceItem[];
+  pricingPackages: PricingPackage[];
+  pricingSettings: PricingSettings;
+  testimonials: TestimonialItem[];
+  settings: SiteSettings;
+}
+
+const {
+  sections,
+  projects,
+  services,
+  pricingPackages,
+  pricingSettings,
+  testimonials,
+  settings,
+} = Astro.props;
+
+const activeSections = sections.filter((s) => s.enabled !== false);
+---
+
+{
+  activeSections.map((section) => {
+    switch (section.sectionType) {
+      case 'hero':
+        return <HeroSection section={section} projects={projects} settings={settings} />;
+      case 'selectedWork':
+        return <SelectedWorkSection section={section} projects={projects} />;
+      case 'whatWeDo':
+        return <WhatWeDoSection section={section} services={services} />;
+      case 'whyCraneBoost':
+        return <WhyCraneBoostSection section={section} />;
+      case 'ourApproach':
+        return <OurApproachSection section={section} />;
+      case 'featuredProjects':
+        return <FeaturedProjectsSection section={section} projects={projects} />;
+      case 'pricing':
+        return (
+          <PricingSection
+            packages={pricingPackages}
+            pricingSettings={{
+              ...pricingSettings,
+              sectionTitle: section.heading || pricingSettings.sectionTitle,
+              subtitle: section.subheading || pricingSettings.subtitle,
+            }}
+            eyebrow={section.eyebrow || 'Transparent Pricing'}
+          />
+        );
+      case 'testimonials':
+        return <TestimonialsSection section={section} testimonials={testimonials} />;
+      case 'enquiryCta':
+        return <EnquiryCtaSection section={section} settings={settings} />;
+      default:
+        return null;
+    }
+  })
+}

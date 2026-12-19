@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import ContactForm from '../components/forms/ContactForm.astro';
+import { getPricingPackages, getServices, getSiteSettings } from '../lib/sanity';
+
+const [settings, services, packages] = await Promise.all([
+  getSiteSettings(),
+  getServices(),
+  getPricingPackages(),
+]);
+---
+
+<BaseLayout
+  title="Start a Project"
+  description="Contact CraneBoost to start a brand identity, creative design, or social media management project. Reach us via email or Telegram."
+  settings={settings}
+>
+  <section class="cb-sky-surface border-b border-[var(--color-border)] py-14 sm:py-20">
+    <Container as="div">
+      <div class="max-w-3xl">
+        <Eyebrow>Start a Project</Eyebrow>
+        <h1 class="mt-4 type-h1 text-[var(--color-ink)]">
+          Let’s build your brand’s next chapter.
+        </h1>
+        <p class="mt-5 type-lead">
+          Share your project brief or select one of our social media management packages. We review every enquiry directly and respond with clear next steps.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <section class="py-[var(--section-space-md)] bg-white">
+    <Container as="div">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-start">
+        <!-- Main Project Enquiry Form -->
+        <div class="lg:col-span-8">
+          <ContactForm services={services} packages={packages} settings={settings} />
+        </div>
+
+        <!-- Direct Studio Channels Sidebar -->
+        <aside class="lg:col-span-4 space-y-6">
+          <div class="rounded-[14px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-7">
+            <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">Direct Channels</h2>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+              Prefer a quick conversation before sending a full brief? Reach CraneBoost directly.
+            </p>
+
+            <dl class="mt-6 space-y-5 text-sm">
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
+                  Email
+                </dt>
+                <dd class="mt-1">
+                  <a
+                    href={`mailto:${settings.contactEmail}`}
+                    class="font-semibold text-[var(--color-brand-primary)] hover:underline"
+                  >
+                    {settings.contactEmail}
+                  </a>
+                </dd>
+              </div>
+
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
+                  Telegram
+                </dt>
+                <dd class="mt-1">
+                  <a
+                    href={settings.telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-[var(--color-brand-primary)] hover:underline"
+                  >
+                    {settings.telegramNumber} ↗
+                  </a>
+                </dd>
+              </div>
+
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
+                  TikTok
+                </dt>
+                <dd class="mt-1">
+                  <a
+                    href={settings.tiktokUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-[var(--color-ink)] hover:text-[var(--color-brand-primary)]"
+                  >
+                    {settings.tiktokHandle} ↗
+                  </a>
+                </dd>
+              </div>
+
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
+                  Behance Portfolio
+                </dt>
+                <dd class="mt-1">
+                  <a
+                    href={settings.behanceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-[var(--color-ink)] hover:text-[var(--color-brand-primary)]"
+                  >
+                    behance.net/cranebostudios ↗
+                  </a>
+                </dd>
+              </div>
+
+              <div class="pt-4 border-t border-[var(--color-border)]">
+                <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
+                  Studio Base
+                </dt>
+                <dd class="mt-1 text-[var(--color-ink-muted)]">
+                  {settings.location} · {settings.legalEntity} ({settings.cacNumber})
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="rounded-[14px] border border-[var(--color-brand-primary)]/20 bg-[var(--color-surface-sky)]/55 p-6">
+            <h3 class="font-display text-base font-bold text-[var(--color-brand-navy)]">
+              Looking for monthly social media pricing?
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+              Compare our Starter (₦50,000), Growth (₦90,000), and Premium (₦150,000) packages plus optional add-ons.
+            </p>
+            <a
+              href="/services#packages"
+              class="mt-4 inline-flex items-center gap-1.5 font-display text-sm font-bold text-[var(--color-brand-primary)] hover:underline"
+            >
+              Compare Packages →
+            </a>
+          </div>
+        </aside>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

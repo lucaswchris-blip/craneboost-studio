@@ -1,0 +1,182 @@
+---
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { APPROVED_ACCENT_MAP } from '../lib/sanity';
+import type { SiteSettings } from '../lib/types';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  settings: SiteSettings;
+  isPreview?: boolean;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogImage,
+  settings,
+  isPreview = false,
+  noIndex = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${settings.brandName}` : settings.seoDefaultTitle;
+const pageDescription = description || settings.seoDefaultDescription;
+const currentPath = Astro.url.pathname;
+const canonicalUrl = new URL(currentPath, Astro.site || 'https://craneboost.studio').toString();
+const ogImageUrl = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : new URL(ogImage, Astro.site || 'https://craneboost.studio').toString()
+  : new URL(settings.seoOgImageUrl, Astro.site || 'https://craneboost.studio').toString();
+
+const accent = APPROVED_ACCENT_MAP[settings.accentToken] || APPROVED_ACCENT_MAP.cobalt;
+
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: settings.brandName,
+  legalName: settings.legalEntity,
+  url: 'https://craneboost.studio',
+  logo: new URL(settings.logoCobaltUrl, 'https://craneboost.studio').toString(),
+  email: settings.contactEmail,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Lagos',
+    addressCountry: 'NG',
+  },
+  sameAs: [settings.behanceUrl, settings.tiktokUrl, settings.telegramUrl].filter(Boolean),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href={settings.faviconUrl || '/favicon.png'} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content={accent.primary} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={settings.brandName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Verified Brand Typography: Plus Jakarta Sans (Display) + Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Controlled Brand Accent Override from CMS Approved Tokens -->
+    <style set:html={`:root{--color-brand-primary:${accent.primary};--color-brand-hover:${accent.hover};}`}></style>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(organizationLd)} />
+  </head>
+
+  <body class="bg-white text-[var(--color-ink)] flex flex-col min-h-screen">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    {
+      isPreview && (
+        <div
+          role="status"
+          class="bg-[var(--color-brand-primary)] text-white text-center text-xs sm:text-sm py-2.5 px-4 font-medium"
+        >
+          CMS Draft Preview Mode — You are viewing unpublished draft changes from Sanity Studio.{' '}
+          <a href="/" class="underline ml-2 font-semibold">
+            Exit Preview
+          </a>
+        </div>
+      )
+    }
+
+    <Header settings={settings} currentPath={currentPath} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer settings={settings} />
+
+    <script is:inline>
+      (() => {
+        const els = Array.from(document.querySelectorAll('[data-reveal]'));
+        if (!els.length) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || !('IntersectionObserver' in window)) {
+          els.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+          return;
+        }
+
+        const revealIfVisible = (el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= window.innerHeight + 120) {
+            el.setAttribute('data-reveal', 'visible');
+            return true;
+          }
+          return false;
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 120) {
+                entry.target.setAttribute('data-reveal', 'visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '160px 0px 160px 0px', threshold: 0.01 },
+        );
+
+        const initReveals = () => {
+          els.forEach((el) => {
+            if (el.getAttribute('data-reveal') === 'visible') return;
+            if (!revealIfVisible(el)) {
+              el.setAttribute('data-reveal', 'hidden');
+              observer.observe(el);
+            }
+          });
+        };
+
+        // Run after initial anchor scroll settles
+        requestAnimationFrame(() => initReveals());
+
+        const sweepReveals = () => {
+          els.forEach((el) => {
+            if (el.getAttribute('data-reveal') === 'hidden' && revealIfVisible(el)) {
+              observer.unobserve(el);
+            }
+          });
+        };
+
+        window.addEventListener('scroll', sweepReveals, { passive: true });
+        window.addEventListener('hashchange', () => setTimeout(sweepReveals, 60));
+        window.addEventListener('resize', sweepReveals, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

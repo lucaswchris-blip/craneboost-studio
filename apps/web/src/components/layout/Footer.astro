@@ -1,0 +1,128 @@
+---
+import Container from '../ui/Container.astro';
+import type { SiteSettings } from '../../lib/types';
+
+interface Props {
+  settings: SiteSettings;
+}
+
+const { settings } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-[var(--color-brand-navy)] text-white border-t border-white/10">
+  <Container as="div" class="py-16 lg:py-20">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-12 lg:gap-10">
+      <!-- Brand Column -->
+      <div class="md:col-span-5 lg:col-span-5">
+        <a href="/" aria-label={`${settings.brandName} — Home`} class="inline-block">
+          <img
+            src={settings.logoWhiteUrl}
+            alt={settings.brandName}
+            width="160"
+            height="67"
+            class="h-10 sm:h-11 w-auto object-contain"
+            loading="lazy"
+          />
+        </a>
+        <p class="mt-5 max-w-[38ch] text-[0.95rem] leading-relaxed text-[#cfe1f8]">
+          {settings.footerTagline}
+        </p>
+        <p class="mt-4 text-xs font-medium tracking-wide text-[#99bce8]">
+          {settings.footerLegalNote}
+        </p>
+      </div>
+
+      <!-- Studio Navigation -->
+      <div class="md:col-span-3 lg:col-span-3">
+        <h3 class="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#99bce8]">
+          Studio
+        </h3>
+        <ul class="mt-5 space-y-3 text-[0.9375rem]">
+          {
+            settings.navigation.map((item) => (
+              <li>
+                <a href={item.href} class="text-[#e3effd] hover:text-white transition-colors">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href="/services#packages" class="text-[#e3effd] hover:text-white transition-colors">
+              Pricing Packages
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Direct Contact & Channels -->
+      <div class="md:col-span-4 lg:col-span-4">
+        <h3 class="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#99bce8]">
+          Connect
+        </h3>
+        <ul class="mt-5 space-y-3 text-[0.9375rem]">
+          <li>
+            <a
+              href={`mailto:${settings.contactEmail}`}
+              class="text-white font-medium hover:text-[var(--color-surface-sky)] transition-colors"
+            >
+              {settings.contactEmail}
+            </a>
+          </li>
+          <li>
+            <a
+              href={settings.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-[#e3effd] hover:text-white transition-colors"
+            >
+              <span>Telegram: {settings.telegramNumber}</span>
+              <span aria-hidden="true" class="text-xs opacity-70">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={settings.tiktokUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-[#e3effd] hover:text-white transition-colors"
+            >
+              <span>TikTok: {settings.tiktokHandle}</span>
+              <span aria-hidden="true" class="text-xs opacity-70">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={settings.behanceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-[#e3effd] hover:text-white transition-colors"
+            >
+              <span>Behance Portfolio</span>
+              <span aria-hidden="true" class="text-xs opacity-70">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Legal Bar -->
+    <div
+      class="mt-14 pt-7 border-t border-white/12 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#a9c5ea]"
+    >
+      <p>© {year} {settings.brandName}. All rights reserved.</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <span>{settings.location}</span>
+        <a
+          href={settings.studioUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#c2d9f5] hover:text-white transition-colors"
+        >
+          CMS Studio ↗
+        </a>
+      </div>
+    </div>
+  </Container>
+</footer>

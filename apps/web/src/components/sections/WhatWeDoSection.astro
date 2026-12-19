@@ -1,0 +1,78 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import type { HomepageSection, ServiceItem } from '../../lib/types';
+
+interface Props {
+  section: HomepageSection;
+  services: ServiceItem[];
+}
+
+const { section, services } = Astro.props;
+const visibleServices = services.filter((s) => s.published !== false).slice(0, 6);
+---
+
+<section class="py-[var(--section-space-md)] bg-[var(--color-surface-paper)] border-y border-[var(--color-border)]">
+  <Container as="div">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+      <!-- Sticky Left Editorial Column -->
+      <div class="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+        <SectionHeading
+          eyebrow={section.eyebrow || 'What We Do'}
+          heading={section.heading || 'Design craftsmanship paired with active social strategy.'}
+          subheading={section.subheading}
+        />
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href={section.primaryCtaHref || '/services'} variant="primary" size="md">
+            {section.primaryCtaLabel || 'Explore All Services'}
+            <span aria-hidden="true">→</span>
+          </Button>
+          <Button href="/services#packages" variant="secondary" size="md">
+            View Packages
+          </Button>
+        </div>
+      </div>
+
+      <!-- Structured Editorial Capability Rows (Not Repeated 3-Col Cards) -->
+      <div class="lg:col-span-8">
+        <ol class="divide-y divide-[var(--color-border-strong)]/80 border-t border-b border-[var(--color-border-strong)]/80">
+          {
+            visibleServices.map((service, index) => (
+              <li class="group py-6 sm:py-7" data-reveal>
+                <a
+                  href={`/services#${service.slug}`}
+                  class="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                >
+                  <span class="sm:col-span-1 font-display text-xs font-bold tracking-[0.12em] text-[var(--color-brand-primary)]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+
+                  <div class="sm:col-span-5">
+                    <h3 class="font-display text-xl font-bold tracking-[-0.025em] text-[var(--color-ink)] group-hover:text-[var(--color-brand-primary)] transition-colors">
+                      {service.title}
+                    </h3>
+                    <span class="mt-1 inline-block text-xs font-medium text-[var(--color-ink-subtle)]">
+                      {service.category}
+                    </span>
+                  </div>
+
+                  <p class="sm:col-span-5 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
+                    {service.shortSummary}
+                  </p>
+
+                  <span
+                    aria-hidden="true"
+                    class="hidden sm:inline-flex sm:col-span-1 justify-end text-lg text-[var(--color-ink-subtle)] group-hover:text-[var(--color-brand-primary)] group-hover:translate-x-1 transition-all"
+                  >
+                    →
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </Container>
+</section>

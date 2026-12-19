@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /preview
+Disallow: /api/
+
+Sitemap: https://craneboost.studio/sitemap-index.xml

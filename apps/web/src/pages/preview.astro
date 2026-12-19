@@ -1,0 +1,81 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionRenderer from '../components/sections/SectionRenderer.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import {
+  getHomepageData,
+  getPricingPackages,
+  getPricingSettings,
+  getProjects,
+  getServices,
+  getSiteSettings,
+  getTestimonials,
+  isSanityConfigured,
+} from '../lib/sanity';
+
+const runtimeEnv = (Astro.locals as { runtime?: { env?: Record<string, string> } })?.runtime?.env || {};
+const expectedSecret = runtimeEnv.SANITY_PREVIEW_SECRET || import.meta.env.SANITY_PREVIEW_SECRET || '';
+const readToken = runtimeEnv.SANITY_READ_TOKEN || import.meta.env.SANITY_READ_TOKEN || '';
+const providedSecret = Astro.url.searchParams.get('secret') || '';
+
+const isAuthorized = !expectedSecret || providedSecret === expectedSecret;
+const canPreviewDrafts = Boolean(isAuthorized && readToken && isSanityConfigured());
+const previewOptions = canPreviewDrafts ? { preview: true, token: readToken } : undefined;
+
+const [settings, homepage, projects, services, pricingPackages, pricingSettings, testimonials] =
+  await Promise.all([
+    getSiteSettings(previewOptions),
+    getHomepageData(previewOptions),
+    getProjects(previewOptions),
+    getServices(previewOptions),
+    getPricingPackages(previewOptions),
+    getPricingSettings(previewOptions),
+    getTestimonials(previewOptions),
+  ]);
+---
+
+<BaseLayout
+  title="CMS Draft Preview"
+  description="Sanity CMS live draft preview for CraneBoost."
+  settings={settings}
+  isPreview={canPreviewDrafts}
+  noIndex
+>
+  {
+    !isAuthorized ? (
+      <section class="py-24 bg-white">
+        <Container as="div" class="max-w-xl text-center">
+          <h1 class="type-h2 text-[var(--color-ink)]">Draft Preview Locked</h1>
+          <p class="mt-4 text-[var(--color-ink-muted)]">
+            Open draft previews directly from your authenticated Sanity Studio workspace using the “Preview Draft on Site” action.
+          </p>
+          <div class="mt-7">
+            <Button href="/" variant="primary" size="md">
+              Return to Live Website
+            </Button>
+          </div>
+        </Container>
+      </section>
+    ) : (
+      <>
+        {!canPreviewDrafts && (
+          <div class="bg-[var(--color-surface-sky)] border-b border-[var(--color-border)] py-3 px-5 text-center text-xs sm:text-sm text-[var(--color-brand-navy)]">
+            Sanity Draft Preview is ready: once <code>PUBLIC_SANITY_PROJECT_ID</code> and <code>SANITY_READ_TOKEN</code> are set in Cloudflare Pages, unpublished CMS drafts will render live here.
+          </div>
+        )}
+        <SectionRenderer
+          sections={homepage.sections}
+          projects={projects}
+          services={services}
+          pricingPackages={pricingPackages}
+          pricingSettings={pricingSettings}
+          testimonials={testimonials}
+          settings={settings}
+        />
+      </>
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import Container from '../ui/Container.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import Button from '../ui/Button.astro';
+import type { HomepageSection, SiteSettings } from '../../lib/types';
+
+interface Props {
+  section: HomepageSection;
+  settings: SiteSettings;
+}
+
+const { section, settings } = Astro.props;
+const secondaryHref = section.secondaryCtaHref || settings.telegramUrl;
+const isSecondaryExternal = secondaryHref.startsWith('http');
+---
+
+<section class="py-[var(--section-space-md)] bg-white border-t border-[var(--color-border)]">
+  <Container as="div">
+    <div
+      class="relative overflow-hidden rounded-[20px] bg-[var(--color-brand-primary)] px-7 py-14 sm:px-14 sm:py-16 lg:px-16 lg:py-20 text-white"
+      data-reveal
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[var(--color-brand-azure)]/20 blur-3xl"
+      ></div>
+
+      <div class="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <Eyebrow tone="inverse">{section.eyebrow || 'Start a Project'}</Eyebrow>
+          <h2 class="mt-4 type-h1 text-white">
+            {section.heading || 'Let’s create something meaningful for your brand.'}
+          </h2>
+          {
+            section.subheading && (
+              <p class="mt-5 text-[1.0625rem] sm:text-lg leading-relaxed text-[#e0effe] max-w-[56ch]">
+                {section.subheading}
+              </p>
+            )
+          }
+        </div>
+
+        <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3.5">
+          <Button href={section.primaryCtaHref || '/contact'} variant="inverse" size="lg">
+            {section.primaryCtaLabel || 'Start a Project'}
+            <span aria-hidden="true">→</span>
+          </Button>
+          {
+            section.secondaryCtaLabel && (
+              <Button
+                href={secondaryHref}
+                variant="inverse-outline"
+                size="lg"
+                external={isSecondaryExternal}
+              >
+                {section.secondaryCtaLabel}
+                {isSecondaryExternal && <span aria-hidden="true">↗</span>}
+              </Button>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
