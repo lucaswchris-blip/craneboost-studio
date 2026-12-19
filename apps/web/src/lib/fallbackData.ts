@@ -24,7 +24,7 @@ export const FALLBACK_SITE_SETTINGS: SiteSettings = {
   tiktokHandle: '@craneboostltd',
   tiktokUrl: 'https://www.tiktok.com/@craneboostltd',
   behanceUrl: 'https://www.behance.net/cranebostudios',
-  studioUrl: 'https://studio.craneboost.studio',
+  studioUrl: 'https://craneboost-studio.sanity.studio',
   navigation: [
     { label: 'Home', href: '/' },
     { label: 'Work', href: '/work' },

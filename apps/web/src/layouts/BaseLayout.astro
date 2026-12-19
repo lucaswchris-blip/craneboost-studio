@@ -23,15 +23,16 @@ const {
   noIndex = false,
 } = Astro.props;
 
+const siteBase = Astro.site?.toString() || import.meta.env.PUBLIC_SITE_URL || 'https://craneboost-web.pages.dev';
 const pageTitle = title ? `${title} | ${settings.brandName}` : settings.seoDefaultTitle;
 const pageDescription = description || settings.seoDefaultDescription;
 const currentPath = Astro.url.pathname;
-const canonicalUrl = new URL(currentPath, Astro.site || 'https://craneboost.studio').toString();
+const canonicalUrl = new URL(currentPath, siteBase).toString();
 const ogImageUrl = ogImage
   ? ogImage.startsWith('http')
     ? ogImage
-    : new URL(ogImage, Astro.site || 'https://craneboost.studio').toString()
-  : new URL(settings.seoOgImageUrl, Astro.site || 'https://craneboost.studio').toString();
+    : new URL(ogImage, siteBase).toString()
+  : new URL(settings.seoOgImageUrl, siteBase).toString();
 
 const accent = APPROVED_ACCENT_MAP[settings.accentToken] || APPROVED_ACCENT_MAP.cobalt;
 
@@ -40,8 +41,8 @@ const organizationLd = {
   '@type': 'Organization',
   name: settings.brandName,
   legalName: settings.legalEntity,
-  url: 'https://craneboost.studio',
-  logo: new URL(settings.logoCobaltUrl, 'https://craneboost.studio').toString(),
+  url: siteBase.replace(/\/$/, ''),
+  logo: new URL(settings.logoCobaltUrl, siteBase).toString(),
   email: settings.contactEmail,
   address: {
     '@type': 'PostalAddress',

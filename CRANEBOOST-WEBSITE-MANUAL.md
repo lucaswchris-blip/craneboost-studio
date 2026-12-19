@@ -3,11 +3,12 @@
 Welcome to the official owner guide for **craneboost.studio**.  
 Your website is engineered so you never need to edit source code to publish new portfolio work, update services or Naira pricing packages, change homepage copy, or reorder homepage sections.
 
-- **Live Website:** `https://craneboost.studio`
-- **CMS Admin Studio:** `https://studio.craneboost.studio`
+- **Live Website (Free Cloudflare Pages):** `https://craneboost-web.pages.dev` *(upgradeable anytime to `https://craneboost.studio`)*
+- **CMS Admin Studio (Free Sanity Hosting):** `https://craneboost-studio.sanity.studio` *(upgradeable anytime to `https://studio.craneboost.studio`)*
 - **Source Repository:** `https://github.com/lucaswchris-blip/craneboost-studio`
-- **Hosting & DNS:** Cloudflare Pages (`craneboost-web` & `craneboost-studio`)
-- **CMS Backend & Image CDN:** Sanity (`sanity.io/manage`)
+- **Hosting:** Cloudflare Pages (`$0` free tier)
+- **CMS Backend & Image CDN:** Sanity (`$0` free tier — `sanity.io/manage`)
+- **Contact Form Delivery:** Web3Forms (`$0` free tier, no custom domain needed) or Resend (`$0` free tier with custom domain)
 
 ---
 

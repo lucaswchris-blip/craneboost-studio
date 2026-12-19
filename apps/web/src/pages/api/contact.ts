@@ -83,6 +83,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   // Read Cloudflare Pages runtime secrets securely (never exposed to browser)
   const runtimeEnv = (locals as { runtime?: { env?: Record<string, string> } })?.runtime?.env || {};
   const turnstileSecret = runtimeEnv.TURNSTILE_SECRET_KEY || import.meta.env.TURNSTILE_SECRET_KEY || '';
+  const web3formsKey = runtimeEnv.WEB3FORMS_ACCESS_KEY || import.meta.env.WEB3FORMS_ACCESS_KEY || '';
   const resendApiKey = runtimeEnv.RESEND_API_KEY || import.meta.env.RESEND_API_KEY || '';
   const toEmail = runtimeEnv.CONTACT_TO_EMAIL || import.meta.env.CONTACT_TO_EMAIL || 'info@craneboost.com';
   const fromEmail =
@@ -114,21 +115,62 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
   }
 
-  // Strict honesty rule: NEVER fake success if mail delivery is unconfigured
+  const subject = selectedPackage
+    ? `[CraneBoost Enquiry] ${selectedPackage} — ${businessName}`
+    : `[CraneBoost Enquiry] ${service} — ${businessName}`;
+
+  // Option 1 (100% Free, No Custom Domain Needed): Web3Forms -> delivers directly to info@craneboost.com
+  if (web3formsKey) {
+    try {
+      const w3Res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          subject,
+          from_name: `${name} (${businessName})`,
+          replyto: email,
+          Name: name,
+          Business: businessName,
+          Email: email,
+          'Phone or Telegram': phone,
+          Service: service,
+          'Selected Package': selectedPackage || 'None selected',
+          'Estimated Budget': budget,
+          'Preferred Contact': preferredContact,
+          'Project Description': description,
+        }),
+      });
+      const w3Data = (await w3Res.json().catch(() => ({}))) as { success?: boolean; message?: string };
+      if (!w3Res.ok || !w3Data.success) {
+        console.error('[Contact API] Web3Forms delivery failed:', w3Res.status, w3Data);
+        return jsonResponse(
+          { ok: false, error: 'Email delivery failed on the mail server. Please contact us directly.' },
+          502,
+        );
+      }
+      return jsonResponse({ ok: true }, 200);
+    } catch (err) {
+      console.error('[Contact API] Web3Forms network error:', err);
+      return jsonResponse({ ok: false, error: 'Unable to reach email service right now.' }, 502);
+    }
+  }
+
+  // Option 2 (Custom Domain Upgrade): Resend API
+  // Strict honesty rule: NEVER fake success if neither Web3Forms nor Resend is configured
   if (!resendApiKey) {
     return jsonResponse(
       {
         ok: false,
         error:
-          'Automated email delivery is awaiting your Resend API key in Cloudflare Pages environment settings.',
+          'Automated email delivery is awaiting your free Web3Forms key (or Resend key) in Cloudflare Pages settings.',
       },
       503,
     );
   }
-
-  const subject = selectedPackage
-    ? `[CraneBoost Enquiry] ${selectedPackage} — ${businessName}`
-    : `[CraneBoost Enquiry] ${service} — ${businessName}`;
 
   const html = `
     <div style="font-family:Inter,Arial,sans-serif;color:#0A0B0E;max-width:620px;line-height:1.6;">
