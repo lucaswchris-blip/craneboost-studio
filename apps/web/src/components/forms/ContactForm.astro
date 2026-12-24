@@ -5,12 +5,14 @@ import {
   ENQUIRY_SERVICE_OPTIONS,
   ENQUIRY_TIMELINE_OPTIONS,
   ONE_TIME_PROJECTS,
+  PRICING_SETTINGS_DEFAULTS,
 } from '../../config/pricing';
-import type { OneTimeOffer, PricingPackage, SiteSettings } from '../../lib/types';
+import type { OneTimeOffer, PricingAddOn, PricingPackage, SiteSettings } from '../../lib/types';
 
 interface Props {
   packages: PricingPackage[];
   oneTimeOffers?: OneTimeOffer[];
+  addOns?: PricingAddOn[];
   settings: SiteSettings;
   idPrefix?: string;
   compact?: boolean;
@@ -19,6 +21,7 @@ interface Props {
 const {
   packages,
   oneTimeOffers = ONE_TIME_PROJECTS,
+  addOns = PRICING_SETTINGS_DEFAULTS.addOns,
   settings,
   idPrefix = 'page',
   compact = false,
@@ -27,6 +30,23 @@ const {
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 const formId = `${idPrefix}-project-enquiry-form`;
 const fieldId = (name: string) => `${idPrefix}-field-${name}`;
+
+function extractNumericPrice(priceText: string): number {
+  const match = String(priceText || '').match(/[\d,]+/);
+  if (!match) return 0;
+  const num = Number(match[0].replace(/,/g, ''));
+  return Number.isFinite(num) ? num : 0;
+}
+
+const parsedAddOns = (addOns && addOns.length > 0 ? addOns : PRICING_SETTINGS_DEFAULTS.addOns).map(
+  (addon, idx) => ({
+    id: `${idPrefix}-addon-${idx}`,
+    title: addon.title,
+    price: addon.price,
+    amount: extractNumericPrice(addon.price),
+    isFrom: /from/i.test(addon.price),
+  }),
+);
 ---
 
 <form
@@ -45,16 +65,17 @@ const fieldId = (name: string) => `${idPrefix}-field-${name}`;
     hidden
     class="mb-6 rounded-[8px] border border-[var(--color-brand-primary)]/30 bg-[var(--color-surface-sky)]/65 px-4 py-3 flex items-center justify-between gap-3"
   >
-    <div>
+    <div class="min-w-0">
       <p class="font-display text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-brand-primary)]">
         Selected Package / Reference
       </p>
       <p data-selected-package-display class="mt-0.5 font-display text-sm sm:text-base font-bold text-[var(--color-brand-navy)]"></p>
+      <p data-selected-total-pill hidden class="mt-1 text-xs font-semibold text-[var(--color-brand-primary)]"></p>
     </div>
     <button
       type="button"
       data-clear-package-btn
-      class="text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-brand-primary)] underline cursor-pointer"
+      class="shrink-0 text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-brand-primary)] underline cursor-pointer"
     >
       Change
     </button>
@@ -249,6 +270,88 @@ const fieldId = (name: string) => `${idPrefix}-field-${name}`;
     />
   </div>
 
+  <!-- Interactive Optional Add-Ons (Shown Automatically at Bottom When Any Package Is Selected) -->
+  <fieldset
+    data-addons-section
+    hidden
+    class="mt-6 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-5 sm:p-6"
+  >
+    <legend class="sr-only">Optional Add-Ons</legend>
+    <div>
+      <h3 class="font-display text-lg font-extrabold tracking-[-0.02em] text-[var(--color-ink)]">
+        Optional Add-Ons
+      </h3>
+      <p class="mt-1 text-xs sm:text-sm text-[var(--color-ink-muted)]">
+        Tick any extra services below to automatically add them to your selected package total.
+      </p>
+    </div>
+
+    <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+      {
+        parsedAddOns.map((addon) => (
+          <label
+            for={addon.id}
+            data-addon-card
+            class="flex items-start gap-3 rounded-[8px] border border-[var(--color-border)] bg-white p-3.5 transition-colors hover:border-[var(--color-brand-primary)]/60 has-[:checked]:border-[var(--color-brand-primary)] has-[:checked]:bg-[var(--color-surface-sky)]/45 cursor-pointer select-none"
+          >
+            <input
+              id={addon.id}
+              type="checkbox"
+              name="optionalAddOn"
+              value={`${addon.title} (${addon.price})`}
+              data-addon-checkbox
+              data-addon-title={addon.title}
+              data-addon-price-label={addon.price}
+              data-addon-amount={addon.amount}
+              data-addon-from={addon.isFrom ? 'true' : 'false'}
+              class="mt-0.5 h-5 w-5 shrink-0 rounded-[4px] accent-[var(--color-brand-primary)] cursor-pointer"
+            />
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold leading-snug text-[var(--color-ink)]">
+                {addon.title}
+              </span>
+              <span class="mt-1 block font-display text-xs font-bold text-[var(--color-brand-primary)]">
+                + {addon.price}
+              </span>
+            </span>
+          </label>
+        ))
+      }
+    </div>
+
+    <!-- Live Automatic Price Summary -->
+    <div
+      data-price-summary-box
+      class="mt-5 rounded-[8px] border border-[var(--color-brand-primary)]/25 bg-white p-4"
+    >
+      <div class="flex flex-col gap-1 text-xs text-[var(--color-ink-muted)]">
+        <div class="flex items-baseline justify-between gap-3">
+          <span>Base Package</span>
+          <span data-base-price-display class="font-display font-bold text-[var(--color-ink)]">₦0</span>
+        </div>
+        <div data-addons-subtotal-row hidden class="flex items-baseline justify-between gap-3">
+          <span data-addons-count-label>Selected Add-Ons (0)</span>
+          <span data-addons-subtotal-display class="font-display font-bold text-[var(--color-brand-primary)]">+ ₦0</span>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-3 border-t border-[var(--color-border)] flex items-baseline justify-between gap-4">
+        <div>
+          <span class="font-display text-sm font-bold text-[var(--color-ink)]">Estimated Total</span>
+          <span data-total-note class="block text-[0.7rem] text-[var(--color-ink-subtle)]">
+            Updated automatically based on your selections
+          </span>
+        </div>
+        <span
+          data-overall-total-display
+          class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--color-brand-primary)]"
+        >
+          ₦0
+        </span>
+      </div>
+    </div>
+  </fieldset>
+
   <!-- Cloudflare Turnstile Widget (active when PUBLIC_TURNSTILE_SITE_KEY is configured) -->
   {
     turnstileSiteKey && (
@@ -310,10 +413,21 @@ const fieldId = (name: string) => `${idPrefix}-field-${name}`;
     const descriptionField = form.querySelector('textarea[name="description"]');
     const banner = form.querySelector('[data-selected-package-banner]');
     const bannerText = form.querySelector('[data-selected-package-display]');
+    const bannerTotalPill = form.querySelector('[data-selected-total-pill]');
     const clearBtn = form.querySelector('[data-clear-package-btn]');
     const statusBox = form.querySelector('[data-form-status-alert]');
     const submitBtn = form.querySelector('button[type="submit"]');
     const submitLabel = form.querySelector('[data-submit-btn-label]');
+
+    // Interactive Optional Add-Ons & Live Calculator elements
+    const addOnsSection = form.querySelector('[data-addons-section]');
+    const addOnCheckboxes = Array.from(form.querySelectorAll('[data-addon-checkbox]'));
+    const basePriceDisplay = form.querySelector('[data-base-price-display]');
+    const addOnsSubtotalRow = form.querySelector('[data-addons-subtotal-row]');
+    const addOnsCountLabel = form.querySelector('[data-addons-count-label]');
+    const addOnsSubtotalDisplay = form.querySelector('[data-addons-subtotal-display]');
+    const overallTotalDisplay = form.querySelector('[data-overall-total-display]');
+    const totalNoteEl = form.querySelector('[data-total-note]');
 
     const newSubmissionId = () =>
       (typeof crypto !== 'undefined' && crypto.randomUUID
@@ -325,14 +439,106 @@ const fieldId = (name: string) => `${idPrefix}-field-${name}`;
     let lastSentFingerprint = '';
     let lastSentAt = 0;
 
-    const updatePackageBanner = (val) => {
-      if (!banner || !bannerText) return;
-      if (val) {
-        bannerText.textContent = val;
-        banner.hidden = false;
-      } else {
-        banner.hidden = true;
+    const formatNaira = (amount) => `₦${Number(amount || 0).toLocaleString('en-NG')}`;
+
+    const parseNairaFromLabel = (label) => {
+      const m = String(label || '').match(/₦\s*([\d,]+)/);
+      if (!m) return 0;
+      const num = Number(m[1].replace(/,/g, ''));
+      return Number.isFinite(num) ? num : 0;
+    };
+
+    const getSelectedAddOns = () =>
+      addOnCheckboxes
+        .filter((cb) => cb.checked)
+        .map((cb) => ({
+          title: cb.getAttribute('data-addon-title') || cb.value,
+          priceLabel: cb.getAttribute('data-addon-price-label') || '',
+          amount: Number(cb.getAttribute('data-addon-amount') || 0),
+          isFrom: cb.getAttribute('data-addon-from') === 'true',
+          fullLabel: cb.value,
+        }));
+
+    const recalculatePrice = () => {
+      const pkgVal = packageSelect ? packageSelect.value : '';
+      const hasPackage = Boolean(pkgVal && pkgVal.trim() !== '');
+
+      if (addOnsSection) {
+        addOnsSection.hidden = !hasPackage;
       }
+
+      if (!hasPackage) {
+        if (bannerTotalPill) bannerTotalPill.hidden = true;
+        return { baseAmount: 0, addOnsAmount: 0, totalAmount: 0, formattedTotal: '', selectedAddOns: [] };
+      }
+
+      const baseAmount = parseNairaFromLabel(pkgVal);
+      const isBaseFrom = /starting from/i.test(pkgVal);
+      const isCustomBase = baseAmount === 0;
+      const selectedAddOns = getSelectedAddOns();
+      const addOnsAmount = selectedAddOns.reduce((sum, item) => sum + item.amount, 0);
+      const hasAnyFrom = isBaseFrom || selectedAddOns.some((item) => item.isFrom);
+      const totalAmount = baseAmount + addOnsAmount;
+
+      let formattedTotal = '';
+      if (isCustomBase) {
+        formattedTotal =
+          addOnsAmount > 0
+            ? `Custom + ${hasAnyFrom ? 'From ' : ''}${formatNaira(addOnsAmount)}`
+            : 'Custom quotation';
+      } else {
+        formattedTotal = `${hasAnyFrom ? 'From ' : ''}${formatNaira(totalAmount)}`;
+      }
+
+      if (basePriceDisplay) {
+        basePriceDisplay.textContent = isCustomBase
+          ? 'Custom quotation'
+          : `${isBaseFrom ? 'From ' : ''}${formatNaira(baseAmount)}`;
+      }
+
+      if (addOnsSubtotalRow && addOnsCountLabel && addOnsSubtotalDisplay) {
+        addOnsSubtotalRow.hidden = selectedAddOns.length === 0;
+        addOnsCountLabel.textContent = `Selected Add-Ons (${selectedAddOns.length})`;
+        addOnsSubtotalDisplay.textContent = `+ ${formatNaira(addOnsAmount)}`;
+      }
+
+      if (overallTotalDisplay) {
+        overallTotalDisplay.textContent = formattedTotal;
+      }
+
+      if (totalNoteEl) {
+        totalNoteEl.textContent =
+          selectedAddOns.length > 0
+            ? `Includes ${selectedAddOns.length} selected add-on${selectedAddOns.length > 1 ? 's' : ''}`
+            : 'Tick any optional add-ons above to add them to this total';
+      }
+
+      if (bannerTotalPill) {
+        bannerTotalPill.hidden = false;
+        bannerTotalPill.textContent =
+          selectedAddOns.length > 0
+            ? `Estimated Total with ${selectedAddOns.length} add-on${selectedAddOns.length > 1 ? 's' : ''}: ${formattedTotal}`
+            : `Package Price: ${formattedTotal} · Optional add-ons available below`;
+      }
+
+      return { baseAmount, addOnsAmount, totalAmount, formattedTotal, selectedAddOns };
+    };
+
+    const updatePackageBanner = (val) => {
+      if (banner && bannerText) {
+        if (val) {
+          bannerText.textContent = val;
+          banner.hidden = false;
+        } else {
+          banner.hidden = true;
+        }
+      }
+      if (!val) {
+        addOnCheckboxes.forEach((cb) => {
+          cb.checked = false;
+        });
+      }
+      recalculatePrice();
     };
 
     const mapServiceValue = (raw) => {
@@ -386,6 +592,8 @@ const fieldId = (name: string) => `${idPrefix}-field-${name}`;
         if (descriptionField && !descriptionField.value) {
           descriptionField.placeholder = `Interested in ${paramPackage}. Tell us about your business, platforms, and goals...`;
         }
+      } else {
+        recalculatePrice();
       }
     };
 
@@ -396,11 +604,20 @@ const fieldId = (name: string) => `${idPrefix}-field-${name}`;
     // Also allow Side Panel triggers to prefill this form without page reload
     form.addEventListener('craneboost:prefill', (evt) => {
       const detail = evt.detail || {};
+      addOnCheckboxes.forEach((cb) => {
+        cb.checked = false;
+      });
       applyPrefill(detail.service || '', detail.package || '');
     });
 
     packageSelect?.addEventListener('change', () => {
       updatePackageBanner(packageSelect.value);
+    });
+
+    addOnCheckboxes.forEach((cb) => {
+      cb.addEventListener('change', () => {
+        recalculatePrice();
+      });
     });
 
     clearBtn?.addEventListener('click', () => {
@@ -448,7 +665,15 @@ const fieldId = (name: string) => `${idPrefix}-field-${name}`;
       clearFieldErrors();
       if (statusBox) statusBox.hidden = true;
 
+      const priceSummary = recalculatePrice();
       const formData = new FormData(form);
+      const rawPackage = String(formData.get('selectedPackage') || '').trim();
+      const addOnLabels = priceSummary.selectedAddOns.map((a) => a.fullLabel);
+      const combinedPackageSummary =
+        rawPackage && addOnLabels.length > 0
+          ? `${rawPackage} + Add-Ons: ${addOnLabels.join(', ')} | Estimated Total: ${priceSummary.formattedTotal}`
+          : rawPackage;
+
       const payload = {
         submissionId: currentSubmissionId,
         name: String(formData.get('name') || '').trim(),
@@ -456,7 +681,9 @@ const fieldId = (name: string) => `${idPrefix}-field-${name}`;
         email: String(formData.get('email') || '').trim(),
         whatsapp: String(formData.get('whatsapp') || '').trim(),
         service: String(formData.get('service') || '').trim(),
-        selectedPackage: String(formData.get('selectedPackage') || '').trim(),
+        selectedPackage: combinedPackageSummary,
+        selectedAddOns: addOnLabels,
+        estimatedTotal: priceSummary.formattedTotal || '',
         budget: String(formData.get('budget') || '').trim(),
         timeline: String(formData.get('timeline') || '').trim(),
         description: String(formData.get('description') || '').trim(),

@@ -70,6 +70,7 @@ const activeSections = sections.filter((s) => s.enabled !== false);
               subtitle: section.subheading || pricingSettings.subtitle,
             }}
             showBottomCta={!isHomepage}
+            showAddOns={!isHomepage}
             showImportantTerms={!isHomepage}
             eyebrow={section.eyebrow || 'Monthly Social Media Management'}
           />

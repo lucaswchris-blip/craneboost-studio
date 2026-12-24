@@ -34,6 +34,8 @@ interface ContactPayload {
   phone?: string;
   service?: string;
   selectedPackage?: string;
+  selectedAddOns?: string[];
+  estimatedTotal?: string;
   budget?: string;
   timeline?: string;
   description?: string;
@@ -78,6 +80,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const whatsapp = String(payload.whatsapp || payload.phone || '').trim();
   const service = String(payload.service || '').trim();
   const selectedPackage = String(payload.selectedPackage || '').trim();
+  const selectedAddOns = Array.isArray(payload.selectedAddOns)
+    ? payload.selectedAddOns.map((a) => String(a || '').trim()).filter(Boolean)
+    : [];
+  const estimatedTotal = String(payload.estimatedTotal || '').trim();
   const budget = String(payload.budget || '').trim();
   const timeline = String(payload.timeline || '').trim();
   const description = String(payload.description || '').trim();
@@ -257,6 +263,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
           'WhatsApp Number': whatsapp,
           Service: service,
           'Selected Package': selectedPackage || 'None selected',
+          'Selected Add-Ons': selectedAddOns.length > 0 ? selectedAddOns.join(', ') : 'None',
+          'Estimated Total': estimatedTotal || budget,
           'Estimated Budget': budget,
           'Preferred Timeline': timeline,
           'Reference Links': referenceLinks || 'None provided',
@@ -289,6 +297,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
             <tr><td style="padding:7px 0;color:#3E4856;"><strong>WhatsApp</strong></td><td>${escapeHtml(whatsapp)}</td></tr>
             <tr><td style="padding:7px 0;color:#3E4856;"><strong>Service</strong></td><td>${escapeHtml(service)}</td></tr>
             ${selectedPackage ? `<tr><td style="padding:7px 0;color:#3E4856;"><strong>Selected Package</strong></td><td style="color:#004AAD;font-weight:700;">${escapeHtml(selectedPackage)}</td></tr>` : ''}
+            ${selectedAddOns.length > 0 ? `<tr><td style="padding:7px 0;color:#3E4856;"><strong>Selected Add-Ons</strong></td><td>${escapeHtml(selectedAddOns.join(', '))}</td></tr>` : ''}
+            ${estimatedTotal ? `<tr><td style="padding:7px 0;color:#3E4856;"><strong>Estimated Total</strong></td><td style="color:#004AAD;font-weight:700;">${escapeHtml(estimatedTotal)}</td></tr>` : ''}
             <tr><td style="padding:7px 0;color:#3E4856;"><strong>Estimated Budget</strong></td><td>${escapeHtml(budget)}</td></tr>
             <tr><td style="padding:7px 0;color:#3E4856;"><strong>Timeline</strong></td><td>${escapeHtml(timeline)}</td></tr>
             ${referenceLinks ? `<tr><td style="padding:7px 0;color:#3E4856;"><strong>Reference Links</strong></td><td>${escapeHtml(referenceLinks)}</td></tr>` : ''}
