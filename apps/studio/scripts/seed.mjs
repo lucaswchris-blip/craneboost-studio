@@ -368,7 +368,7 @@ async function seed() {
       behanceUrl: 'https://www.behance.net/gallery/250164129/Video-Animations',
       featured: true,
       order: 6,
-      coverUrl: 'https://mir-s3-cdn-cf.behance.net/projects/404/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
+      coverUrl: 'https://mir-s3-cdn-cf.behance.net/projects/808/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
       coverAlt: 'Video edits and Animations cover',
       gallery: [],
       videoEmbeds: [
@@ -814,9 +814,9 @@ async function seed() {
   console.log('✓ Homepage Sections Builder seeded');
 
   // About Page Singleton
-  const founderImg = await uploadRemoteImage(
-    'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c81f92250213987.6a22ece94a905.jpg',
-    'favour-ajayi-inside-craneboost.webp',
+  const founderImg = await uploadLocalImage(
+    'brand-assets/founder-favour-ajayi.jpg',
+    'founder-favour-ajayi.jpg',
   );
   await client.createOrReplace({
     _id: 'aboutPage',
@@ -830,8 +830,7 @@ async function seed() {
     founderBio:
       'I am a multidisciplinary designer and social media manager dedicated to crafting visual systems at the crossroads of culture, emotion, and aesthetics. Beyond design, I manage digital presence for brands and companies, using storytelling to navigate identities and find the right balance between enduring values and constant change.',
     ...(founderImg ? { founderPortrait: { ...founderImg, alt: 'Favour Ajayi — Founder of CraneBoost Studio' } } : {}),
-    founderPortraitExternalUrl:
-      'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c81f92250213987.6a22ece94a905.jpg',
+    founderPortraitExternalUrl: '/images/founder-favour-ajayi.jpg',
     incorporationNote:
       'CraneBoost Studio operates under CRANEBOOST LIMITED (RC: 8173314), registered in Nigeria — combining creative craft with structured business accountability.',
     philosophyHeading: 'Creative Philosophy',

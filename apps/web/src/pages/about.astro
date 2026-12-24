@@ -29,13 +29,15 @@ const [settings, about] = await Promise.all([getSiteSettings(), getAboutPageData
     <Container as="div">
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-7" data-reveal>
-          <div class="overflow-hidden rounded-[10px] border border-[var(--color-border)] bg-white shadow-[var(--shadow-subtle)]">
+          <div class="overflow-hidden rounded-[10px] border border-[var(--color-border)] bg-white p-2 sm:p-3 shadow-[var(--shadow-subtle)]">
             <img
               src={about.founderPortrait.url}
               alt={about.founderPortrait.alt}
+              width="2000"
+              height="1000"
               loading="eager"
               decoding="async"
-              class="w-full h-auto block"
+              class="w-full h-auto object-contain block rounded-[6px]"
             />
           </div>
         </div>

@@ -239,16 +239,18 @@ const similarProjectHref = `/contact?service=${encodeURIComponent(prefillService
 
           <div class="space-y-8">
             {project.gallery[0]?.aspect === 'wide' ? (
-              <div class="space-y-8">
+              <div class="space-y-8 max-w-[1040px] mx-auto">
                 {project.gallery.map((item) => (
                   <figure class="overflow-hidden rounded-[8px] border border-[var(--color-border)] bg-white">
-                    <img
-                      src={item.url}
-                      alt={item.alt}
-                      loading="eager"
-                      decoding="async"
-                      class="w-full h-auto block"
-                    />
+                    <div class="bg-white p-2 sm:p-4 flex items-center justify-center">
+                      <img
+                        src={item.url}
+                        alt={item.alt}
+                        loading="eager"
+                        decoding="async"
+                        class="w-full max-w-[960px] h-auto object-contain block mx-auto"
+                      />
+                    </div>
                     {item.caption && (
                       <figcaption class="px-5 py-3.5 text-sm text-[var(--color-ink-muted)] border-t border-[var(--color-border)]">
                         {item.caption}
@@ -261,17 +263,19 @@ const similarProjectHref = `/contact?service=${encodeURIComponent(prefillService
               <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
                 {project.gallery.map((item, idx) => (
                   <figure
-                    class={`overflow-hidden rounded-[8px] border border-[var(--color-border)] bg-white ${
-                      idx === 0 ? 'md:col-span-2' : ''
+                    class={`overflow-hidden rounded-[8px] border border-[var(--color-border)] bg-white flex flex-col ${
+                      idx === 0 ? 'md:col-span-2 max-w-[820px] w-full mx-auto' : ''
                     }`}
                   >
-                    <div class="bg-[var(--color-surface-paper)] flex items-center justify-center">
+                    <div class="flex-1 bg-[var(--color-surface-paper)] p-4 sm:p-6 flex items-center justify-center">
                       <img
                         src={item.url}
                         alt={item.alt}
                         loading={idx < 4 ? 'eager' : 'lazy'}
                         decoding="async"
-                        class={`w-full h-auto block ${idx === 0 ? 'max-h-[760px] object-contain mx-auto' : 'object-cover'}`}
+                        class={`w-auto h-auto max-w-full object-contain rounded-[4px] shadow-[0_2px_14px_rgba(3,36,90,0.08)] mx-auto block ${
+                          idx === 0 ? 'max-h-[560px]' : 'max-h-[480px]'
+                        }`}
                       />
                     </div>
                     {item.caption && (

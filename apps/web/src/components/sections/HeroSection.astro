@@ -12,20 +12,24 @@ interface Props {
 
 const { section, projects, settings } = Astro.props;
 
+const leadProj = projects.find((p) => p.slug === 'brand-identity-designs') || projects[0];
+const secondProj = projects.find((p) => p.slug === 'music-art-covers') || projects[1];
+const thirdProj = projects.find((p) => p.slug === 'logos-and-info-card') || projects[2];
+
 const heroLead = section.heroImages?.[0] || {
-  url: projects[0]?.thumbnail.url,
-  alt: projects[0]?.thumbnail.alt || 'CraneBoost Studio Brand Identity Designs',
-  caption: projects[0]?.title || 'Brand Identity Designs',
+  url: leadProj?.thumbnail.url,
+  alt: leadProj?.thumbnail.alt || 'CraneBoost Studio Brand Identity Designs',
+  caption: leadProj?.title || 'Brand Identity Designs',
 };
 const heroSecond = section.heroImages?.[1] || {
-  url: projects[4]?.thumbnail.url || projects[1]?.thumbnail.url,
-  alt: projects[4]?.thumbnail.alt || 'CraneBoost Studio Campaign Art',
-  caption: projects[4]?.title || 'Music Art Covers',
+  url: secondProj?.thumbnail.url,
+  alt: secondProj?.thumbnail.alt || 'CraneBoost Studio Music Art Covers',
+  caption: secondProj?.title || 'Music Art Covers',
 };
 const heroThird = section.heroImages?.[2] || {
-  url: projects[3]?.thumbnail.url || projects[2]?.thumbnail.url,
-  alt: projects[3]?.thumbnail.alt || 'CraneBoost Studio Logos and Info-card',
-  caption: projects[3]?.title || 'Logos and Info-card',
+  url: thirdProj?.thumbnail.url,
+  alt: thirdProj?.thumbnail.alt || 'CraneBoost Studio Logos and Info-card',
+  caption: thirdProj?.title || 'Logos and Info-card',
 };
 ---
 
@@ -103,16 +107,16 @@ const heroThird = section.heroImages?.[2] || {
         </dl>
       </div>
 
-      <!-- Real Portfolio Visual Proof Composition -->
+      <!-- Real Portfolio Visual Proof Composition (Full Square Artwork, Zero Cropping) -->
       <div class="lg:col-span-5">
-        <div class="grid grid-cols-12 gap-3.5 items-end">
+        <div class="grid grid-cols-12 gap-3.5 items-center">
           <a
             href="/work/brand-identity-designs"
             data-track="portfolio_project_click"
             data-track-label="Hero Brand Identity Designs"
             class="group col-span-12 sm:col-span-7 overflow-hidden rounded-[8px] border border-[var(--color-border)] bg-white shadow-[var(--shadow-subtle)]"
           >
-            <div class="relative aspect-square overflow-hidden bg-[var(--color-brand-navy)]">
+            <div class="relative aspect-square overflow-hidden bg-[var(--color-surface-paper)] flex items-center justify-center">
               <img
                 src={heroLead.url}
                 alt={heroLead.alt}
@@ -120,7 +124,7 @@ const heroThird = section.heroImages?.[2] || {
                 height="800"
                 fetchpriority="high"
                 decoding="async"
-                class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                class="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
               />
             </div>
             <div class="flex items-center justify-between px-3.5 py-2.5 bg-white border-t border-[var(--color-border)]">
@@ -138,14 +142,14 @@ const heroThird = section.heroImages?.[2] || {
               data-track-label="Hero Music Art Covers"
               class="group overflow-hidden rounded-[8px] border border-[var(--color-border)] bg-white shadow-[var(--shadow-subtle)]"
             >
-              <div class="aspect-[4/3.6] overflow-hidden bg-[var(--color-surface-paper)]">
+              <div class="aspect-square overflow-hidden bg-[var(--color-surface-paper)] flex items-center justify-center">
                 <img
                   src={heroSecond.url}
                   alt={heroSecond.alt}
                   width="540"
-                  height="486"
+                  height="540"
                   decoding="async"
-                  class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  class="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
               </div>
               <div class="px-3 py-2 bg-white border-t border-[var(--color-border)] flex items-center justify-between gap-2">
@@ -162,14 +166,14 @@ const heroThird = section.heroImages?.[2] || {
               data-track-label="Hero Logos and Info-card"
               class="group overflow-hidden rounded-[8px] border border-[var(--color-border)] bg-white shadow-[var(--shadow-subtle)]"
             >
-              <div class="aspect-[4/3.6] overflow-hidden bg-[var(--color-brand-primary)]">
+              <div class="aspect-square overflow-hidden bg-[var(--color-brand-primary)] flex items-center justify-center">
                 <img
                   src={heroThird.url}
                   alt={heroThird.alt}
                   width="540"
-                  height="486"
+                  height="540"
                   decoding="async"
-                  class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  class="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
               </div>
               <div class="px-3 py-2 bg-white border-t border-[var(--color-border)] flex items-center justify-between gap-2">

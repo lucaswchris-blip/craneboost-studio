@@ -30,7 +30,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
       projectSlug: 'video-animations',
       projectTitle: 'Video & Animations',
       caption: 'Commercial 2D animations, brand reels & video edits produced in After Effects, Illustrator & CapCut.',
-      imageUrl: 'https://mir-s3-cdn-cf.behance.net/projects/404/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
+      imageUrl: 'https://mir-s3-cdn-cf.behance.net/projects/808/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
       imageAlt: 'CraneBoost Studio Video and Animations motion graphics portfolio preview',
     },
     ctaLabel: 'Request a Motion Quote',

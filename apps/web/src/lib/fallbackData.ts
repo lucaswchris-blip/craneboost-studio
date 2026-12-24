@@ -172,12 +172,12 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
     featured: true,
     order: 2,
     thumbnail: {
-      url: 'https://mir-s3-cdn-cf.behance.net/projects/404/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
+      url: 'https://mir-s3-cdn-cf.behance.net/projects/808/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
       alt: 'CraneBoost Studio Video and Animations motion graphics showcase cover',
       aspect: 'landscape',
     },
     coverImage: {
-      url: 'https://mir-s3-cdn-cf.behance.net/projects/404/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
+      url: 'https://mir-s3-cdn-cf.behance.net/projects/808/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
       alt: 'Video & Animations showcase cover by CraneBoost Studio',
       aspect: 'landscape',
     },
@@ -914,7 +914,7 @@ export const FALLBACK_ABOUT_PAGE: AboutPageData = {
   founderBio:
     'A multidisciplinary creative designer and social media strategist dedicated to building visual systems at the intersection of clarity, culture, and commercial impact. Under Favour’s direction, CraneBoost Studio helps brands replace scattered visuals with cohesive design, motion, and reliable monthly execution.',
   founderPortrait: {
-    url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c81f92250213987.6a22ece94a905.jpg',
+    url: '/images/founder-favour-ajayi.jpg',
     alt: 'Favour Ajayi — Founder and Creative Director of CraneBoost Studio',
     aspect: 'wide',
   },

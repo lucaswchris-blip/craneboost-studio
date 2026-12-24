@@ -88,8 +88,9 @@ export function getOptimizedImageUrl(
         return builder
           .image(image.sanityImage as Record<string, unknown>)
           .width(width)
+          .fit('max')
           .auto('format')
-          .quality(85)
+          .quality(92)
           .url();
       } catch {
         // Fallback to direct URL if sanityImage lacks asset reference
@@ -314,7 +315,7 @@ export async function getAboutPageData(options?: {
       cms.founderPortrait?.url
         ? {
             ...cms.founderPortrait,
-            url: getOptimizedImageUrl(cms.founderPortrait, 1400) || cms.founderPortrait.url,
+            url: getOptimizedImageUrl(cms.founderPortrait, 1800) || cms.founderPortrait.url,
           }
         : FALLBACK_ABOUT_PAGE.founderPortrait,
     approachPoints:
