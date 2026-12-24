@@ -24,11 +24,11 @@ const isSecondaryExternal = secondaryHref.startsWith('http');
         <div class="lg:col-span-8">
           <Eyebrow tone="inverse">{section.eyebrow || 'Start a Project'}</Eyebrow>
           <h2 class="mt-4 type-h1 text-white">
-            {section.heading || 'Ready to upgrade how your business looks and communicates online?'}
+            {section.heading || 'Ready to start your project?'}
           </h2>
           {
             section.subheading && (
-              <p class="mt-5 text-[1.0625rem] sm:text-lg leading-relaxed text-[#e0effe] max-w-[58ch]">
+              <p class="mt-4 text-[1.0625rem] sm:text-lg leading-relaxed text-[#e0effe] max-w-[54ch]">
                 {section.subheading}
               </p>
             )
@@ -41,9 +41,9 @@ const isSecondaryExternal = secondaryHref.startsWith('http');
             variant="inverse"
             size="lg"
             trackEvent="contact_button_click"
-            trackLabel="Final CTA Request a Project Quote"
+            trackLabel="Final CTA Get a Quote"
           >
-            {section.primaryCtaLabel || 'Request a Project Quote'}
+            {section.primaryCtaLabel || 'Get a Quote'}
             <span aria-hidden="true">→</span>
           </Button>
           {

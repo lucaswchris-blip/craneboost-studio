@@ -21,25 +21,25 @@ const [settings, projects] = await Promise.all([getSiteSettings(), getProjects()
         <div class="lg:col-span-8">
           <Eyebrow>Our Work</Eyebrow>
           <h1 class="mt-4 type-h1 text-[var(--color-ink)]">
-            Creative work across motion, social design, flyers, and brand identity.
+            Selected client work.
           </h1>
-          <p class="mt-5 type-lead">
-            Every case study below showcases real CraneBoost Studio projects—preserved at original visual integrity and linked directly to our official Behance portfolio.
+          <p class="mt-4 type-lead">
+            Explore our motion videos, social media graphics, flyers, brand identities, and campaigns — each linked to Behance.
           </p>
         </div>
 
         <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
           <Button href={settings.behanceUrl} variant="secondary" size="md" external>
-            Official Behance Profile ↗
+            Behance Profile ↗
           </Button>
           <Button
             href="/contact"
             variant="primary"
             size="md"
             trackEvent="contact_button_click"
-            trackLabel="Portfolio Header Quote CTA"
+            trackLabel="Portfolio Header Start a Project"
           >
-            Request a Project Quote →
+            Start a Project →
           </Button>
         </div>
       </div>
@@ -57,23 +57,23 @@ const [settings, projects] = await Promise.all([getSiteSettings(), getProjects()
   <section class="py-[var(--section-space-sm)] bg-[var(--color-surface-paper)] border-t border-[var(--color-border)]">
     <Container as="div" class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
       <div>
-        <h2 class="type-h3 text-[var(--color-ink)]">Need design, motion, or social media management?</h2>
+        <h2 class="type-h3 text-[var(--color-ink)]">Need work like this for your business?</h2>
         <p class="mt-1.5 text-[0.95rem] text-[var(--color-ink-muted)]">
-          Tell us about your business goals and request a clear scope and project quotation.
+          Send your brief and get a clear project quote.
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
         <Button href="/services#packages" variant="secondary" size="md">
-          View Pricing & Packages
+          View Pricing
         </Button>
         <Button
           href="/contact"
           variant="primary"
           size="md"
           trackEvent="contact_button_click"
-          trackLabel="Portfolio Footer Quote CTA"
+          trackLabel="Portfolio Footer Get a Quote"
         >
-          Request a Project Quote →
+          Get a Quote →
         </Button>
       </div>
     </Container>

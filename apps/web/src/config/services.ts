@@ -2,9 +2,7 @@ import type { ServiceCategoryGroup } from '../lib/types';
 
 /**
  * THREE-CATEGORY AGENCY SERVICE ARCHITECTURE — CraneBoost Studio
- * Organises all existing CraneBoost capabilities (Motion, Graphic Design,
- * Advertising Creatives, Brand Identity, Content Creation, Strategy, Account Management)
- * into three clear buyer-oriented categories without losing existing services.
+ * Direct, plain-English descriptions telling clients exactly what they get.
  */
 export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
   {
@@ -12,9 +10,9 @@ export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
     code: 'Category A',
     number: '01',
     title: 'Motion and Advertising',
-    headline: 'Motion graphics and animated adverts built to communicate offers and capture attention.',
+    headline: 'Animated videos and motion graphics that capture attention fast.',
     description:
-      'Static visuals alone are easy to scroll past. Our motion and advertising work helps businesses communicate offers clearly, highlight product value, and stop attention across social feeds, launch campaigns, and digital screens.',
+      'We create promotional motion graphics, product animations, and short video adverts that explain your offer clearly and stop people from scrolling past.',
     deliverables: [
       'Promotional motion graphics',
       'Animated advertisements',
@@ -24,16 +22,15 @@ export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
       'Social media video content',
       'Campaign animations',
     ],
-    intendedAudience:
-      'Startups, SMEs, product brands, and established companies running launches, promotional sales, or paid social adverts.',
+    intendedAudience: 'Businesses running product launches, sales promotions, or paid social ads.',
     portfolioPreview: {
       projectSlug: 'video-animations',
       projectTitle: 'Video & Animations',
-      caption: 'Commercial 2D animations, brand reels & video edits produced in After Effects, Illustrator & CapCut.',
+      caption: '2D brand animations, motion reels, and short-form video edits.',
       imageUrl: 'https://mir-s3-cdn-cf.behance.net/projects/808/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
       imageAlt: 'CraneBoost Studio Video and Animations motion graphics portfolio preview',
     },
-    ctaLabel: 'Request a Motion Quote',
+    ctaLabel: 'Get a Quote',
     ctaHref: '/contact?service=Motion%20Graphics',
     relatedServiceSlugs: ['motion-graphics', 'advertising-creatives'],
   },
@@ -42,9 +39,9 @@ export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
     code: 'Category B',
     number: '02',
     title: 'Social Media Design',
-    headline: 'Cohesive graphics, carousels, flyers, and brand visuals that build immediate credibility.',
+    headline: 'Clean flyers, carousels, and brand visuals that build instant trust.',
     description:
-      'Your visual presentation decides how seriously customers take your business within seconds. We design crisp, brand-consistent graphics, flyers, product layouts, and visual identity kits engineered for clarity on mobile screens.',
+      'We design sharp social graphics, promotional flyers, and brand identity assets so your business looks credible on every screen.',
     deliverables: [
       'Social media graphics',
       'Instagram carousels',
@@ -54,16 +51,15 @@ export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
       'Brand consistency & identity collateral',
       'Social media content creation',
     ],
-    intendedAudience:
-      'Nigerian SMEs, personal brands, retail & e-commerce stores, and international businesses seeking agency-grade design consistency.',
+    intendedAudience: 'Nigerian SMEs, personal brands, retail stores, and international clients.',
     portfolioPreview: {
       projectSlug: 'brand-identity-designs',
       projectTitle: 'Brand Identity Designs',
-      caption: '31-piece social media visual system and promotional flyer series.',
+      caption: 'Cohesive social media graphics and promotional flyer series.',
       imageUrl: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/94112f250097091.6a16e87cee91e.jpg',
       imageAlt: 'CraneBoost Studio social media design campaign preview',
     },
-    ctaLabel: 'Request Design Quote',
+    ctaLabel: 'Get a Quote',
     ctaHref: '/contact?service=Social%20Media%20Design',
     relatedServiceSlugs: ['graphic-design', 'content-creation', 'brand-identity-design'],
   },
@@ -72,9 +68,9 @@ export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
     code: 'Category C',
     number: '03',
     title: 'Social Media Management',
-    headline: 'Structured monthly planning, design, copywriting, and consistent account execution.',
+    headline: 'Monthly planning, design, captions, and consistent posting.',
     description:
-      'Inconsistent posting quietly costs growing businesses trust and inbound leads. We manage your monthly calendar from strategy and post design through caption writing, scheduling, and performance reporting so your brand stays active and aligned.',
+      'We plan, create, and manage your social media content so your pages stay active and consistent.',
     deliverables: [
       'Content planning',
       'Monthly content calendars',
@@ -84,16 +80,15 @@ export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
       'Account consistency & weekday engagement',
       'Content performance reporting',
     ],
-    intendedAudience:
-      'Founders, growing SMEs, and established companies that want a dependable agency team managing their monthly online presence.',
+    intendedAudience: 'Founders and growing companies that want reliable monthly execution.',
     portfolioPreview: {
       projectSlug: 'flyer-aesthetics',
       projectTitle: 'Flyer & Aesthetics',
-      caption: 'Commercial flyers, social promotions, and campaign creatives designed for active audiences.',
+      caption: 'Commercial flyers, product labels, and social campaign visuals.',
       imageUrl: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/cf8826250168551.6a1876c9de991.png',
       imageAlt: 'CraneBoost Studio commercial social media and flyer portfolio preview',
     },
-    ctaLabel: 'Compare Monthly Packages',
+    ctaLabel: 'View Packages',
     ctaHref: '/services#packages',
     relatedServiceSlugs: [
       'social-media-management',

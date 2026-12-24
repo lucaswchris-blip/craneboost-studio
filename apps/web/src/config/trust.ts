@@ -1,7 +1,6 @@
 /**
  * CREATIVE PROCESS & TRUST / CLARITY CONFIGURATION — CraneBoost Studio
- * Straightforward, transparent expectations for prospective clients.
- * No invented refund policies, no unrealistic delivery-time promises, no fake guarantees.
+ * Short, plain-English terms. No invented guarantees or refund policies.
  */
 
 export interface ProcessStep {
@@ -22,67 +21,63 @@ export const CREATIVE_PROCESS_STEPS: ProcessStep[] = [
     number: '01',
     label: 'Step 1',
     title: 'Discovery',
-    description:
-      'You explain your business, target audience, project scope, and objectives so we understand exactly what needs to be communicated.',
+    description: 'Tell us about your business, audience, and project goals.',
   },
   {
     number: '02',
     label: 'Step 2',
     title: 'Strategy',
-    description:
-      'CraneBoost Studio defines the creative direction, deliverables, visual requirements, and quotation before any work starts.',
+    description: 'We confirm the creative direction, deliverables, and final quote.',
   },
   {
     number: '03',
     label: 'Step 3',
     title: 'Production',
-    description:
-      'Design, animation, and content production begin after scope approval and confirmation of the required project deposit.',
+    description: 'Design or animation starts after approval and the agreed deposit.',
   },
   {
     number: '04',
     label: 'Step 4',
     title: 'Delivery',
-    description:
-      'Completed assets go through the agreed review and revision process before final export files or scheduled posts are delivered.',
+    description: 'We review together, complete agreed revisions, and deliver final files.',
   },
 ];
 
 export const TRUST_AND_CLARITY_ITEMS: TrustPolicyItem[] = [
   {
     number: '01',
-    title: 'What Clients Receive',
+    title: 'What You Receive',
     description:
-      'Clean, ready-to-publish visual files (high-resolution PNG/JPG for static designs, MP4 for motion graphics) or approved monthly content calendars and reports for management clients.',
+      'Ready-to-post PNG/JPG designs, MP4 motion videos, or monthly content calendars and reports for managed accounts.',
   },
   {
     number: '02',
-    title: 'How Revisions Work',
+    title: 'Revisions',
     description:
-      'Each deliverable includes one structured revision round focused on refining the approved direction. Additional revision rounds or scope changes are quoted clearly before execution.',
+      'Each deliverable includes one structured revision round. Extra revisions or new scope changes are quoted clearly first.',
   },
   {
     number: '03',
-    title: 'How Project Deposits Work',
+    title: 'Deposits & Payment',
     description:
-      'One-time projects require an agreed deposit before production starts. The remaining payment follows the agreed delivery terms. Monthly packages are billed in advance for the service month with no automatic card charges.',
+      'One-time projects require an agreed deposit before work starts, with the balance following delivery terms. Monthly plans are invoiced per month with no automatic card charges.',
   },
   {
     number: '04',
-    title: 'What Clients Need to Provide',
+    title: 'What We Need From You',
     description:
-      'Existing brand logos/guidelines (if available), accurate product or offer details, high-resolution product photos or raw video footage for edits, and timely feedback during review.',
+      'Your logo (if available), accurate offer details, product photos or raw video clips, and timely review feedback.',
   },
   {
     number: '05',
-    title: 'How Delivery Works',
+    title: 'Delivery',
     description:
-      'Timelines are confirmed in your quotation based on scope and workload. Final assets are shared cleanly via cloud download link or scheduled directly for managed social media accounts.',
+      'Delivery dates are confirmed in your quote based on scope. Final files are sent via download link or scheduled directly for managed pages.',
   },
   {
     number: '06',
-    title: 'Monthly Management vs. One-Time Design',
+    title: 'Monthly vs. One-Time Work',
     description:
-      'One-time projects cover standalone deliverables (flyers, bundles, motion adverts, or campaigns). Monthly management provides ongoing planning, regular content design, captions, scheduling, and reporting each month.',
+      'One-time projects cover standalone flyers, bundles, or motion adverts. Monthly management gives you ongoing planning, posts, captions, and reporting.',
   },
 ];

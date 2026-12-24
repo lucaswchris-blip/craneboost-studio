@@ -168,13 +168,16 @@ const stageHeightClass =
       {
         collectionBadge && (
           <span
-            class={`pointer-events-none absolute bottom-2.5 right-2.5 z-20 rounded-[5px] px-2.5 py-1 font-display text-[0.68rem] font-bold tracking-[0.04em] backdrop-blur-sm ${
-              isDark
-                ? 'bg-[var(--color-brand-abyss)]/80 text-white border border-white/15'
-                : 'bg-white/88 text-[var(--color-brand-navy)] border border-[var(--color-border-strong)]/70 shadow-xs'
+            class={`pointer-events-none absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1.5 rounded-[5px] px-2.5 py-1 font-display text-[0.68rem] font-bold tracking-[0.04em] backdrop-blur-sm ${
+              videoCount > 0
+                ? 'bg-[var(--color-brand-primary)] text-white shadow-xs'
+                : isDark
+                  ? 'bg-[var(--color-brand-abyss)]/80 text-white border border-white/15'
+                  : 'bg-white/88 text-[var(--color-brand-navy)] border border-[var(--color-border-strong)]/70 shadow-xs'
             }`}
           >
-            {collectionBadge}
+            {videoCount > 0 && <span aria-hidden="true">▶</span>}
+            <span>{collectionBadge}</span>
           </span>
         )
       }

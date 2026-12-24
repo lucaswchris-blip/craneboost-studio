@@ -72,9 +72,9 @@ const [settings, about] = await Promise.all([getSiteSettings(), getAboutPageData
         <div class="lg:col-span-6" data-reveal>
           <Eyebrow>{about.philosophyHeading}</Eyebrow>
           <h2 class="mt-3 type-h2 text-[var(--color-ink)]">
-            Balanced between polished craft and authentic expression.
+            Clear design built for real business results.
           </h2>
-          <p class="mt-5 text-[1rem] leading-relaxed text-[var(--color-ink-muted)]">
+          <p class="mt-4 text-[1rem] leading-relaxed text-[var(--color-ink-muted)]">
             {about.philosophyBody}
           </p>
         </div>
@@ -82,9 +82,9 @@ const [settings, about] = await Promise.all([getSiteSettings(), getAboutPageData
         <div class="lg:col-span-6" data-reveal>
           <Eyebrow>{about.edgeHeading}</Eyebrow>
           <h2 class="mt-3 type-h2 text-[var(--color-ink)]">
-            Art direction united with active digital management.
+            Design, motion, and social management in one studio.
           </h2>
-          <p class="mt-5 text-[1rem] leading-relaxed text-[var(--color-ink-muted)]">
+          <p class="mt-4 text-[1rem] leading-relaxed text-[var(--color-ink-muted)]">
             {about.edgeBody}
           </p>
         </div>
@@ -122,8 +122,8 @@ const [settings, about] = await Promise.all([getSiteSettings(), getAboutPageData
         <div class="lg:col-span-5" data-reveal>
           <Eyebrow>Production Fluency</Eyebrow>
           <h2 class="mt-3 type-h2 text-[var(--color-ink)]">Tools & workflow</h2>
-          <p class="mt-4 text-[0.95rem] leading-relaxed text-[var(--color-ink-muted)]">
-            Every design system, promotional campaign, and short-form video edit is crafted using industry-standard creative software alongside emerging AI tools for concept development and exploration.
+          <p class="mt-3 text-[0.95rem] leading-relaxed text-[var(--color-ink-muted)]">
+            Industry-standard design and video tools we use every day.
           </p>
           <ul class="mt-6 flex flex-wrap gap-2.5">
             {
@@ -178,12 +178,12 @@ const [settings, about] = await Promise.all([getSiteSettings(), getAboutPageData
             variant="inverse"
             size="lg"
             trackEvent="contact_button_click"
-            trackLabel="About Page Quote CTA"
+            trackLabel="About Page Start a Project"
           >
-            {about.ctaButtonLabel || 'Request a Project Quote'} →
+            {about.ctaButtonLabel || 'Start a Project'} →
           </Button>
           <Button href="/work" variant="inverse-outline" size="lg">
-            Explore Our Work
+            View Our Work
           </Button>
         </div>
       </div>

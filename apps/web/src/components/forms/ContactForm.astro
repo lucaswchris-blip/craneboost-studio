@@ -4,15 +4,17 @@ import {
   ENQUIRY_BUDGET_OPTIONS,
   ENQUIRY_SERVICE_OPTIONS,
   ENQUIRY_TIMELINE_OPTIONS,
+  ONE_TIME_PROJECTS,
 } from '../../config/pricing';
-import type { PricingPackage, SiteSettings } from '../../lib/types';
+import type { OneTimeOffer, PricingPackage, SiteSettings } from '../../lib/types';
 
 interface Props {
   packages: PricingPackage[];
+  oneTimeOffers?: OneTimeOffer[];
   settings: SiteSettings;
 }
 
-const { packages, settings } = Astro.props;
+const { packages, oneTimeOffers = ONE_TIME_PROJECTS, settings } = Astro.props;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 ---
 
@@ -187,10 +189,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
             return <option value={label}>{label}</option>;
           })
         }
-        <option value="Flyer Design (Starting from ₦10,000)">Flyer Design (Starting from ₦10,000)</option>
-        <option value="Social Media Design Bundle (Starting from ₦15,000)">Social Media Design Bundle (Starting from ₦15,000)</option>
-        <option value="Motion Graphics (Starting from ₦15,000)">Motion Graphics (Starting from ₦15,000)</option>
-        <option value="Promotional Campaign Package (Custom quotation)">Promotional Campaign Package (Custom quotation)</option>
+        {
+          oneTimeOffers.map((offer) => {
+            const label = `${offer.name} (${offer.startingPrice})`;
+            return <option value={label}>{label}</option>;
+          })
+        }
       </select>
     </div>
   </div>
@@ -247,7 +251,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
   <!-- Submit Row -->
   <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <Button id="submit-enquiry-btn" type="submit" variant="primary" size="lg" class="w-full sm:w-auto">
-      <span id="submit-btn-label">Submit Project Enquiry</span>
+      <span id="submit-btn-label">Send Enquiry</span>
       <span aria-hidden="true">→</span>
     </Button>
 
@@ -480,7 +484,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
       isSubmitting = true;
       if (submitBtn) submitBtn.disabled = true;
-      if (submitLabel) submitLabel.textContent = 'Submitting Enquiry...';
+      if (submitLabel) submitLabel.textContent = 'Sending Enquiry...';
 
       try {
         const res = await fetch('/api/contact', {
@@ -517,7 +521,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       } finally {
         isSubmitting = false;
         if (submitBtn) submitBtn.disabled = false;
-        if (submitLabel) submitLabel.textContent = 'Submit Project Enquiry';
+        if (submitLabel) submitLabel.textContent = 'Send Enquiry';
       }
     });
   })();

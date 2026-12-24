@@ -3,6 +3,28 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { createClient } from '@sanity/client';
 
+interface D1PreparedStatementLike {
+  bind: (...values: unknown[]) => {
+    run: () => Promise<{ success?: boolean; meta?: { changes?: number; last_row_id?: number } }>;
+  };
+}
+
+interface D1DatabaseLike {
+  prepare: (sql: string) => D1PreparedStatementLike;
+}
+
+interface RuntimeEnv {
+  ENQUIRIES_DB?: D1DatabaseLike;
+  TURNSTILE_SECRET_KEY?: string;
+  PUBLIC_SANITY_PROJECT_ID?: string;
+  PUBLIC_SANITY_DATASET?: string;
+  SANITY_WRITE_TOKEN?: string;
+  WEB3FORMS_ACCESS_KEY?: string;
+  RESEND_API_KEY?: string;
+  CONTACT_TO_EMAIL?: string;
+  CONTACT_FROM_EMAIL?: string;
+}
+
 interface ContactPayload {
   submissionId?: string;
   name?: string;
@@ -62,6 +84,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const referenceLinks = String(payload.referenceLinks || '').trim();
   const sourcePage = String(payload.sourcePage || '').trim().slice(0, 300);
   const rawSubmissionId = String(payload.submissionId || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  const submissionId =
+    rawSubmissionId || `enq-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
   if (name.length < 2 || name.length > 120) {
     return jsonResponse({ ok: false, error: 'Please enter your full name.' }, 400);
@@ -91,8 +115,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
     );
   }
 
-  // Read Cloudflare Pages runtime secrets securely (never exposed to browser)
-  const runtimeEnv = (locals as { runtime?: { env?: Record<string, string> } })?.runtime?.env || {};
+  // Read Cloudflare Pages runtime bindings & secrets securely (never exposed to browser)
+  const runtimeEnv = ((locals as { runtime?: { env?: RuntimeEnv } })?.runtime?.env || {}) as RuntimeEnv;
+  const enquiriesDb = runtimeEnv.ENQUIRIES_DB;
   const turnstileSecret = runtimeEnv.TURNSTILE_SECRET_KEY || import.meta.env.TURNSTILE_SECRET_KEY || '';
   const sanityProjectId =
     runtimeEnv.PUBLIC_SANITY_PROJECT_ID || import.meta.env.PUBLIC_SANITY_PROJECT_ID || '';
@@ -101,13 +126,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const sanityWriteToken = runtimeEnv.SANITY_WRITE_TOKEN || import.meta.env.SANITY_WRITE_TOKEN || '';
   const web3formsKey = runtimeEnv.WEB3FORMS_ACCESS_KEY || import.meta.env.WEB3FORMS_ACCESS_KEY || '';
   const resendApiKey = runtimeEnv.RESEND_API_KEY || import.meta.env.RESEND_API_KEY || '';
-  const toEmail = runtimeEnv.CONTACT_TO_EMAIL || import.meta.env.CONTACT_TO_EMAIL || 'craneboost@gmail.com';
+  const rawToEmail = runtimeEnv.CONTACT_TO_EMAIL || import.meta.env.CONTACT_TO_EMAIL || 'craneboost@gmail.com';
+  const toEmail = rawToEmail.toLowerCase() === 'info@craneboost.com' ? 'craneboost@gmail.com' : rawToEmail;
   const fromEmail =
     runtimeEnv.CONTACT_FROM_EMAIL ||
     import.meta.env.CONTACT_FROM_EMAIL ||
     'CraneBoost Studio Enquiries <enquiries@craneboost.studio>';
 
-  // Optional Cloudflare Turnstile verification when configured
+  // Cloudflare Turnstile verification when configured
   if (turnstileSecret) {
     const token = String(payload.turnstileToken || '').trim();
     if (!token) {
@@ -135,10 +161,46 @@ export const POST: APIRoute = async ({ request, locals }) => {
     ? `[CraneBoost Studio Quote] ${selectedPackage} — ${businessName}`
     : `[CraneBoost Studio Quote] ${service} — ${businessName}`;
 
+  let savedToDatabase = false;
   let savedToSanity = false;
   let emailSent = false;
 
-  // 1. Primary Persistence: Save enquiry directly to Sanity CMS Inbox (with duplicate protection)
+  // 1. Primary Production Persistence: Cloudflare D1 Database (craneboost-enquiries / ENQUIRIES_DB)
+  if (enquiriesDb) {
+    try {
+      const result = await enquiriesDb
+        .prepare(
+          `INSERT OR IGNORE INTO enquiries (
+            submission_id, name, business_name, email, whatsapp,
+            service, selected_package, budget, timeline,
+            description, reference_links, source_page, status
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`,
+        )
+        .bind(
+          submissionId,
+          name,
+          businessName,
+          email,
+          whatsapp,
+          service,
+          selectedPackage || '',
+          budget,
+          timeline,
+          description,
+          referenceLinks || '',
+          sourcePage,
+        )
+        .run();
+
+      if (result && result.success !== false) {
+        savedToDatabase = true;
+      }
+    } catch (err) {
+      console.error('[Contact API] Cloudflare D1 persistence failed:', err);
+    }
+  }
+
+  // 2. Sanity CMS Leads Inbox Persistence (mirrors enquiries into Sanity Studio when SANITY_WRITE_TOKEN is set)
   if (sanityProjectId && sanityWriteToken) {
     try {
       const sanityClient = createClient({
@@ -149,9 +211,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         useCdn: false,
       });
 
-      const docId = rawSubmissionId
-        ? `enquiry-${rawSubmissionId}`
-        : `enquiry-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const docId = `enquiry-${submissionId}`;
 
       await sanityClient.createIfNotExists({
         _id: docId,
@@ -169,7 +229,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         referenceLinks: referenceLinks || '',
         description,
         sourcePage,
-        submissionId: rawSubmissionId || docId,
+        submissionId,
       });
       savedToSanity = true;
     } catch (err) {
@@ -177,7 +237,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
   }
 
-  // 2. Optional Email Notification via Web3Forms (100% Free, No Domain Required) -> craneboost@gmail.com
+  // 3. Optional Free Email Alert via Web3Forms -> craneboost@gmail.com
   if (web3formsKey) {
     try {
       const w3Res = await fetch('https://api.web3forms.com/submit', {
@@ -214,7 +274,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
   }
 
-  // 3. Optional Email Notification via Resend API (when custom verified domain is added)
+  // 4. Optional Email Notification via Resend API -> craneboost@gmail.com
   if (!emailSent && resendApiKey) {
     const html = `
       <div style="font-family:Inter,Arial,sans-serif;color:#0A0B0E;max-width:620px;line-height:1.6;">
@@ -265,11 +325,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
   }
 
-  // Strict honesty rule: return 200 ONLY if saved to Sanity CMS Inbox or delivered by email
-  if (savedToSanity || emailSent) {
+  // Strict honesty rule: return HTTP 200 ONLY when saved to D1, Sanity, or delivered by email
+  if (savedToDatabase || savedToSanity || emailSent) {
     return jsonResponse(
       {
         ok: true,
+        referenceId: submissionId,
+        savedToDatabase,
         savedToInbox: savedToSanity,
         emailNotified: emailSent,
       },
@@ -281,7 +343,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     {
       ok: false,
       error:
-        'Enquiry delivery is not yet connected in this environment (configure SANITY_WRITE_TOKEN or WEB3FORMS_ACCESS_KEY).',
+        'We could not save your enquiry right now. Please email craneboost@gmail.com or message us on Telegram.',
     },
     503,
   );

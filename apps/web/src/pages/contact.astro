@@ -3,28 +3,35 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/ui/Container.astro';
 import Eyebrow from '../components/ui/Eyebrow.astro';
 import ContactForm from '../components/forms/ContactForm.astro';
-import { getPricingPackages, getSiteSettings } from '../lib/sanity';
+import { getPricingPackages, getPricingSettings, getSiteSettings } from '../lib/sanity';
 
-const [settings, packages] = await Promise.all([
+const [settings, packages, pricingSettings] = await Promise.all([
   getSiteSettings(),
   getPricingPackages(),
+  getPricingSettings(),
 ]);
+
+const activePackages = packages.filter((p) => p.published !== false);
+const monthlyPriceList = activePackages
+  .map((pkg) => `${pkg.name} (${pkg.priceDisplay}${pkg.billingPeriod})`)
+  .join(', ');
+const lowestOneTime = pricingSettings.oneTimeOffers?.[0]?.startingPrice || 'Starting from ₦10,000';
 ---
 
 <BaseLayout
-  title="Request a Project Quote — Contact CraneBoost Studio Lagos, Nigeria"
-  description="Request a quote from CraneBoost Studio for motion graphics, social media design, promotional flyers, brand identity, or monthly social media management in Lagos, Nigeria and internationally."
+  title="Get a Quote — Contact CraneBoost Studio Lagos, Nigeria"
+  description="Contact CraneBoost Studio for motion graphics, social media design, flyers, brand identity, or monthly social media management. Email craneboost@gmail.com or submit your project brief."
   settings={settings}
 >
   <section class="bg-white border-b border-[var(--color-border)] py-14 sm:py-20">
     <Container as="div">
       <div class="max-w-3xl">
-        <Eyebrow>Request a Project Quote</Eyebrow>
+        <Eyebrow>Start a Project</Eyebrow>
         <h1 class="mt-4 type-h1 text-[var(--color-ink)]">
-          Tell us about your business and creative goals.
+          Get a quote for your next project.
         </h1>
-        <p class="mt-5 type-lead">
-          Share your brief for a one-time design or motion project, or choose a monthly social media management package. Every enquiry is reviewed directly by our studio team.
+        <p class="mt-4 type-lead">
+          Share your brief or pick a monthly package. We review every enquiry and reply with clear pricing and next steps.
         </p>
       </div>
     </Container>
@@ -35,15 +42,19 @@ const [settings, packages] = await Promise.all([
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-start">
         <!-- Main Structured Project Enquiry Form -->
         <div class="lg:col-span-8">
-          <ContactForm packages={packages} settings={settings} />
+          <ContactForm
+            packages={activePackages}
+            oneTimeOffers={pricingSettings.oneTimeOffers}
+            settings={settings}
+          />
         </div>
 
-        <!-- Direct Studio Channels & Pricing Quick Links Sidebar -->
+        <!-- Direct Studio Channels & Centralised Pricing Sidebar -->
         <aside class="lg:col-span-4 space-y-6">
           <div class="rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-7">
-            <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">Direct Channels</h2>
+            <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">Direct Contact</h2>
             <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-              Prefer a quick conversation before sending a full brief? Reach CraneBoost Studio directly.
+              Reach CraneBoost Studio directly via email or Telegram.
             </p>
 
             <dl class="mt-6 space-y-5 text-sm">
@@ -137,7 +148,7 @@ const [settings, packages] = await Promise.all([
 
               <div class="pt-4 border-t border-[var(--color-border)]">
                 <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
-                  Studio Base
+                  Registered Studio
                 </dt>
                 <dd class="mt-1 text-[var(--color-ink-muted)]">
                   {settings.location} · {settings.legalEntity} ({settings.cacNumber})
@@ -148,10 +159,10 @@ const [settings, packages] = await Promise.all([
 
           <div class="rounded-[10px] border border-[var(--color-brand-primary)]/20 bg-[var(--color-surface-sky)]/55 p-6">
             <h3 class="font-display text-base font-bold text-[var(--color-brand-navy)]">
-              Transparent Pricing & Starting Offers
+              Current Pricing
             </h3>
             <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-              Monthly social media management: Starter (₦100,000), Growth (₦175,000), and Growth Plus (₦250,000). One-time creative projects start from ₦10,000.
+              Monthly management: {monthlyPriceList}. One-time projects: {lowestOneTime}.
             </p>
             <div class="mt-4 flex flex-col gap-2">
               <a
@@ -173,10 +184,10 @@ const [settings, packages] = await Promise.all([
             <h3 class="font-display text-sm font-bold uppercase tracking-[0.1em] text-[var(--color-brand-navy)]">
               What Happens Next
             </h3>
-            <ol class="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-              <li><strong class="text-[var(--color-ink)]">1. Brief Review:</strong> We review your requirements, references, and target timeline.</li>
-              <li><strong class="text-[var(--color-ink)]">2. Scope & Quote:</strong> You receive a clear breakdown of deliverables, pricing, and deposit terms.</li>
-              <li><strong class="text-[var(--color-ink)]">3. Production:</strong> Work begins once direction and the agreed deposit are confirmed.</li>
+            <ol class="mt-3 space-y-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+              <li><strong class="text-[var(--color-ink)]">1. Review:</strong> We check your brief and timeline.</li>
+              <li><strong class="text-[var(--color-ink)]">2. Quote:</strong> You receive deliverables, cost, and deposit terms.</li>
+              <li><strong class="text-[var(--color-ink)]">3. Start:</strong> Work begins once approved and deposit is confirmed.</li>
             </ol>
           </div>
         </aside>

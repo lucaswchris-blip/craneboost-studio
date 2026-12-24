@@ -17,13 +17,13 @@ const { section } = Astro.props;
   <Container as="div">
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <SectionHeading
-        eyebrow={section.eyebrow || 'Core Agency Services'}
-        heading={section.heading || 'Three focused disciplines built to help your business stand out and convert.'}
+        eyebrow={section.eyebrow || 'Services Overview'}
+        heading={section.heading || 'Three ways we help your business grow.'}
         subheading={section.subheading}
       />
       <div class="flex flex-wrap gap-3 shrink-0">
         <Button href={section.primaryCtaHref || '/services'} variant="secondary" size="md">
-          {section.primaryCtaLabel || 'Explore All Services'}
+          {section.primaryCtaLabel || 'View All Services'}
           <span aria-hidden="true">→</span>
         </Button>
       </div>
@@ -82,7 +82,7 @@ const { section } = Astro.props;
                 href={`/services#${cat.id}`}
                 class="inline-flex items-center gap-1.5 px-2 py-1.5 text-sm font-semibold text-[var(--color-brand-primary)] hover:underline"
               >
-                View deliverables &amp; examples →
+                View deliverables →
               </a>
             </div>
           </article>

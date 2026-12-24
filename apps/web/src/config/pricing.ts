@@ -2,12 +2,10 @@ import type { OneTimeOffer, PricingPackage, PricingSettings } from '../lib/types
 
 /**
  * CENTRAL PRICING CONFIGURATION — CraneBoost Studio
- * Update monthly management packages, one-time project starting offers,
- * optional add-ons, and enquiry budget tiers from this single file
- * (and keep Sanity Studio Pricing documents synchronized).
+ * Single source of truth for monthly packages, one-time project offers,
+ * add-ons, and enquiry budget tiers across every page.
  *
- * Policy: No subscriptions or automatic billing. All packages and one-time
- * projects are quoted and invoiced cleanly upon scope confirmation.
+ * Policy: No automatic card billing or subscriptions.
  */
 
 export const MONTHLY_PACKAGES: PricingPackage[] = [
@@ -21,7 +19,7 @@ export const MONTHLY_PACKAGES: PricingPackage[] = [
     postsSummary: '8 designed posts / month',
     storiesSummary: 'Stories available as add-on',
     platformsSummary: '1 social media platform',
-    description: 'Built for small businesses establishing a clean, consistent social media presence.',
+    description: 'For small businesses building a clean, steady presence on one platform.',
     features: [
       '1 social media platform',
       '8 designed posts per month',
@@ -33,12 +31,12 @@ export const MONTHLY_PACKAGES: PricingPackage[] = [
       'Monthly performance report',
     ],
     notIncluded: [
-      'Short-form video edits & stories (available as add-ons)',
-      'Paid advertising spend & ad campaign management',
+      'Short video edits & stories (available as add-ons)',
+      'Paid ad spend & ad management',
       'On-location photography or filming',
     ],
-    howToRequest: 'Select Starter below to submit your brand brief and confirm your start date.',
-    ctaLabel: 'Request Starter Package',
+    howToRequest: 'Pick Starter to share your brief and confirm your start date.',
+    ctaLabel: 'Start With Starter',
     order: 1,
     published: true,
   },
@@ -53,7 +51,7 @@ export const MONTHLY_PACKAGES: PricingPackage[] = [
     postsSummary: '12 designed posts + 2 short videos / month',
     storiesSummary: '4 stories / month',
     platformsSummary: '2 social media platforms',
-    description: 'Ideal for growing businesses looking to increase visibility, consistency, and engagement.',
+    description: 'For growing businesses that need regular posts, short videos, and active replies.',
     features: [
       '2 social media platforms',
       '12 designed posts per month',
@@ -68,11 +66,11 @@ export const MONTHLY_PACKAGES: PricingPackage[] = [
       'Monthly performance report',
     ],
     notIncluded: [
-      'Paid advertising budgets & Facebook/Instagram ad management (add-on available)',
+      'Paid ad spend & ad management (add-on available)',
       'On-location photography or filming',
     ],
-    howToRequest: 'Select Growth below to book your onboarding brief and monthly content plan.',
-    ctaLabel: 'Request Growth Package',
+    howToRequest: 'Pick Growth to confirm your platforms and monthly calendar.',
+    ctaLabel: 'Start With Growth',
     order: 2,
     published: true,
   },
@@ -86,7 +84,7 @@ export const MONTHLY_PACKAGES: PricingPackage[] = [
     postsSummary: '20 designed posts + 4 short videos / month',
     storiesSummary: '8 stories / month',
     platformsSummary: '3 social media platforms',
-    description: 'Designed for established brands seeking comprehensive, multi-platform social media management.',
+    description: 'For established brands that need multi-platform content, ads management, and bi-weekly reviews.',
     features: [
       '3 social media platforms',
       '20 designed posts per month',
@@ -103,11 +101,11 @@ export const MONTHLY_PACKAGES: PricingPackage[] = [
       'Twice-monthly strategy consultations',
     ],
     notIncluded: [
-      'Paid advertising spend (paid directly by client to ad platforms)',
+      'Paid ad spend (paid directly by client to ad platforms)',
       'On-location photography or filming',
     ],
-    howToRequest: 'Select Growth Plus below to schedule a strategy alignment and onboarding.',
-    ctaLabel: 'Request Growth Plus',
+    howToRequest: 'Pick Growth Plus to align on platforms and onboarding.',
+    ctaLabel: 'Start With Growth Plus',
     order: 3,
     published: true,
   },
@@ -120,14 +118,13 @@ export const ONE_TIME_PROJECTS: OneTimeOffer[] = [
     slug: 'flyer-design',
     startingPrice: 'Starting from ₦10,000',
     serviceValue: 'Flyer Design',
-    summary:
-      'High-clarity promotional flyers, launch posters, and event visuals crafted for immediate mobile and print legibility.',
+    summary: 'Clean promotional flyers and event posters built to read clearly on phones and print.',
     deliverables: [
-      'Custom concept tailored to your offer & brand',
-      'High-resolution digital & social-ready export',
-      'One structured revision round included',
+      'Custom layout for your offer',
+      'High-resolution social & print export',
+      '1 revision round included',
     ],
-    idealFor: 'Product launches, sales promotions, events, and announcements.',
+    idealFor: 'Sales promos, product launches, and events.',
   },
   {
     code: 'B',
@@ -135,14 +132,13 @@ export const ONE_TIME_PROJECTS: OneTimeOffer[] = [
     slug: 'social-media-design-bundle',
     startingPrice: 'Starting from ₦15,000',
     serviceValue: 'Social Media Design',
-    summary:
-      'Cohesive multi-post graphics or swipeable carousel visuals designed to elevate your feed without a monthly retainer.',
+    summary: 'A matching set of branded posts or carousels without a monthly plan.',
     deliverables: [
-      'Coordinated social graphics or carousel set',
-      'Consistent typography & brand colour application',
-      'Platform-optimised aspect ratios (1:1 / 4:5)',
+      'Coordinated post or carousel set',
+      'Matched brand colours & typography',
+      'Ready-to-post 1:1 or 4:5 sizes',
     ],
-    idealFor: 'SMEs, personal brands, and campaigns needing a cohesive content batch.',
+    idealFor: 'SMEs and personal brands needing a fresh content batch.',
   },
   {
     code: 'C',
@@ -150,14 +146,13 @@ export const ONE_TIME_PROJECTS: OneTimeOffer[] = [
     slug: 'motion-graphics',
     startingPrice: 'Starting from ₦15,000',
     serviceValue: 'Motion Graphics',
-    summary:
-      'Attention-grabbing logo animations, short-form animated adverts, and product motion cuts built for modern feeds.',
+    summary: 'Short animated adverts, logo reveals, and product motion videos built to grab attention.',
     deliverables: [
-      'Animated advert, logo reveal, or product motion cut',
-      'Paced for vertical Reels/TikTok or widescreen display',
-      'Ready-to-publish MP4 export after review',
+      'Custom 2D animation or video advert',
+      'Formatted for Reels, TikTok, or widescreen',
+      'Final MP4 export + 1 revision round',
     ],
-    idealFor: 'Businesses promoting offers, launches, and brand visibility through video.',
+    idealFor: 'Product highlights, promos, and paid social ads.',
   },
   {
     code: 'D',
@@ -165,26 +160,23 @@ export const ONE_TIME_PROJECTS: OneTimeOffer[] = [
     slug: 'promotional-campaign-package',
     startingPrice: 'Custom quotation',
     serviceValue: 'Other',
-    summary:
-      'Combined visual direction, campaign graphics, flyers, and motion adverts tailored to a specific launch or seasonal push.',
+    summary: 'A full launch kit combining flyers, carousels, and animated adverts for one campaign.',
     deliverables: [
-      'Unified campaign visual direction',
-      'Mix of static flyers, carousels & motion creatives',
-      'Tailored scope based on complexity & workload',
+      'Unified campaign direction',
+      'Mix of static graphics & motion videos',
+      'Scope tailored to your deliverables',
     ],
-    idealFor: 'Brands launching new products, seasonal sales, or multi-channel campaigns.',
+    idealFor: 'New product launches and seasonal sales pushes.',
   },
 ];
 
 export const PRICING_SETTINGS_DEFAULTS: PricingSettings = {
   sectionTitle: 'Monthly Social Media Management Packages',
-  subtitle:
-    'Structured monthly creative and account management for Nigerian and international businesses. No automatic billing or hidden subscriptions.',
+  subtitle: 'Clear monthly plans for Nigerian and international businesses. No automatic card billing.',
   oneTimeTitle: 'One-Time Creative Projects',
-  oneTimeSubtitle:
-    'Need specific creative deliverables without a monthly commitment? Explore our starting offers below — final quotes are tailored to complexity, deliverables, and workload.',
+  oneTimeSubtitle: 'Need designs or motion videos without a monthly plan? Start here.',
   oneTimeDisclaimer:
-    'Prices shown above are starting rates, not fixed prices for every brief. Custom quotations are provided after reviewing your project scope. One-time projects require an agreed deposit before production begins.',
+    'These are starting prices, not fixed rates. Final quotes depend on scope and workload. One-time projects require an agreed deposit before production starts.',
   oneTimeOffers: ONE_TIME_PROJECTS,
   addOnsTitle: 'Optional Add-Ons',
   addOns: [
@@ -195,19 +187,18 @@ export const PRICING_SETTINGS_DEFAULTS: PricingSettings = {
     { title: 'Ad management for Starter and Growth', price: '₦20,000/month' },
     { title: 'Brand identity design', price: 'From ₦35,000' },
   ],
-  importantInfoTitle: 'Important Information',
+  importantInfoTitle: 'Important Terms',
   importantNotes: [
-    'Advertising budgets are paid separately by clients directly to ad platforms.',
+    'Ad budgets are paid separately by clients directly to ad platforms.',
     'Photography and on-location filming are quoted separately.',
-    'Each content item includes one structured revision round.',
-    'Monthly post counts refer to total content pieces, which may be adapted across platforms.',
-    'Short video editing uses client-supplied footage unless motion graphics are specified.',
-    'No automatic subscriptions or recurring card charges — invoicing follows agreed terms.',
+    'Each content item includes one revision round.',
+    'Monthly post counts cover total pieces adapted across platforms.',
+    'Short video edits use client-supplied footage unless motion graphics are ordered.',
+    'No automatic card billing — monthly plans are invoiced per cycle.',
   ],
-  ctaHeading: 'Not sure which package fits your business?',
-  ctaText:
-    'Tell us your goals and deliverables and we will prepare a clear project quote or monthly recommendation.',
-  ctaButtonLabel: 'Request a Project Quote',
+  ctaHeading: 'Not sure which plan fits?',
+  ctaText: 'Share your goals and we will recommend the right package or send a custom quote.',
+  ctaButtonLabel: 'Get a Quote',
 };
 
 export const ENQUIRY_BUDGET_OPTIONS = [

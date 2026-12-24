@@ -9,7 +9,7 @@ Your website is engineered so you never need to edit source code to publish new 
 - **Hosting:** Cloudflare Pages (`$0` free tier — project name `craneboost-studio`)
 - **CMS Backend & Image CDN:** Sanity (`$0` free tier — project `x0ql6e1n` at `sanity.io/manage`)
 - **Primary Contact Email:** `craneboost@gmail.com` *(configurable via environment variables — do not rely on the expired `craneboost.com` domain)*
-- **Client Enquiries Inbox:** Built directly into Sanity Studio under **Project Enquiries (Inbox)**, with optional free email alerts via Web3Forms (`craneboost@gmail.com`) or Resend.
+- **Client Enquiries Storage (Live Now — \$0):** Every `/contact` submission is automatically saved into **Cloudflare D1 SQL Database** (`craneboost-enquiries` → `enquiries` table in your Cloudflare Dashboard under **Storage & Databases → D1 SQL Database**), can also mirror into **Sanity Studio → Project Enquiries (Inbox)** when `SANITY_WRITE_TOKEN` is added, and supports free email alerts to `craneboost@gmail.com` via Web3Forms (`WEB3FORMS_ACCESS_KEY`).
 
 ---
 

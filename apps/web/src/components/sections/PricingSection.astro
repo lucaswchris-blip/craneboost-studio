@@ -194,7 +194,7 @@ const activePackages = packages.filter((p) => p.published !== false);
               {pricingSettings.addOnsTitle || 'Optional Add-Ons'}
             </h3>
             <p class="mt-1.5 text-sm text-[var(--color-ink-muted)]">
-              Add extra platforms, post designs, short video edits, account setup, or brand identity to any monthly package.
+              Add extra platforms, posts, short video edits, account setup, or brand identity to any plan.
             </p>
 
             <ul class="mt-6 divide-y divide-[var(--color-border)] border-t border-[var(--color-border)]">
@@ -233,7 +233,7 @@ const activePackages = packages.filter((p) => p.published !== false);
             </div>
 
             <p class="mt-6 pt-5 border-t border-[var(--color-border)] text-xs font-medium text-[var(--color-ink-muted)]">
-              All monthly prices are in Nigerian Naira (₦). International quotes are available in USD upon enquiry.
+              Prices are in Nigerian Naira (₦). International USD quotes are available on request.
             </p>
           </div>
         </div>
@@ -249,11 +249,11 @@ const activePackages = packages.filter((p) => p.published !== false);
         >
           <div class="max-w-xl">
             <h3 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-white">
-              {pricingSettings.ctaHeading || 'Not sure which package fits your business?'}
+              {pricingSettings.ctaHeading || 'Not sure which plan fits?'}
             </h3>
             <p class="mt-2.5 text-base leading-relaxed text-[#d3e4fa]">
               {pricingSettings.ctaText ||
-                'Tell us your goals and deliverables and we will prepare a clear project quote or monthly recommendation.'}
+                'Share your goals and we will recommend the right package or send a custom quote.'}
             </p>
           </div>
           <div class="shrink-0">
@@ -262,9 +262,9 @@ const activePackages = packages.filter((p) => p.published !== false);
               variant="inverse"
               size="lg"
               trackEvent="contact_button_click"
-              trackLabel="Pricing Banner Request Quote"
+              trackLabel="Pricing Banner Get a Quote"
             >
-              {pricingSettings.ctaButtonLabel || 'Request a Project Quote'}
+              {pricingSettings.ctaButtonLabel || 'Get a Quote'}
               <span aria-hidden="true">→</span>
             </Button>
           </div>

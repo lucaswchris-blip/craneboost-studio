@@ -41,7 +41,7 @@ export const FALLBACK_SITE_SETTINGS: SiteSettings = {
     { label: 'Contact', href: '/contact' },
   ],
   footerTagline:
-    'A Lagos-based creative agency delivering strategic graphic design, motion graphics, and monthly social media management for growing Nigerian and international businesses.',
+    'Graphic design, motion videos, and social media management for growing businesses in Nigeria and worldwide.',
   footerLegalNote: 'CRANEBOOST LIMITED (RC: 8173314) · Lagos, Nigeria',
   seoDefaultTitle: 'CraneBoost Studio — Design, Motion & Social Media Management in Lagos, Nigeria',
   seoDefaultDescription:
@@ -739,20 +739,20 @@ export const FALLBACK_PRICING_SETTINGS: PricingSettings = PRICING_SETTINGS_DEFAU
 export const FALLBACK_HOMEPAGE: HomepageData = {
   seoTitle: 'CraneBoost Studio — Design, Motion & Social Media Management in Lagos, Nigeria',
   seoDescription:
-    'Design, motion graphics, and social media management for growing Nigerian and international businesses. View real agency work, transparent Naira pricing, and request a project quote.',
+    'We create graphics, motion videos, and social media content that help Nigerian and international businesses stand out online.',
   sections: [
     {
       _key: 'sec-hero',
       sectionType: 'hero',
       enabled: true,
       layoutVariant: 'editorial',
-      eyebrow: 'Creative Agency · Lagos, Nigeria & International',
+      eyebrow: 'Creative Studio · Lagos, Nigeria & Worldwide',
       heading: 'Design, Motion and Social Media Management for Growing Businesses.',
       subheading:
-        'We help businesses build a stronger online presence through strategic visual design, motion graphics and consistent social media content.',
-      primaryCtaLabel: 'Request a Project Quote',
+        'We create graphics, motion videos, and social media content that help your business stand out online.',
+      primaryCtaLabel: 'Start a Project',
       primaryCtaHref: '/contact',
-      secondaryCtaLabel: 'Explore Our Work',
+      secondaryCtaLabel: 'View Our Work',
       secondaryCtaHref: '/work',
       heroImages: [
         {
@@ -762,10 +762,10 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
           aspect: 'square',
         },
         {
-          url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/18c558250170055.6a187d3b3b7b6.jpg',
-          alt: 'Campaign cover artwork created by CraneBoost Studio',
-          caption: 'Music Art Covers',
-          aspect: 'square',
+          url: 'https://mir-s3-cdn-cf.behance.net/projects/808/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
+          alt: 'CraneBoost Studio motion graphics and video animations showcase',
+          caption: 'Video & Animations',
+          aspect: 'landscape',
         },
         {
           url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/c5878b250169273.6a187a0b97028.png',
@@ -780,11 +780,11 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       sectionType: 'whatWeDo',
       enabled: true,
       layoutVariant: 'minimal',
-      eyebrow: 'Core Agency Services',
-      heading: 'Three focused disciplines built to help your business stand out and convert.',
+      eyebrow: 'Services Overview',
+      heading: 'Three ways we help your business grow.',
       subheading:
-        'Serving startups, SMEs, personal brands, and established companies across Nigeria and internationally.',
-      primaryCtaLabel: 'Explore All Services & Deliverables',
+        'Choose a one-time design or motion project, or let us manage your social media every month.',
+      primaryCtaLabel: 'View All Services',
       primaryCtaHref: '/services',
     },
     {
@@ -792,11 +792,11 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       sectionType: 'selectedWork',
       enabled: true,
       layoutVariant: 'editorial',
-      eyebrow: 'Selected Portfolio Projects',
-      heading: 'Creative work that builds authority before you say a word.',
+      eyebrow: 'Selected Work',
+      heading: 'Work that speaks for itself.',
       subheading:
-        'Explore real agency projects across motion graphics, social media designs, commercial flyers, brand identity, and campaigns.',
-      primaryCtaLabel: 'Explore Full Portfolio',
+        'Real flyers, brand identities, social graphics, and motion videos created for clients.',
+      primaryCtaLabel: 'View Our Work',
       primaryCtaHref: '/work',
       featuredProjectSlugs: [
         'brand-identity-designs',
@@ -810,29 +810,26 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       sectionType: 'whyCraneBoost',
       enabled: true,
       layoutVariant: 'split',
-      eyebrow: 'Why Choose CraneBoost Studio',
-      heading: 'Built as a serious creative partner — not a one-off freelancer.',
-      body: 'Growing businesses often struggle with scattered visuals, inconsistent posting, and designers who do not understand commercial positioning. CraneBoost Studio (CRANEBOOST LIMITED, RC: 8173314) unites brand direction, motion production, and structured social media execution under one accountable roof.',
+      eyebrow: 'Why CraneBoost Studio',
+      heading: 'Clear work. No guesswork.',
+      body: 'We combine graphic design, motion videos, and social media management in one registered Lagos studio (CRANEBOOST LIMITED, RC: 8173314).',
       primaryCtaLabel: 'About CraneBoost Studio',
       primaryCtaHref: '/about',
       points: [
         {
           number: '01',
-          title: 'Visual Clarity That Commands Trust',
-          description:
-            'Minimal, deliberate graphic and motion direction tailored to make SMEs and established companies look credible on first impression.',
+          title: 'Built for Clarity',
+          description: 'Clean layouts that help customers understand your offer in seconds.',
         },
         {
           number: '02',
-          title: 'Design, Motion & Management Under One Roof',
-          description:
-            'No disjointed hand-offs between separate designers, video editors, and social media managers — every asset speaks one cohesive brand language.',
+          title: 'Design, Motion & Social Together',
+          description: 'Your flyers, videos, and monthly posts share one consistent brand style.',
         },
         {
           number: '03',
-          title: 'Transparent Pricing & Registered Accountability',
-          description:
-            'Incorporated in Nigeria (RC: 8173314) with upfront Naira starting rates, clear deposit terms, defined deliverables, and direct communication.',
+          title: 'Transparent Terms',
+          description: 'Upfront Naira rates, agreed deposits, and structured revisions from day one.',
         },
       ],
     },
@@ -841,10 +838,10 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       sectionType: 'ourApproach',
       enabled: true,
       layoutVariant: 'editorial',
-      eyebrow: 'Our Creative Process',
-      heading: 'Four structured steps from project brief to final delivery.',
+      eyebrow: 'Our Process',
+      heading: 'How we work.',
       subheading:
-        'A clear, dependable workflow so you always know what happens next, what is required, and how revisions are handled.',
+        'We learn about your business, plan the content, create the designs, and deliver the final work.',
       points: CREATIVE_PROCESS_STEPS.map((s) => ({
         number: s.number,
         title: s.title,
@@ -856,7 +853,7 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       sectionType: 'pricing',
       enabled: true,
       layoutVariant: 'editorial',
-      eyebrow: 'Monthly Retainers',
+      eyebrow: 'Monthly Management Packages',
       heading: PRICING_SETTINGS_DEFAULTS.sectionTitle,
       subheading: PRICING_SETTINGS_DEFAULTS.subtitle,
     },
@@ -865,7 +862,7 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       sectionType: 'oneTimeProjects',
       enabled: true,
       layoutVariant: 'minimal',
-      eyebrow: 'Project-Based Work',
+      eyebrow: 'One-Time Services',
       heading: PRICING_SETTINGS_DEFAULTS.oneTimeTitle,
       subheading: PRICING_SETTINGS_DEFAULTS.oneTimeSubtitle,
     },
@@ -875,9 +872,9 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       enabled: true,
       layoutVariant: 'editorial',
       eyebrow: 'Working With Us',
-      heading: 'Clear expectations before production starts.',
+      heading: 'Clear terms before we start.',
       subheading:
-        'Straightforward terms covering deliverables, revisions, deposits, and how monthly management differs from one-time projects.',
+        'What you receive, how revisions and deposits work, and how monthly plans compare to one-time work.',
     },
     {
       _key: 'sec-testimonials',
@@ -893,26 +890,26 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       enabled: true,
       layoutVariant: 'dark',
       eyebrow: 'Start a Project',
-      heading: 'Ready to upgrade how your business looks and communicates online?',
+      heading: 'Ready to start your project?',
       subheading:
-        'Tell us what you need — a single flyer, motion advert, brand identity, or full monthly social media management — and receive a clear project quote.',
-      primaryCtaLabel: 'Request a Project Quote',
+        'Send your brief or pick a monthly package. We reply with clear pricing and next steps.',
+      primaryCtaLabel: 'Get a Quote',
       primaryCtaHref: '/contact',
-      secondaryCtaLabel: 'Message on Telegram',
-      secondaryCtaHref: 'https://t.me/+2348161545269',
+      secondaryCtaLabel: 'View Our Work',
+      secondaryCtaHref: '/work',
     },
   ],
 };
 
 export const FALLBACK_ABOUT_PAGE: AboutPageData = {
   eyebrow: 'About CraneBoost Studio',
-  headline: 'A creative agency built for businesses that take their brand seriously.',
+  headline: 'A Lagos creative studio built for clear, consistent brands.',
   introduction:
-    'CraneBoost Studio is a registered creative design, motion graphics, and social media management agency based in Lagos, Nigeria, serving startups, SMEs, personal brands, and established companies locally and internationally.',
+    'CraneBoost Studio (CRANEBOOST LIMITED, RC: 8173314) is a creative design and social media agency in Lagos, Nigeria. We help startups, SMEs, and international brands stand out with graphic design, motion graphics, and monthly social media management.',
   founderName: 'Favour Ajayi',
   founderRole: 'Founder & Creative Director',
   founderBio:
-    'A multidisciplinary creative designer and social media strategist dedicated to building visual systems at the intersection of clarity, culture, and commercial impact. Under Favour’s direction, CraneBoost Studio helps brands replace scattered visuals with cohesive design, motion, and reliable monthly execution.',
+    'Favour Ajayi is a multidisciplinary designer and social media manager focused on clear visual communication. He leads brand design, motion direction, and social strategy at CraneBoost Studio.',
   founderPortrait: {
     url: '/images/founder-favour-ajayi.jpg',
     alt: 'Favour Ajayi — Founder and Creative Director of CraneBoost Studio',
