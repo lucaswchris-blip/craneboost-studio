@@ -1,204 +1,169 @@
-# CRANEBOOST.STUDIO — Website & CMS Owner Manual
+# CRANEBOOST STUDIO — Website & CMS Owner Manual
 
-Welcome to the official owner guide for **craneboost.studio**.  
-Your website is engineered so you never need to edit source code to publish new portfolio work, update services or Naira pricing packages, change homepage copy, or reorder homepage sections.
+Welcome to the official owner guide for **CraneBoost Studio**.  
+Your website is engineered so you never need to edit source code to publish new portfolio work, update services or Naira pricing packages, review client enquiries, change homepage copy, or reorder homepage sections.
 
-- **Live Website (Free Cloudflare Pages):** `https://craneboost-web.pages.dev` *(upgradeable anytime to `https://craneboost.studio`)*
+- **Live Website (Free Cloudflare Pages):** `https://craneboost-studio.pages.dev` *(upgradeable anytime to `https://craneboost.studio`)*
 - **CMS Admin Studio (Free Sanity Hosting):** `https://craneboost-studio.sanity.studio` *(upgradeable anytime to `https://studio.craneboost.studio`)*
 - **Source Repository:** `https://github.com/lucaswchris-blip/craneboost-studio`
-- **Hosting:** Cloudflare Pages (`$0` free tier)
-- **CMS Backend & Image CDN:** Sanity (`$0` free tier — `sanity.io/manage`)
-- **Contact Form Delivery:** Web3Forms (`$0` free tier, no custom domain needed) or Resend (`$0` free tier with custom domain)
+- **Hosting:** Cloudflare Pages (`$0` free tier — project name `craneboost-studio`)
+- **CMS Backend & Image CDN:** Sanity (`$0` free tier — project `x0ql6e1n` at `sanity.io/manage`)
+- **Primary Contact Email:** `craneboost@gmail.com` *(configurable via environment variables — do not rely on the expired `craneboost.com` domain)*
+- **Client Enquiries Inbox:** Built directly into Sanity Studio under **Project Enquiries (Inbox)**, with optional free email alerts via Web3Forms (`craneboost@gmail.com`) or Resend.
 
 ---
 
 ## 1. How to Log Into the CMS
 
-1. Open **`https://studio.craneboost.studio`** in any desktop or mobile web browser (completely independent of the Antigravity workspace).
+1. Open **`https://craneboost-studio.sanity.studio`** in any desktop or mobile web browser (completely independent of Antigravity).
 2. Click **Sign in** using the Sanity account linked to your studio project (Google, GitHub, or email/password).
-3. Once authenticated, the **CraneBoost CMS** sidebar opens on the left with all content areas clearly organised:
-   - **Homepage Builder** — show, hide, reorder, and edit homepage sections
-   - **Global Website Settings** — logos, favicon, approved brand accent token, Telegram, TikTok, Behance, email, navigation, SEO defaults
-   - **About CraneBoost Page** — founder bio, portrait, CAC incorporation (`RC: 8173314`), philosophy, tools, work history
-   - **Pricing Add-Ons & Terms** — package section title, optional add-ons, important notes, bottom CTA
-   - **Portfolio Projects** — all case studies and artwork galleries
-   - **Services** — all studio services
-   - **Social Media Packages (₦)** — Starter, Growth, and Premium packages
-   - **Verified Testimonials** — publish real client feedback whenever available
+3. Once authenticated, the **CraneBoost Studio CMS** sidebar opens on the left:
+   - **Project Enquiries (Inbox)** — every website quote request submitted via `/contact` (client name, business, email, WhatsApp number, service, budget, timeline, project description, and status tracker: New / Replied / Proposal Sent / Won / Archived)
+   - **Homepage Builder** — show, hide, reorder, and edit homepage sections (Hero, Services Overview, Selected Work, Why CraneBoost, Creative Process, Monthly Packages, One-Time Creative Projects, Trust & Clarity, Testimonials, Final CTA)
+   - **Global Website Settings** — logos, favicon, approved brand accent token, email (`craneboost@gmail.com`), Telegram, optional WhatsApp direct link, TikTok, Behance, navigation, SEO defaults
+   - **About CraneBoost Page** — founder bio, portrait, CAC incorporation (`RC: 8173314`), philosophy, tools, creative track record
+   - **Pricing, One-Time Offers & Terms** — section titles, **One-Time Creative Projects** starting offers (`₦10,000+`), optional add-ons, important notes, bottom CTA
+   - **Portfolio Projects** — all case studies, 5 portfolio categories, artwork galleries, and Behance links
+   - **Services** — all individual service descriptions grouped into CraneBoost Studio's 3 main categories
+   - **Social Media Packages (₦)** — Starter (`₦100,000`), Growth (`₦175,000` — Recommended), and Growth Plus (`₦250,000`)
+   - **Verified Testimonials** — publish genuine client feedback whenever available (never populate fabricated testimonials)
 
-> **Security & Permissions:** Manage who can edit or administer content at `https://www.sanity.io/manage` → select the CraneBoost project → **Members**. Give collaborators the **Editor** role (content changes only) and keep **Administrator** strictly for owners.
+> **Security & Permissions:** Manage collaborators at `https://www.sanity.io/manage` → select project `x0ql6e1n` → **Members**. Assign **Editor** to team members and reserve **Administrator** strictly for owners.
 
 ---
 
-## 2. How to Add or Edit a Portfolio Project
+## 2. How to Review Client Project Enquiries
+
+1. Open **`https://craneboost-studio.sanity.studio`** and click **Project Enquiries (Inbox)** at the top of the sidebar.
+2. Every submission from `https://craneboost-studio.pages.dev/contact` appears with:
+   - Full Name & Business Name
+   - Email Address & Client WhatsApp Number
+   - Service Required & Selected Package / Starting Offer
+   - Estimated Budget (₦) & Preferred Delivery Timeline
+   - Project Description & Optional Reference Links
+3. Update the **Status** dropdown (`New` → `Replied` → `Proposal Sent` → `Project Won` → `Archived`) and add private **Internal Notes** as you follow up with the client.
+
+> **Free Instant Email Alerts to `craneboost@gmail.com`:**  
+> To also receive instant email notifications in `craneboost@gmail.com` whenever someone submits the form, create a free access key at [web3forms.com](https://web3forms.com) using `craneboost@gmail.com`, then add it as a secret named `WEB3FORMS_ACCESS_KEY` in Cloudflare Pages → `craneboost-studio` → **Settings** → **Variables and Secrets**.
+
+---
+
+## 3. How to Add or Edit a Portfolio Project
 
 1. In the left sidebar, click **Portfolio Projects**.
-2. Click the **Create new document (`+`)** button in the top-right (or click an existing project to edit it).
+2. Click **`+`** (Create new document) or click an existing project to edit it.
 3. Fill out the tabs:
-   - **Overview:**
-     - **Project Title** (e.g., *Brand Identity Redesign for X*)
-     - **URL Slug:** Click **Generate** (this creates `/work/your-project-slug`)
-     - **Project Categories:** Select one or more matching categories (`Brand Identity`, `Social Media Design`, `Advertising Design`, `Motion Graphics`, `Digital Campaigns`, `Creative Direction`)
-     - **Mark as Featured:** Toggle on to highlight the project on the homepage
-     - **Display Order:** Lower numbers appear first (`1`, `2`, `3`…)
-     - **Short Card Summary** and **Case Study Introduction**
-     - **Original Behance Project URL:** Paste the Behance gallery link so visitors can view the original Behance presentation
-   - **Images & Video Reels:** Upload Thumbnail, Cover Image, Gallery images, or Video Embeds (see Section 3 below).
-   - **Case Study Details:** Add **Creative Fields**, **Tools Used**, and verified **Design Notes & Decisions**.
-   - **SEO:** Optionally customize the **SEO Page Title** and **SEO Meta Description**.
+   - **Overview:** Project Title, URL Slug (`Generate`), Categories (`Motion Graphics`, `Social Media Designs`, `Flyers and Advertising`, `Brand Identity`, `Campaign Design`), Featured toggle, Display Order, Short Card Summary, Case Study Introduction, and Original Behance Project URL.
+   - **Images & Video Reels:** Upload Thumbnail, Cover Image, Project Artwork Gallery images, or Video Embeds. Always add clear **Image Alt Text**.
+   - **Case Study Details:** Add **Client Industry**, **Project Objective**, **Creative Direction**, **Design or Animation Process**, **Final Deliverables**, **Related CraneBoost Service**, Tools Used, and Design Decisions (only factual details—never fabricate client results).
+   - **SEO:** Customize SEO Title and Meta Description if needed.
 4. Click **Publish** (bottom-right) to push the project live.
 
-To **delete a project**, open the project, click the `•••` menu beside the Publish button, and choose **Delete**.
+---
+
+## 4. How to Update Pricing & Packages (Centralised Control)
+
+You can update prices without hunting across multiple files:
+
+1. **In Sanity CMS (Live No-Code Updates):**
+   - Open **Social Media Packages (₦)** to update **Starter (`₦100,000`)**, **Growth (`₦175,000` — Recommended)**, or **Growth Plus (`₦250,000`)** — including monthly price, posts/stories count summary, included deliverables, what is not included, and request instructions.
+   - Open **Pricing, One-Time Offers & Terms** to update **One-Time Creative Projects** (`Flyer Design` from `₦10,000`, `Social Media Design Bundle` from `₦15,000`, `Motion Graphics` from `₦15,000`, `Promotional Campaign Package` Custom quotation), optional add-ons, and policy notes.
+2. **In Code Fallback Defaults (One Single File):**
+   - All default prices, starting offers, budget dropdown ranges, and package labels live in one central file: `apps/web/src/config/pricing.ts`.
 
 ---
 
-## 3. How to Upload Images (Sanity Image CDN)
+## 5. How to Edit Website Text, Email, WhatsApp Link & Logos
 
-All images uploaded in Sanity are automatically hosted on **Sanity's Global Image CDN**, resized responsively, and converted to modern WebP/AVIF formats for fast page loading.
-
-1. Inside any **Thumbnail**, **Cover Image**, or **Project Artwork Gallery** field, click **Upload** (or drag and drop multiple JPG/PNG/WebP images at once into the gallery).
-2. **Always fill in Image Alt Text** (required for accessibility and SEO) — briefly describe what is shown in the artwork (e.g., *"Cobalt blue promotional social flyer for Client X"*).
-3. Optional: Click the **Crop / Hotspot** icon on an image to mark the focal point (e.g., a person's face or logo center) so thumbnails never crop awkwardly on mobile or desktop.
-4. For **Project Artwork Gallery** items, pick the **Artwork Aspect Ratio** (`Square 1:1`, `Widescreen Slide 2:1`, `Landscape 16:10`, or `Portrait Poster 4:5`) that matches the artwork.
-
----
-
-## 4. How to Edit Website Text, Logos, Contact Info & Brand Accent
-
-- **Logos, Email, Telegram, TikTok, Behance, Navigation & SEO:**
-  1. Open **Global Website Settings** in the left sidebar.
-  2. Switch between the **Brand & Visual Tokens**, **Contact & Social Links**, **Navigation & Footer**, and **SEO Defaults** tabs.
-  3. To update the brand accent colour safely within CraneBoost's verified design system, choose from the approved tokens (**CraneBoost Cobalt `#004AAD`**, **Deep Cobalt `#003A8C`**, or **Midnight Navy `#03245A`**).
-  4. Click **Publish**.
-- **About Page Copy & Founder Details:**
-  1. Open **About CraneBoost Page**.
-  2. Edit any text, portrait image, tool tag, or work-history entry and click **Publish**.
-- **Verified Client Testimonials:**
-  1. Open **Verified Testimonials** → click **`+`**.
-  2. Enter the client's real name, role/company, and verified quote, ensure **Display on Website** is enabled, and click **Publish**. The Testimonials section appears automatically on the site once at least one verified testimonial is published.
-
----
-
-## 5. How to Add or Edit Services & Pricing Packages (₦)
-
-### Managing Services
-1. Open **Services** in the left sidebar.
-2. Click an existing service to edit its plain-language description, deliverables, category, display order, or button text — or click **`+`** to add a new service.
-3. To temporarily hide a service without deleting it, switch **Visible on Website** to **Off**.
-4. Click **Publish**.
-
-### Managing Social Media Management Packages (₦)
-1. Open **Social Media Packages (₦)** to edit **Starter (`₦50,000`)**, **Growth (`₦90,000` — Recommended)**, or **Premium (`₦150,000`)**, adjust prices, add/remove feature bullets, toggle the **Highlight as Recommended** badge, or add a new tier.
-2. Open **Pricing Add-Ons & Terms** to edit the section title, subtitle, **Optional Add-Ons** (with `₦` prices), **Important Information** notes, or the bottom **"Ready to grow your brand?"** CTA.
-3. Every package's **Get Started** button automatically passes the updated package name and price straight into the `/contact` enquiry form.
+1. Open **Global Website Settings** in Sanity Studio.
+2. Edit:
+   - **Contact Email:** Default is `craneboost@gmail.com` (also configurable via `PUBLIC_CONTACT_EMAIL` and `CONTACT_TO_EMAIL` in Cloudflare Pages).
+   - **Telegram:** `+234 816 154 5269` (`https://t.me/+2348161545269`).
+   - **Optional Business WhatsApp Direct Link:** Once you confirm a dedicated WhatsApp business number, enter **WhatsApp Business Number** and **WhatsApp Direct Link** (`https://wa.me/234...`) in **Global Website Settings** (or set `PUBLIC_WHATSAPP_NUMBER` and `PUBLIC_WHATSAPP_URL` in Cloudflare Pages). The website automatically shows the direct WhatsApp button on the Contact page and Footer once configured.
+   - **Approved Brand Accent Token:** Choose between **CraneBoost Cobalt (`#004AAD`)**, **Deep Cobalt (`#003A8C`)**, or **Midnight Navy (`#03245A`)**.
+3. Click **Publish**.
 
 ---
 
 ## 6. How to Change & Reorder Homepage Sections
 
-1. Open **Homepage Builder** in the left sidebar.
-2. Scroll to **Homepage Sections (Drag to Reorder)**.
-3. **Reorder sections:** Grab the `⋮⋮` drag handle on the left of any section and drag it up or down to change the order on the live homepage.
-4. **Show or hide a section:** Click a section to open it, then toggle **Show Section on Live Website** On or Off.
-5. **Edit section content:** Update the Eyebrow, Main Heading, Supporting Description, CTA labels/destinations, Hero Showcase Images, or **Selected Portfolio Projects** references.
-6. **Switch approved layouts:** Use **Approved Layout Style** (`Editorial`, `Split Composition`, `Minimal Neutral`, `Midnight Navy`) to vary visual pacing without writing CSS.
-7. Click **Publish**.
+1. Open **Homepage Builder** in Sanity Studio.
+2. Drag the `⋮⋮` handle beside any section to reorder sections on the live homepage.
+3. Click any section to edit headings, copy, CTA labels, featured project references, or toggle **Show Section on Live Website** On/Off.
+4. Click **Publish**.
 
 ---
 
-## 7. How to Preview Drafts and Publish Changes Live
+## 7. Automated Publishing to Cloudflare Pages
 
-### Previewing Before Publishing
-1. Edit any document in Sanity Studio — your edits save automatically as a **Draft** without changing the live website yet.
-2. Click the `•••` menu next to **Publish** (or the **Preview Draft on Site** action) to open `https://craneboost.studio/preview` in a new tab and review unpublished drafts before going live.
+When you click **Publish** in Sanity Studio:
+1. Sanity saves your published content.
+2. Your **Sanity Publish Webhook** triggers the **Cloudflare Pages Deploy Hook** on `craneboost-studio`.
+3. Cloudflare Pages rebuilds and publishes the updated static site in ~60 seconds.
 
-### Publishing Live (Automated Cloudflare Pages Deployment)
-1. When satisfied, click **Publish** (green button, bottom-right).
-2. Sanity displays a clear **"Published"** confirmation toast.
-3. Your configured **Sanity Publish Webhook** automatically calls the secure **Cloudflare Pages Deploy Hook** on `craneboost-web`.
-4. Cloudflare Pages rebuilds the static Astro pages with your updated CMS data and deploys globally in roughly **45–90 seconds**.
-5. Refresh `https://craneboost.studio` to see your live update.
-
-> **Webhook Setup Reminder (One-Time Configuration):**  
-> In Cloudflare Dashboard → **Workers & Pages** → **craneboost-web** → **Settings** → **Builds & deployments** → **Deploy hooks** → create a hook named `Sanity Publish Rebuild` targeting branch `main`.  
-> Copy that secret URL into **Sanity Manage** (`sanity.io/manage`) → **API** → **Webhooks** → **Create webhook** → trigger on **Create / Update / Delete** (Published dataset only). Never paste this URL into frontend source code.
+> **One-Time Webhook Setup:**  
+> In Cloudflare Dashboard → **Workers & Pages** → **`craneboost-studio`** → **Settings** → **Builds & deployments** → **Deploy hooks** → create a hook named `Sanity Publish Rebuild` on branch `main`.  
+> Paste that secret hook URL into **Sanity Manage** (`https://www.sanity.io/manage`) → project `x0ql6e1n` → **API** → **Webhooks** → **Create webhook** (Trigger on Create / Update / Delete for Published documents). Never paste this URL in frontend code.
 
 ---
 
-## 8. How to Request a Website Redesign or New Feature Through Antigravity
+## 8. Enabling Privacy-Conscious Conversion Analytics (Optional)
 
-Because `craneboost.studio` separates **CMS content** (Sanity) from **design tokens and reusable UI components** (Astro + Tailwind), major redesigns never risk losing your projects, services, or copy.
+The website already includes built-in conversion event tracking for:
+- `homepage_visit`
+- `portfolio_project_click`
+- `service_page_visit`
+- `pricing_section_view`
+- `contact_button_click`
+- `enquiry_form_submission`
+- `whatsapp_click`
 
-When asking Antigravity for a redesign or new feature:
-1. Open the repository folder (`craneboost.studio`) in Antigravity.
-2. Mention the workspace design skill (`.agents/skills/apple-inspired-studio-design/SKILL.md`) and `docs/COMPONENT-ARCHITECTURE.md` so Antigravity maintains CraneBoost's Cobalt `#004AAD` identity and Apple HIG craftsmanship.
-3. Example requests you can give Antigravity:
-   - *"Update the Hero section layout in `HeroSection.astro` to a full-bleed dark Navy editorial layout while keeping all existing Sanity CMS fields."*
-   - *"Add a new 'Case Study Metrics' optional section to `SectionRenderer.astro` and `apps/studio/schemas/homepage.ts`."*
-   - *"Adjust global typography scale and section spacing in `tokens.css`."*
-4. Push the updated code to GitHub (`main` branch); Cloudflare Pages deploys automatically while preserving 100% of your live Sanity CMS content.
-
----
-
-## 9. How to Recover From Accidental Content Changes
-
-### Undo Within Sanity Studio (Instant Revision History)
-1. Open the edited document in Sanity Studio (`https://studio.craneboost.studio`).
-2. Click the **History / Review Changes** clock icon in the top-right corner of the document pane.
-3. Browse previous timestamped revisions and see exact side-by-side diffs of every changed field.
-4. Click **Restore** on the clean version you want back, then click **Publish**.
-
-### Roll Back a Website Code Deployment (Cloudflare Pages)
-1. Open Cloudflare Dashboard → **Workers & Pages** → **craneboost-web** → **Deployments**.
-2. Find the last known good deployment, click **`•••`** → **Rollback to this deployment**.
-3. The rollback takes effect globally within seconds.
+To turn on live reporting with **zero cookies and zero fabricated numbers**:
+- **Option 1 (Free Tier — Umami Cloud):** Create a free account at [cloud.umami.is](https://cloud.umami.is), add your website, copy the Website ID, and add `PUBLIC_UMAMI_WEBSITE_ID` in Cloudflare Pages → `craneboost-studio` → **Settings** → **Variables and Secrets**.
+- **Option 2 (Plausible Analytics):** Add `PUBLIC_PLAUSIBLE_DOMAIN` (e.g., `craneboost-studio.pages.dev` or `craneboost.studio`) in Cloudflare Pages environment variables.
 
 ---
 
-## 10. How to Manage Website & Content Backups
+## 9. How to Recover From Mistakes & Manage Backups
 
-Follow this simple two-part backup routine (recommended monthly or before major launches):
-
-### 1. Code & Design Backup (GitHub)
-- Every layout, component, token, and Sanity schema is version-controlled in `https://github.com/lucaswchris-blip/craneboost-studio`.
-- GitHub preserves full commit history so any file can be restored to any prior state.
-
-### 2. Sanity CMS Content & Image Backup (Export Archive)
-Run this single command from the `apps/studio` folder to save a complete portable `.tar.gz` archive of all documents and uploaded images:
-
-```bash
-cd apps/studio
-npx sanity dataset export production ../../backups/craneboost-cms-backup-$(date +%Y-%m-%d).tar.gz
-```
-
-*(On Windows PowerShell:)*
-```powershell
-cd apps\studio
-npx.cmd sanity dataset export production ..\..\backups\craneboost-cms-backup.tar.gz
-```
-
-Store exported `.tar.gz` archives safely offline or in private cloud storage (do **not** commit large archives or `.env` files to a public repository).
-
-### Restoring From a CMS Backup
-```powershell
-cd apps\studio
-npx.cmd sanity dataset import ..\..\backups\craneboost-cms-backup.tar.gz production --replace
-```
+- **Undo Content Changes in Sanity:** Open any document → click the **History (clock)** icon → pick an earlier revision → click **Restore** → **Publish**.
+- **Roll Back a Website Deploy:** In Cloudflare Dashboard → **Workers & Pages** → `craneboost-studio` → **Deployments** → click `•••` on any previous deploy → **Rollback to this deployment**.
+- **Export Full CMS Backup (Documents + Images):**
+  ```powershell
+  cd apps\studio
+  npx.cmd sanity dataset export production ..\..\backups\craneboost-cms-backup.tar.gz
+  ```
 
 ---
 
-## Quick Reference: Environment Variables (Cloudflare Pages Secrets)
+## 10. Moving to a Custom Domain Later (e.g., `craneboost.studio`)
 
-Configure these securely in **Cloudflare Dashboard → Workers & Pages → `craneboost-web` → Settings → Variables and Secrets** (never hardcode in Git):
+When you purchase a domain later, nothing needs to be rebuilt:
+1. In Cloudflare Dashboard → **Workers & Pages** → **`craneboost-studio`** → **Custom domains** → **Set up a custom domain** → enter `craneboost.studio` (and `www.craneboost.studio`).
+2. Update `PUBLIC_SITE_URL` in Cloudflare Pages variables to `https://craneboost.studio` and redeploy.
+3. Optional: Point `studio.craneboost.studio` to Sanity Studio via Sanity Manage → **API** → **CORS origins** & custom Studio hostname.
+
+---
+
+## Quick Reference: Cloudflare Pages Environment Variables (`craneboost-studio`)
+
+Configure these in **Cloudflare Dashboard → Workers & Pages → `craneboost-studio` → Settings → Variables and Secrets**:
 
 | Variable | Visibility | Purpose |
 | :--- | :--- | :--- |
-| `PUBLIC_SANITY_PROJECT_ID` | Plaintext | Your Sanity project ID |
+| `PUBLIC_SITE_URL` | Plaintext | `https://craneboost-studio.pages.dev` (update when custom domain is connected) |
+| `PUBLIC_SANITY_PROJECT_ID` | Plaintext | `x0ql6e1n` |
 | `PUBLIC_SANITY_DATASET` | Plaintext | `production` |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Plaintext | Cloudflare Turnstile public widget key |
-| `SANITY_READ_TOKEN` | **Secret** | Server-only Sanity read token for Draft Preview |
-| `SANITY_PREVIEW_SECRET` | **Secret** | Shared preview token protecting `/preview` |
-| `RESEND_API_KEY` | **Secret** | Resend API key delivering contact enquiries to `info@craneboost.com` |
-| `CONTACT_TO_EMAIL` | Plaintext | `info@craneboost.com` |
-| `CONTACT_FROM_EMAIL` | Plaintext | `CraneBoost Enquiries <enquiries@craneboost.studio>` |
-| `TURNSTILE_SECRET_KEY` | **Secret** | Server-side Turnstile verification secret |
+| `PUBLIC_CONTACT_EMAIL` | Plaintext | `craneboost@gmail.com` |
+| `CONTACT_TO_EMAIL` | Plaintext | `craneboost@gmail.com` |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Plaintext | Cloudflare Turnstile public site key |
+| `TURNSTILE_SECRET_KEY` | **Secret** | Server-side Turnstile spam verification secret |
+| `SANITY_WRITE_TOKEN` | **Secret** | Server-only Sanity Editor token that saves `/contact` enquiries into Sanity Studio Inbox |
+| `WEB3FORMS_ACCESS_KEY` | **Secret** | Optional free email alert key (web3forms.com) sending enquiries to `craneboost@gmail.com` |
+| `RESEND_API_KEY` | **Secret** | Optional Resend email API key (once custom sending domain is verified) |
+| `PUBLIC_WHATSAPP_NUMBER` | Plaintext | Optional confirmed WhatsApp display number (e.g., `+234 ...`) |
+| `PUBLIC_WHATSAPP_URL` | Plaintext | Optional confirmed WhatsApp link (e.g., `https://wa.me/234...`) |
+| `PUBLIC_PLAUSIBLE_DOMAIN` | Plaintext | Optional Plausible analytics domain |
+| `PUBLIC_UMAMI_WEBSITE_ID` | Plaintext | Optional Umami Cloud website ID |
+| `SANITY_READ_TOKEN` | **Secret** | Optional Sanity read token for `/preview` unpublished drafts |
+| `SANITY_PREVIEW_SECRET` | **Secret** | Optional preview secret protecting `/preview` |

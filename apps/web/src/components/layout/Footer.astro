@@ -25,7 +25,7 @@ const year = new Date().getFullYear();
             loading="lazy"
           />
         </a>
-        <p class="mt-5 max-w-[38ch] text-[0.95rem] leading-relaxed text-[#cfe1f8]">
+        <p class="mt-5 max-w-[40ch] text-[0.95rem] leading-relaxed text-[#cfe1f8]">
           {settings.footerTagline}
         </p>
         <p class="mt-4 text-xs font-medium tracking-wide text-[#99bce8]">
@@ -33,10 +33,10 @@ const year = new Date().getFullYear();
         </p>
       </div>
 
-      <!-- Studio Navigation -->
+      <!-- Agency Navigation -->
       <div class="md:col-span-3 lg:col-span-3">
         <h3 class="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#99bce8]">
-          Studio
+          Agency
         </h3>
         <ul class="mt-5 space-y-3 text-[0.9375rem]">
           {
@@ -50,7 +50,12 @@ const year = new Date().getFullYear();
           }
           <li>
             <a href="/services#packages" class="text-[#e3effd] hover:text-white transition-colors">
-              Pricing Packages
+              Monthly Packages
+            </a>
+          </li>
+          <li>
+            <a href="/services#one-time-projects" class="text-[#e3effd] hover:text-white transition-colors">
+              One-Time Projects
             </a>
           </li>
         </ul>
@@ -59,12 +64,14 @@ const year = new Date().getFullYear();
       <!-- Direct Contact & Channels -->
       <div class="md:col-span-4 lg:col-span-4">
         <h3 class="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#99bce8]">
-          Connect
+          Direct Contact
         </h3>
         <ul class="mt-5 space-y-3 text-[0.9375rem]">
           <li>
             <a
               href={`mailto:${settings.contactEmail}`}
+              data-track="contact_button_click"
+              data-track-label="Footer Email"
               class="text-white font-medium hover:text-[var(--color-surface-sky)] transition-colors"
             >
               {settings.contactEmail}
@@ -75,12 +82,31 @@ const year = new Date().getFullYear();
               href={settings.telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-track="contact_button_click"
+              data-track-label="Footer Telegram"
               class="inline-flex items-center gap-2 text-[#e3effd] hover:text-white transition-colors"
             >
               <span>Telegram: {settings.telegramNumber}</span>
               <span aria-hidden="true" class="text-xs opacity-70">↗</span>
             </a>
           </li>
+          {
+            settings.whatsappUrl && (
+              <li>
+                <a
+                  href={settings.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="whatsapp_click"
+                  data-track-label="Footer WhatsApp"
+                  class="inline-flex items-center gap-2 text-[#e3effd] hover:text-white transition-colors"
+                >
+                  <span>WhatsApp: {settings.whatsappNumber || 'Chat on WhatsApp'}</span>
+                  <span aria-hidden="true" class="text-xs opacity-70">↗</span>
+                </a>
+              </li>
+            )
+          }
           <li>
             <a
               href={settings.tiktokUrl}
@@ -113,7 +139,7 @@ const year = new Date().getFullYear();
     >
       <p>© {year} {settings.brandName}. All rights reserved.</p>
       <div class="flex flex-wrap items-center gap-5">
-        <span>{settings.location}</span>
+        <span>{settings.location} · Serving Nigeria & International Clients</span>
         <a
           href={settings.studioUrl}
           target="_blank"

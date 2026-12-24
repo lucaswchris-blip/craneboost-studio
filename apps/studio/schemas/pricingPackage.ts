@@ -22,7 +22,7 @@ export const pricingPackageSchema = defineType({
       name: 'priceDisplay',
       title: 'Price (in ₦)',
       type: 'string',
-      description: 'Example: ₦90,000',
+      description: 'Example: ₦175,000',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -51,11 +51,37 @@ export const pricingPackageSchema = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'platformsSummary',
+      title: 'Platforms Highlight (e.g., 2 social media platforms)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'postsSummary',
+      title: 'Monthly Posts Summary (e.g., 12 designed posts + 2 short videos / month)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'storiesSummary',
+      title: 'Monthly Stories Summary (e.g., 4 stories / month)',
+      type: 'string',
+    }),
+    defineField({
       name: 'features',
-      title: 'Included Features',
+      title: 'Included Services',
       type: 'array',
       of: [{ type: 'string' }],
       validation: (Rule) => Rule.required().min(1),
+    }),
+    defineField({
+      name: 'notIncluded',
+      title: 'What Is Not Included (Clarity List)',
+      type: 'array',
+      of: [{ type: 'string' }],
+    }),
+    defineField({
+      name: 'howToRequest',
+      title: 'How to Request Note',
+      type: 'string',
     }),
     defineField({
       name: 'ctaLabel',

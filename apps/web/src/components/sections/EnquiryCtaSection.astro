@@ -14,26 +14,21 @@ const secondaryHref = section.secondaryCtaHref || settings.telegramUrl;
 const isSecondaryExternal = secondaryHref.startsWith('http');
 ---
 
-<section class="py-[var(--section-space-md)] bg-white border-t border-[var(--color-border)]">
+<section class="py-[var(--section-space-md)] bg-white">
   <Container as="div">
     <div
-      class="relative overflow-hidden rounded-[20px] bg-[var(--color-brand-primary)] px-7 py-14 sm:px-14 sm:py-16 lg:px-16 lg:py-20 text-white"
+      class="relative overflow-hidden rounded-[12px] bg-[var(--color-brand-primary)] px-7 py-14 sm:px-14 sm:py-16 lg:px-16 lg:py-20 text-white"
       data-reveal
     >
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[var(--color-brand-azure)]/20 blur-3xl"
-      ></div>
-
       <div class="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-8">
           <Eyebrow tone="inverse">{section.eyebrow || 'Start a Project'}</Eyebrow>
           <h2 class="mt-4 type-h1 text-white">
-            {section.heading || 'Let’s create something meaningful for your brand.'}
+            {section.heading || 'Ready to upgrade how your business looks and communicates online?'}
           </h2>
           {
             section.subheading && (
-              <p class="mt-5 text-[1.0625rem] sm:text-lg leading-relaxed text-[#e0effe] max-w-[56ch]">
+              <p class="mt-5 text-[1.0625rem] sm:text-lg leading-relaxed text-[#e0effe] max-w-[58ch]">
                 {section.subheading}
               </p>
             )
@@ -41,8 +36,14 @@ const isSecondaryExternal = secondaryHref.startsWith('http');
         </div>
 
         <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3.5">
-          <Button href={section.primaryCtaHref || '/contact'} variant="inverse" size="lg">
-            {section.primaryCtaLabel || 'Start a Project'}
+          <Button
+            href={section.primaryCtaHref || '/contact'}
+            variant="inverse"
+            size="lg"
+            trackEvent="contact_button_click"
+            trackLabel="Final CTA Request a Project Quote"
+          >
+            {section.primaryCtaLabel || 'Request a Project Quote'}
             <span aria-hidden="true">→</span>
           </Button>
           {
@@ -52,6 +53,8 @@ const isSecondaryExternal = secondaryHref.startsWith('http');
                 variant="inverse-outline"
                 size="lg"
                 external={isSecondaryExternal}
+                trackEvent={secondaryHref.includes('wa.me') ? 'whatsapp_click' : 'contact_button_click'}
+                trackLabel={`Final CTA ${section.secondaryCtaLabel}`}
               >
                 {section.secondaryCtaLabel}
                 {isSecondaryExternal && <span aria-hidden="true">↗</span>}

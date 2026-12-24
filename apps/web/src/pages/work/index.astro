@@ -10,21 +10,21 @@ const [settings, projects] = await Promise.all([getSiteSettings(), getProjects()
 ---
 
 <BaseLayout
-  title="Our Work"
-  description="Explore verified CraneBoost portfolio projects across brand identity, social media design, advertising flyers, music covers, and motion graphics."
+  title="Portfolio — Motion Graphics, Social Media Design & Brand Identity in Nigeria"
+  description="Explore CraneBoost Studio's verified portfolio across motion graphics, social media designs, promotional flyers and advertising, brand identity, and campaign design."
   settings={settings}
 >
   <!-- Editorial Portfolio Header -->
-  <section class="cb-sky-surface border-b border-[var(--color-border)] py-16 sm:py-20 lg:py-24">
+  <section class="bg-white border-b border-[var(--color-border)] py-16 sm:py-20 lg:py-24">
     <Container as="div">
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-8">
           <Eyebrow>Our Work</Eyebrow>
           <h1 class="mt-4 type-h1 text-[var(--color-ink)]">
-            Selected portfolio across identity, campaigns, and motion.
+            Creative work across motion, social design, flyers, and brand identity.
           </h1>
           <p class="mt-5 type-lead">
-            Every case study below showcases real CraneBoost work—preserved at original visual integrity and linked directly to our official Behance archive.
+            Every case study below showcases real CraneBoost Studio projects—preserved at original visual integrity and linked directly to our official Behance portfolio.
           </p>
         </div>
 
@@ -32,8 +32,14 @@ const [settings, projects] = await Promise.all([getSiteSettings(), getProjects()
           <Button href={settings.behanceUrl} variant="secondary" size="md" external>
             Official Behance Profile ↗
           </Button>
-          <Button href="/contact" variant="primary" size="md">
-            Start a Project →
+          <Button
+            href="/contact"
+            variant="primary"
+            size="md"
+            trackEvent="contact_button_click"
+            trackLabel="Portfolio Header Quote CTA"
+          >
+            Request a Project Quote →
           </Button>
         </div>
       </div>
@@ -51,17 +57,23 @@ const [settings, projects] = await Promise.all([getSiteSettings(), getProjects()
   <section class="py-[var(--section-space-sm)] bg-[var(--color-surface-paper)] border-t border-[var(--color-border)]">
     <Container as="div" class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
       <div>
-        <h2 class="type-h3 text-[var(--color-ink)]">Have a project in mind?</h2>
+        <h2 class="type-h3 text-[var(--color-ink)]">Need design, motion, or social media management?</h2>
         <p class="mt-1.5 text-[0.95rem] text-[var(--color-ink-muted)]">
-          Tell us about your brand goals and we will craft a clear creative plan.
+          Tell us about your business goals and request a clear scope and project quotation.
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
         <Button href="/services#packages" variant="secondary" size="md">
-          View Pricing Packages
+          View Pricing & Packages
         </Button>
-        <Button href="/contact" variant="primary" size="md">
-          Start a Project →
+        <Button
+          href="/contact"
+          variant="primary"
+          size="md"
+          trackEvent="contact_button_click"
+          trackLabel="Portfolio Footer Quote CTA"
+        >
+          Request a Project Quote →
         </Button>
       </div>
     </Container>

@@ -1,14 +1,18 @@
 ---
 import Button from '../ui/Button.astro';
-import type { PricingPackage, ServiceItem, SiteSettings } from '../../lib/types';
+import {
+  ENQUIRY_BUDGET_OPTIONS,
+  ENQUIRY_SERVICE_OPTIONS,
+  ENQUIRY_TIMELINE_OPTIONS,
+} from '../../config/pricing';
+import type { PricingPackage, SiteSettings } from '../../lib/types';
 
 interface Props {
-  services: ServiceItem[];
   packages: PricingPackage[];
   settings: SiteSettings;
 }
 
-const { services, packages, settings } = Astro.props;
+const { packages, settings } = Astro.props;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 ---
 
@@ -17,17 +21,17 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
   action="/api/contact"
   method="POST"
   novalidate
-  class="rounded-[16px] border border-[var(--color-border)] bg-white p-6 sm:p-9 shadow-[var(--shadow-card)]"
+  class="rounded-[10px] border border-[var(--color-border)] bg-white p-6 sm:p-9 shadow-[var(--shadow-subtle)]"
 >
-  <!-- Pre-selected Package Banner (shown dynamically when arriving from Pricing "Get Started") -->
+  <!-- Pre-selected Package / Project Banner -->
   <div
     id="selected-package-banner"
     hidden
-    class="mb-7 rounded-[12px] border border-[var(--color-brand-primary)]/30 bg-[var(--color-surface-sky)]/75 px-4 py-3.5 flex items-center justify-between gap-3"
+    class="mb-7 rounded-[8px] border border-[var(--color-brand-primary)]/30 bg-[var(--color-surface-sky)]/65 px-4 py-3.5 flex items-center justify-between gap-3"
   >
     <div>
       <p class="font-display text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-brand-primary)]">
-        Selected Package
+        Selected Package / Reference
       </p>
       <p id="selected-package-display" class="mt-0.5 font-display text-base font-bold text-[var(--color-brand-navy)]"></p>
     </div>
@@ -40,14 +44,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     </button>
   </div>
 
-  <!-- Honeypot Anti-Spam Trap (hidden from real users & assistive tech) -->
+  <!-- Honeypot Anti-Spam Trap -->
   <div class="hidden" aria-hidden="true">
     <label for="company_website">Leave this field blank</label>
     <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
   </div>
 
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-    <!-- Name -->
+    <!-- Full Name -->
     <div>
       <label for="field-name" class="block text-sm font-semibold text-[var(--color-ink)]">
         Full Name <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
@@ -59,7 +63,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         required
         autocomplete="name"
         placeholder="Your full name"
-        class="mt-2 block w-full min-h-[46px] rounded-[10px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
       />
       <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="name" hidden></p>
     </div>
@@ -76,12 +80,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         required
         autocomplete="organization"
         placeholder="Your company or brand"
-        class="mt-2 block w-full min-h-[46px] rounded-[10px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
       />
       <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="businessName" hidden></p>
     </div>
 
-    <!-- Email -->
+    <!-- Email Address -->
     <div>
       <label for="field-email" class="block text-sm font-semibold text-[var(--color-ink)]">
         Email Address <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
@@ -92,27 +96,27 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         type="email"
         required
         autocomplete="email"
-        placeholder="you@yourbrand.com"
-        class="mt-2 block w-full min-h-[46px] rounded-[10px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+        placeholder="you@yourbusiness.com"
+        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
       />
       <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="email" hidden></p>
     </div>
 
-    <!-- Phone or Telegram -->
+    <!-- WhatsApp Number -->
     <div>
-      <label for="field-phone" class="block text-sm font-semibold text-[var(--color-ink)]">
-        Phone or Telegram <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
+      <label for="field-whatsapp" class="block text-sm font-semibold text-[var(--color-ink)]">
+        WhatsApp Number <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
       </label>
       <input
-        id="field-phone"
-        name="phone"
-        type="text"
+        id="field-whatsapp"
+        name="whatsapp"
+        type="tel"
         required
         autocomplete="tel"
-        placeholder="+234 ... or @telegramhandle"
-        class="mt-2 block w-full min-h-[46px] rounded-[10px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+        placeholder="+234 800 000 0000"
+        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
       />
-      <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="phone" hidden></p>
+      <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="whatsapp" hidden></p>
     </div>
 
     <!-- Service Required -->
@@ -124,36 +128,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         id="field-service"
         name="service"
         required
-        class="mt-2 block w-full min-h-[46px] rounded-[10px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
+        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
       >
         <option value="">Select a service...</option>
-        {services.map((s) => <option value={s.title}>{s.title}</option>)}
-        <option value="Multiple Services / Custom Retainer">Multiple Services / Custom Retainer</option>
+        {ENQUIRY_SERVICE_OPTIONS.map((opt) => <option value={opt}>{opt}</option>)}
       </select>
       <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="service" hidden></p>
-    </div>
-
-    <!-- Social Media Package (Optional / Auto-Filled from Pricing Cards) -->
-    <div>
-      <label for="field-package" class="block text-sm font-semibold text-[var(--color-ink)]">
-        Package Selection <span class="text-xs font-normal text-[var(--color-ink-subtle)]">(Optional)</span>
-      </label>
-      <select
-        id="field-package"
-        name="selectedPackage"
-        class="mt-2 block w-full min-h-[46px] rounded-[10px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
-      >
-        <option value="">No specific monthly package</option>
-        {
-          packages.map((pkg) => {
-            const label = `${pkg.name} Package (${pkg.priceDisplay}${pkg.billingPeriod})`;
-            return <option value={label}>{label}</option>;
-          })
-        }
-        <option value="Social Media Management Package Enquiry">
-          Not sure yet — help me choose a package
-        </option>
-      </select>
     </div>
 
     <!-- Estimated Budget -->
@@ -165,39 +145,53 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         id="field-budget"
         name="budget"
         required
-        class="mt-2 block w-full min-h-[46px] rounded-[10px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
+        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
       >
         <option value="">Select estimated budget...</option>
-        <option value="₦35,000 – ₦50,000">₦35,000 – ₦50,000</option>
-        <option value="₦50,000 – ₦90,000/month">₦50,000 – ₦90,000/month</option>
-        <option value="₦90,000 – ₦150,000/month">₦90,000 – ₦150,000/month</option>
-        <option value="₦150,000 – ₦300,000+">₦150,000 – ₦300,000+</option>
-        <option value="International / Custom Scope (USD)">International / Custom Scope (USD)</option>
+        {ENQUIRY_BUDGET_OPTIONS.map((opt) => <option value={opt}>{opt}</option>)}
       </select>
       <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="budget" hidden></p>
     </div>
 
-    <!-- Preferred Contact Method -->
+    <!-- Preferred Delivery Timeline -->
     <div>
-      <span class="block text-sm font-semibold text-[var(--color-ink)]">
-        Preferred Contact Method <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
-      </span>
-      <div class="mt-2 grid grid-cols-3 gap-2.5">
+      <label for="field-timeline" class="block text-sm font-semibold text-[var(--color-ink)]">
+        Preferred Delivery Timeline <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
+      </label>
+      <select
+        id="field-timeline"
+        name="timeline"
+        required
+        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
+      >
+        <option value="">Select timeline...</option>
+        {ENQUIRY_TIMELINE_OPTIONS.map((opt) => <option value={opt}>{opt}</option>)}
+      </select>
+      <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="timeline" hidden></p>
+    </div>
+
+    <!-- Selected Package / Starting Offer (Optional) -->
+    <div>
+      <label for="field-package" class="block text-sm font-semibold text-[var(--color-ink)]">
+        Package / Starting Offer <span class="text-xs font-normal text-[var(--color-ink-subtle)]">(Optional)</span>
+      </label>
+      <select
+        id="field-package"
+        name="selectedPackage"
+        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
+      >
+        <option value="">No specific package selected</option>
         {
-          ['Email', 'Telegram', 'Phone'].map((method, idx) => (
-            <label class="relative flex min-h-[46px] cursor-pointer items-center justify-center rounded-[10px] border border-[var(--color-border-strong)] px-3 py-2 text-sm font-medium text-[var(--color-ink)] has-[:checked]:border-[var(--color-brand-primary)] has-[:checked]:bg-[var(--color-surface-sky)]/70 has-[:checked]:text-[var(--color-brand-primary)] has-[:checked]:font-semibold">
-              <input
-                type="radio"
-                name="preferredContact"
-                value={method}
-                checked={idx === 0}
-                class="sr-only"
-              />
-              <span>{method}</span>
-            </label>
-          ))
+          packages.map((pkg) => {
+            const label = `${pkg.name} Package (${pkg.priceDisplay}${pkg.billingPeriod})`;
+            return <option value={label}>{label}</option>;
+          })
         }
-      </div>
+        <option value="Flyer Design (Starting from ₦10,000)">Flyer Design (Starting from ₦10,000)</option>
+        <option value="Social Media Design Bundle (Starting from ₦15,000)">Social Media Design Bundle (Starting from ₦15,000)</option>
+        <option value="Motion Graphics (Starting from ₦15,000)">Motion Graphics (Starting from ₦15,000)</option>
+        <option value="Promotional Campaign Package (Custom quotation)">Promotional Campaign Package (Custom quotation)</option>
+      </select>
     </div>
   </div>
 
@@ -211,10 +205,24 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       name="description"
       rows="5"
       required
-      placeholder="Tell us about your brand, goals, social media channels, desired add-ons, and timeline..."
-      class="mt-2 block w-full rounded-[10px] border border-[var(--color-border-strong)] bg-white px-4 py-3 text-[0.95rem] leading-relaxed text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+      placeholder="Describe your business, project goals, required deliverables (e.g., flyers, motion adverts, platforms to manage), and any important details..."
+      class="mt-2 block w-full rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-3 text-[0.95rem] leading-relaxed text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
     ></textarea>
     <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="description" hidden></p>
+  </div>
+
+  <!-- Optional Reference Links -->
+  <div class="mt-6">
+    <label for="field-references" class="block text-sm font-semibold text-[var(--color-ink)]">
+      Reference Links <span class="text-xs font-normal text-[var(--color-ink-subtle)]">(Optional — website, social profile, Google Drive or visual inspiration)</span>
+    </label>
+    <input
+      id="field-references"
+      name="referenceLinks"
+      type="text"
+      placeholder="https://instagram.com/yourbrand or Google Drive link"
+      class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+    />
   </div>
 
   <!-- Cloudflare Turnstile Widget (active when PUBLIC_TURNSTILE_SITE_KEY is configured) -->
@@ -233,18 +241,18 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     role="status"
     aria-live="polite"
     hidden
-    class="mt-6 rounded-[12px] p-4 text-sm leading-relaxed"
+    class="mt-6 rounded-[8px] p-4 text-sm leading-relaxed"
   ></div>
 
   <!-- Submit Row -->
   <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <Button id="submit-enquiry-btn" type="submit" variant="primary" size="lg" class="w-full sm:w-auto">
-      <span id="submit-btn-label">Send Project Enquiry</span>
+      <span id="submit-btn-label">Submit Project Enquiry</span>
       <span aria-hidden="true">→</span>
     </Button>
 
     <p class="text-xs text-[var(--color-ink-subtle)]">
-      Sent directly to{' '}
+      Direct email:{' '}
       <a href={`mailto:${settings.contactEmail}`} class="font-medium text-[var(--color-brand-primary)] hover:underline">
         {settings.contactEmail}
       </a>
@@ -252,7 +260,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
   </div>
 </form>
 
-<script is:inline define:vars={{ contactEmail: settings.contactEmail, telegramUrl: settings.telegramUrl }}>
+<script
+  is:inline
+  define:vars={{
+    contactEmail: settings.contactEmail,
+    telegramUrl: settings.telegramUrl,
+    whatsappUrl: settings.whatsappUrl || '',
+  }}
+>
   (() => {
     const form = document.getElementById('project-enquiry-form');
     if (!form) return;
@@ -260,6 +275,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     const serviceSelect = document.getElementById('field-service');
     const packageSelect = document.getElementById('field-package');
     const budgetSelect = document.getElementById('field-budget');
+    const timelineSelect = document.getElementById('field-timeline');
     const descriptionField = document.getElementById('field-description');
     const banner = document.getElementById('selected-package-banner');
     const bannerText = document.getElementById('selected-package-display');
@@ -267,6 +283,16 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     const statusBox = document.getElementById('form-status-alert');
     const submitBtn = document.getElementById('submit-enquiry-btn');
     const submitLabel = document.getElementById('submit-btn-label');
+
+    const newSubmissionId = () =>
+      (typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+
+    let currentSubmissionId = newSubmissionId();
+    let isSubmitting = false;
+    let lastSentFingerprint = '';
+    let lastSentAt = 0;
 
     const updatePackageBanner = (val) => {
       if (!banner || !bannerText) return;
@@ -278,16 +304,30 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       }
     };
 
-    // Hydrate from URL query params (?service=...&package=...)
+    // Map incoming ?service= labels cleanly onto our structured 6 service options
+    const mapServiceValue = (raw) => {
+      const lower = raw.toLowerCase();
+      if (lower.includes('motion') || lower.includes('video') || lower.includes('advert')) return 'Motion Graphics';
+      if (lower.includes('flyer')) return 'Flyer Design';
+      if (lower.includes('brand') || lower.includes('logo')) return 'Brand Identity';
+      if (lower.includes('management') || lower.includes('strategy') || lower.includes('account')) {
+        return 'Social Media Management';
+      }
+      if (lower.includes('social') || lower.includes('graphic') || lower.includes('content') || lower.includes('design')) {
+        return 'Social Media Design';
+      }
+      return 'Other';
+    };
+
     const params = new URLSearchParams(window.location.search);
     const paramService = params.get('service');
     const paramPackage = params.get('package');
 
     if (paramService && serviceSelect) {
-      const match = Array.from(serviceSelect.options).find(
+      const exact = Array.from(serviceSelect.options).find(
         (opt) => opt.value.toLowerCase() === paramService.toLowerCase(),
       );
-      if (match) serviceSelect.value = match.value;
+      serviceSelect.value = exact ? exact.value : mapServiceValue(paramService);
     }
 
     if (paramPackage && packageSelect) {
@@ -305,17 +345,20 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       }
       updatePackageBanner(paramPackage);
 
-      // Auto-select matching service & budget tier for convenience
-      if (serviceSelect && !serviceSelect.value) {
-        serviceSelect.value = 'Social Media Management';
-      }
+      // Auto-suggest matching budget & timeline without locking user choice
       if (budgetSelect && !budgetSelect.value) {
-        if (paramPackage.includes('50,000')) budgetSelect.value = '₦50,000 – ₦90,000/month';
-        else if (paramPackage.includes('90,000')) budgetSelect.value = '₦90,000 – ₦150,000/month';
-        else if (paramPackage.includes('150,000')) budgetSelect.value = '₦150,000 – ₦300,000+';
+        if (paramPackage.includes('100,000')) budgetSelect.value = '₦100,000/month (Starter Package)';
+        else if (paramPackage.includes('175,000')) budgetSelect.value = '₦175,000/month (Growth Package)';
+        else if (paramPackage.includes('250,000')) budgetSelect.value = '₦250,000+/month (Growth Plus / Multi-Channel)';
+        else if (paramPackage.includes('10,000') || paramPackage.includes('15,000')) {
+          budgetSelect.value = '₦10,000 – ₦25,000 (Flyer / Bundle / Short Motion)';
+        }
+      }
+      if (timelineSelect && !timelineSelect.value && paramPackage.includes('/month')) {
+        timelineSelect.value = 'Monthly ongoing management';
       }
       if (descriptionField && !descriptionField.value) {
-        descriptionField.placeholder = `Interested in ${paramPackage}. Tell us about your business, platforms, and start date...`;
+        descriptionField.placeholder = `Interested in ${paramPackage}. Tell us about your business, platforms, and goals...`;
       }
     }
 
@@ -349,29 +392,41 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       statusBox.hidden = false;
       statusBox.className =
         type === 'success'
-          ? 'mt-6 rounded-[12px] border border-[var(--color-success)]/30 bg-[var(--color-success-bg)] p-4 text-sm text-[var(--color-success)] font-medium'
-          : 'mt-6 rounded-[12px] border border-[var(--color-error)]/30 bg-[var(--color-error-bg)] p-4 text-sm text-[var(--color-error)] font-medium';
+          ? 'mt-6 rounded-[8px] border border-[var(--color-success)]/30 bg-[var(--color-success-bg)] p-4 text-sm text-[var(--color-success)] font-medium'
+          : 'mt-6 rounded-[8px] border border-[var(--color-error)]/30 bg-[var(--color-error-bg)] p-4 text-sm text-[var(--color-error)] font-medium';
       statusBox.innerHTML = html;
+    };
+
+    const altContactHtml = () => {
+      const wa = whatsappUrl
+        ? ` or <a class="underline font-semibold" target="_blank" rel="noopener noreferrer" href="${whatsappUrl}">WhatsApp</a>`
+        : '';
+      return `You can also reach us directly at <a class="underline font-semibold" href="mailto:${contactEmail}">${contactEmail}</a>, on <a class="underline font-semibold" target="_blank" rel="noopener noreferrer" href="${telegramUrl}">Telegram</a>${wa}.`;
     };
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (isSubmitting) return;
+
       clearFieldErrors();
       if (statusBox) statusBox.hidden = true;
 
       const formData = new FormData(form);
       const payload = {
+        submissionId: currentSubmissionId,
         name: String(formData.get('name') || '').trim(),
         businessName: String(formData.get('businessName') || '').trim(),
         email: String(formData.get('email') || '').trim(),
-        phone: String(formData.get('phone') || '').trim(),
+        whatsapp: String(formData.get('whatsapp') || '').trim(),
         service: String(formData.get('service') || '').trim(),
         selectedPackage: String(formData.get('selectedPackage') || '').trim(),
         budget: String(formData.get('budget') || '').trim(),
-        preferredContact: String(formData.get('preferredContact') || 'Email').trim(),
+        timeline: String(formData.get('timeline') || '').trim(),
         description: String(formData.get('description') || '').trim(),
+        referenceLinks: String(formData.get('referenceLinks') || '').trim(),
         company_website: String(formData.get('company_website') || '').trim(),
         turnstileToken: String(formData.get('cf-turnstile-response') || '').trim(),
+        sourcePage: window.location.href,
       };
 
       let hasError = false;
@@ -387,8 +442,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         showFieldError('email', 'Please enter a valid email address.');
         hasError = true;
       }
-      if (payload.phone.length < 5) {
-        showFieldError('phone', 'Please provide a phone number or Telegram handle.');
+      if (payload.whatsapp.length < 7) {
+        showFieldError('whatsapp', 'Please enter a valid WhatsApp phone number.');
         hasError = true;
       }
       if (!payload.service) {
@@ -399,8 +454,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         showFieldError('budget', 'Please select an estimated budget range.');
         hasError = true;
       }
+      if (!payload.timeline) {
+        showFieldError('timeline', 'Please select your preferred delivery timeline.');
+        hasError = true;
+      }
       if (payload.description.length < 15) {
-        showFieldError('description', 'Please share a brief description of your project (at least 15 characters).');
+        showFieldError('description', 'Please describe your project (at least 15 characters).');
         hasError = true;
       }
 
@@ -409,8 +468,19 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         return;
       }
 
+      // Prevent duplicate accidental re-submissions of identical form data within 20 seconds
+      const fingerprint = `${payload.email}|${payload.service}|${payload.selectedPackage}|${payload.description}`;
+      if (fingerprint === lastSentFingerprint && Date.now() - lastSentAt < 20000) {
+        setStatus(
+          'success',
+          'Your enquiry was already received. Please wait a moment before sending another enquiry.',
+        );
+        return;
+      }
+
+      isSubmitting = true;
       if (submitBtn) submitBtn.disabled = true;
-      if (submitLabel) submitLabel.textContent = 'Sending Enquiry...';
+      if (submitLabel) submitLabel.textContent = 'Submitting Enquiry...';
 
       try {
         const res = await fetch('/api/contact', {
@@ -421,29 +491,33 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         const data = await res.json().catch(() => ({ ok: false, error: 'Unexpected server response.' }));
 
         if (res.ok && data.ok) {
+          lastSentFingerprint = fingerprint;
+          lastSentAt = Date.now();
+          currentSubmissionId = newSubmissionId();
+          if (typeof window.craneboostTrack === 'function') {
+            window.craneboostTrack('enquiry_form_submission', {
+              service: payload.service,
+              package: payload.selectedPackage || 'None',
+            });
+          }
           setStatus(
             'success',
-            `Thank you, ${payload.name}. Your project enquiry${payload.selectedPackage ? ` (${payload.selectedPackage})` : ''} has been delivered to CraneBoost. We will reply via ${payload.preferredContact}.`,
+            `Thank you, ${payload.name}. Your project enquiry${payload.selectedPackage ? ` (${payload.selectedPackage})` : ''} has been submitted to CraneBoost Studio. We will follow up via email or WhatsApp with your next steps and quotation.`,
           );
           form.reset();
           updatePackageBanner('');
         } else {
           const msg =
             data.error ||
-            'We could not submit your enquiry right now. Please try again or reach us directly.';
-          setStatus(
-            'error',
-            `${msg} You can also email <a class="underline font-semibold" href="mailto:${contactEmail}">${contactEmail}</a> or message us on <a class="underline font-semibold" target="_blank" rel="noopener noreferrer" href="${telegramUrl}">Telegram</a>.`,
-          );
+            'We could not submit your enquiry right now. Please try again shortly.';
+          setStatus('error', `${msg} ${altContactHtml()}`);
         }
       } catch {
-        setStatus(
-          'error',
-          `Network error while sending your enquiry. Please email <a class="underline font-semibold" href="mailto:${contactEmail}">${contactEmail}</a> or reach us on <a class="underline font-semibold" target="_blank" rel="noopener noreferrer" href="${telegramUrl}">Telegram</a>.`,
-        );
+        setStatus('error', `Network error while submitting your enquiry. ${altContactHtml()}`);
       } finally {
+        isSubmitting = false;
         if (submitBtn) submitBtn.disabled = false;
-        if (submitLabel) submitLabel.textContent = 'Send Project Enquiry';
+        if (submitLabel) submitLabel.textContent = 'Submit Project Enquiry';
       }
     });
   })();

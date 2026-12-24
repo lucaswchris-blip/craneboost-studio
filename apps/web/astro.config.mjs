@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'https://craneboost-web.pages.dev',
+  site: process.env.PUBLIC_SITE_URL || 'https://craneboost-studio.pages.dev',
   output: 'static',
   adapter: cloudflare({
     imageService: 'passthrough',

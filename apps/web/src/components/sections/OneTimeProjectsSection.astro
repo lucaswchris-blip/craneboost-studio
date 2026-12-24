@@ -1,0 +1,121 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import { ONE_TIME_PROJECTS, PRICING_SETTINGS_DEFAULTS } from '../../config/pricing';
+import type { PricingSettings } from '../../lib/types';
+
+interface Props {
+  pricingSettings?: PricingSettings;
+  id?: string;
+}
+
+const { pricingSettings = PRICING_SETTINGS_DEFAULTS, id = 'one-time-projects' } = Astro.props;
+const offers =
+  pricingSettings.oneTimeOffers && pricingSettings.oneTimeOffers.length > 0
+    ? pricingSettings.oneTimeOffers
+    : ONE_TIME_PROJECTS;
+---
+
+<section
+  id={id}
+  class="py-[var(--section-space-md)] bg-[var(--color-surface-paper)] border-y border-[var(--color-border)] scroll-mt-24"
+>
+  <Container as="div">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <SectionHeading
+        eyebrow="Project-Based Services"
+        heading={pricingSettings.oneTimeTitle || 'One-Time Creative Projects'}
+        subheading={
+          pricingSettings.oneTimeSubtitle ||
+          'Need standalone flyers, social media graphics, motion adverts, or a campaign kit without a monthly commitment? Review our starting offers below.'
+        }
+      />
+      <div class="shrink-0">
+        <Button
+          href="/contact?service=Other&package=Custom%20Project%20Quotation"
+          variant="secondary"
+          size="md"
+          trackEvent="contact_button_click"
+          trackLabel="One-Time Custom Quote CTA"
+        >
+          Request Custom Quote →
+        </Button>
+      </div>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {
+        offers.map((offer) => {
+          const packageParam = `${offer.name} (${offer.startingPrice})`;
+          const href = `/contact?service=${encodeURIComponent(offer.serviceValue)}&package=${encodeURIComponent(packageParam)}`;
+
+          return (
+            <article
+              data-reveal
+              class="flex flex-col rounded-[8px] border border-[var(--color-border)] bg-white p-6 shadow-[var(--shadow-subtle)] hover:border-[var(--color-brand-primary)]/60 transition-colors"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-brand-primary)]">
+                  Offer {offer.code}
+                </span>
+                <span class="text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-ink-subtle)]">
+                  One-Time
+                </span>
+              </div>
+
+              <h3 class="mt-3 font-display text-xl font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">
+                {offer.name}
+              </h3>
+
+              <p class="mt-3 pb-4 border-b border-[var(--color-border)] font-display text-xl font-extrabold text-[var(--color-brand-primary)]">
+                {offer.startingPrice}
+              </p>
+
+              <p class="mt-4 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                {offer.summary}
+              </p>
+
+              <ul class="mt-4 flex-1 space-y-2 text-[0.875rem] text-[var(--color-ink)]">
+                {offer.deliverables.map((d) => (
+                  <li class="flex items-start gap-2">
+                    <span aria-hidden="true" class="text-[var(--color-brand-primary)] font-bold">·</span>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p class="mt-4 pt-3.5 border-t border-[var(--color-border)] text-xs text-[var(--color-ink-subtle)]">
+                <strong class="font-semibold text-[var(--color-ink)]">Ideal for:</strong> {offer.idealFor}
+              </p>
+
+              <div class="mt-5">
+                <Button
+                  href={href}
+                  variant="secondary"
+                  size="sm"
+                  class="w-full"
+                  trackEvent="contact_button_click"
+                  trackLabel={`One-Time ${offer.name}`}
+                  trackCategory="One-Time Project"
+                >
+                  Request Quote →
+                </Button>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Starting Price & Custom Quotation Note -->
+    <div
+      class="mt-8 rounded-[8px] border border-[var(--color-border-strong)]/80 bg-white px-6 py-4 text-sm leading-relaxed text-[var(--color-ink-muted)] flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>
+        <strong class="font-semibold text-[var(--color-ink)]">Starting rates notice:</strong>{' '}
+        {pricingSettings.oneTimeDisclaimer || PRICING_SETTINGS_DEFAULTS.oneTimeDisclaimer}
+      </p>
+    </div>
+  </Container>
+</section>

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import { APPROVED_ACCENT_MAP } from '../lib/sanity';
+import { getAnalyticsInitScript } from '../lib/analytics';
 import type { SiteSettings } from '../lib/types';
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
   settings: SiteSettings;
   isPreview?: boolean;
   noIndex?: boolean;
+  structuredData?: Record<string, unknown>;
 }
 
 const {
@@ -21,10 +23,16 @@ const {
   settings,
   isPreview = false,
   noIndex = false,
+  structuredData,
 } = Astro.props;
 
-const siteBase = Astro.site?.toString() || import.meta.env.PUBLIC_SITE_URL || 'https://craneboost-web.pages.dev';
-const pageTitle = title ? `${title} | ${settings.brandName}` : settings.seoDefaultTitle;
+const siteBase =
+  Astro.site?.toString() || import.meta.env.PUBLIC_SITE_URL || 'https://craneboost-studio.pages.dev';
+const pageTitle = title
+  ? title.toLowerCase().includes('craneboost')
+    ? title
+    : `${title} | ${settings.brandName}`
+  : settings.seoDefaultTitle;
 const pageDescription = description || settings.seoDefaultDescription;
 const currentPath = Astro.url.pathname;
 const canonicalUrl = new URL(currentPath, siteBase).toString();
@@ -36,20 +44,29 @@ const ogImageUrl = ogImage
 
 const accent = APPROVED_ACCENT_MAP[settings.accentToken] || APPROVED_ACCENT_MAP.cobalt;
 
+// Privacy-conscious optional analytics providers (loaded only when explicitly configured via env vars)
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID || '';
+const umamiScriptUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js';
+const analyticsScript = getAnalyticsInitScript();
+
 const organizationLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'ProfessionalService',
   name: settings.brandName,
   legalName: settings.legalEntity,
   url: siteBase.replace(/\/$/, ''),
   logo: new URL(settings.logoCobaltUrl, siteBase).toString(),
   email: settings.contactEmail,
+  areaServed: ['Lagos', 'Nigeria', 'International'],
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Lagos',
     addressCountry: 'NG',
   },
-  sameAs: [settings.behanceUrl, settings.tiktokUrl, settings.telegramUrl].filter(Boolean),
+  sameAs: [settings.behanceUrl, settings.tiktokUrl, settings.telegramUrl, settings.whatsappUrl].filter(
+    Boolean,
+  ),
 };
 ---
 
@@ -95,6 +112,19 @@ const organizationLd = {
 
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(organizationLd)} />
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+
+    <!-- Optional Privacy-Conscious Analytics Providers (Cookie-Free) -->
+    {
+      plausibleDomain && (
+        <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.tagged-events.js" />
+      )
+    }
+    {
+      umamiWebsiteId && (
+        <script defer src={umamiScriptUrl} data-website-id={umamiWebsiteId} />
+      )
+    }
   </head>
 
   <body class="bg-white text-[var(--color-ink)] flex flex-col min-h-screen">
@@ -163,7 +193,6 @@ const organizationLd = {
           });
         };
 
-        // Run after initial anchor scroll settles
         requestAnimationFrame(() => initReveals());
 
         const sweepReveals = () => {
@@ -179,5 +208,7 @@ const organizationLd = {
         window.addEventListener('resize', sweepReveals, { passive: true });
       })();
     </script>
+
+    <script is:inline set:html={analyticsScript} />
   </body>
 </html>

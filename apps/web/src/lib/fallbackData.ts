@@ -1,3 +1,5 @@
+import { MONTHLY_PACKAGES, PRICING_SETTINGS_DEFAULTS } from '../config/pricing';
+import { CREATIVE_PROCESS_STEPS } from '../config/trust';
 import type {
   AboutPageData,
   HomepageData,
@@ -9,8 +11,12 @@ import type {
   TestimonialItem,
 } from './types';
 
+const CONFIGURED_CONTACT_EMAIL = import.meta.env.PUBLIC_CONTACT_EMAIL || 'craneboost@gmail.com';
+const CONFIGURED_WHATSAPP_NUMBER = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '';
+const CONFIGURED_WHATSAPP_URL = import.meta.env.PUBLIC_WHATSAPP_URL || '';
+
 export const FALLBACK_SITE_SETTINGS: SiteSettings = {
-  brandName: 'CraneBoost',
+  brandName: 'CraneBoost Studio',
   legalEntity: 'CRANEBOOST LIMITED',
   cacNumber: 'RC: 8173314',
   location: 'Lagos, Nigeria',
@@ -18,9 +24,11 @@ export const FALLBACK_SITE_SETTINGS: SiteSettings = {
   logoWhiteUrl: '/images/craneboost-logo-white.png',
   faviconUrl: '/favicon.png',
   accentToken: 'cobalt',
-  contactEmail: 'info@craneboost.com',
+  contactEmail: CONFIGURED_CONTACT_EMAIL,
   telegramNumber: '+234 816 154 5269',
   telegramUrl: 'https://t.me/+2348161545269',
+  whatsappNumber: CONFIGURED_WHATSAPP_NUMBER || undefined,
+  whatsappUrl: CONFIGURED_WHATSAPP_URL || undefined,
   tiktokHandle: '@craneboostltd',
   tiktokUrl: 'https://www.tiktok.com/@craneboostltd',
   behanceUrl: 'https://www.behance.net/cranebostudios',
@@ -33,11 +41,11 @@ export const FALLBACK_SITE_SETTINGS: SiteSettings = {
     { label: 'Contact', href: '/contact' },
   ],
   footerTagline:
-    'A founder-led social media management and creative design studio helping brands build clear, consistent digital presence.',
+    'A Lagos-based creative agency delivering strategic graphic design, motion graphics, and monthly social media management for growing Nigerian and international businesses.',
   footerLegalNote: 'CRANEBOOST LIMITED (RC: 8173314) · Lagos, Nigeria',
-  seoDefaultTitle: 'CraneBoost — Social Media Management & Creative Design Studio',
+  seoDefaultTitle: 'CraneBoost Studio — Design, Motion & Social Media Management in Lagos, Nigeria',
   seoDefaultDescription:
-    'CraneBoost is a creative design and social media management studio helping businesses grow through brand identity, visual design, motion graphics, and strategic digital presence.',
+    'CraneBoost Studio is a creative agency in Lagos, Nigeria helping growing businesses build a stronger online presence through graphic design, motion graphics, and consistent social media management.',
   seoOgImageUrl: '/images/og-default.png',
 };
 
@@ -46,11 +54,25 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
     _id: 'project-brand-identity-designs',
     title: 'Brand Identity Designs',
     slug: 'brand-identity-designs',
-    categories: ['Brand Identity', 'Social Media Design', 'Digital Campaigns'],
+    categories: ['Social Media Designs', 'Brand Identity', 'Campaign Design'],
     summary:
-      'A cohesive campaign of promotional and social media visuals designed to help Craneboost Logs stand out cleanly across its digital space.',
+      'A 31-piece social media visual system and promotional flyer series crafted to help Craneboost Logs stand out cleanly across its digital space.',
     introduction:
-      'This showcase focuses on a set of flyers designed to help Craneboost Logs solution stand out in their media space. Built around CraneBoost’s signature Cobalt Blue (#004AAD), Sky Mist backdrops, organic wave motifs, and bold geometric typography, the campaign maintains visual consistency across seasonal announcements, reliability messaging, and daily social engagement.',
+      'This showcase presents a structured suite of social media graphics and promotional flyers designed for Craneboost Logs. Anchored in CraneBoost’s Cobalt Blue (#004AAD), Sky Mist backdrops, organic wave motifs, and bold geometric typography, the series maintains unmistakable consistency across seasonal greetings, product reliability messaging, and recurring audience touchpoints.',
+    clientIndustry: 'Digital Services & Account Access Platform',
+    projectObjective:
+      'Establish a cohesive, high-trust visual language across recurring social media posts so prospective customers recognise the brand immediately in crowded mobile feeds.',
+    creativeDirection:
+      'High-contrast Cobalt Blue headlines paired with luminous Sky Mist backdrops, subtle organic wave overlays, studio portrait colour-matching, and consistent contact placement.',
+    designProcess:
+      'Defined a repeatable grid system in Adobe Photoshop with strict typography hierarchy, reusable brand signature placement, and balanced visual composition across all 31 square feed deliverables.',
+    deliverables: [
+      '31 square social media campaign visuals (1:1)',
+      'Seasonal & weekday engagement flyer templates',
+      'Consistent brand colour, logo & contact footer system',
+    ],
+    relatedServiceTitle: 'Social Media Design',
+    relatedServiceHref: '/services#social-media-design',
     publishedDate: 'May 27, 2026',
     tools: ['Adobe Photoshop'],
     creativeFields: ['Branding', 'Graphic Design'],
@@ -59,144 +81,223 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
     order: 1,
     thumbnail: {
       url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/94112f250097091.6a16e87cee91e.jpg',
-      alt: 'CraneBoost campaign visual reading Reliability you can bank on in cobalt blue and sky mist',
+      alt: 'CraneBoost Studio social media design campaign visual in cobalt blue and sky mist',
       aspect: 'square',
     },
     coverImage: {
       url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/94112f250097091.6a16e87cee91e.jpg',
-      alt: 'CraneBoost Brand Identity Designs hero artwork',
+      alt: 'CraneBoost Brand Identity Designs showcase cover artwork',
       aspect: 'square',
     },
     gallery: [
       {
         url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/94112f250097091.6a16e87cee91e.jpg',
-        alt: 'CraneBoost — Reliability you can bank on promotional social media flyer',
-        caption: 'Core campaign visual anchoring Cobalt Blue typography against Sky Mist lighting.',
+        alt: 'CraneBoost campaign visual reading Reliability you can bank on in cobalt blue',
+        caption: 'Core brand reliability graphic anchoring tight-tracked cobalt headlines over sky mist.',
         aspect: 'square',
       },
       {
         url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/3fd624250097091.6a16e87ce434d.jpg',
-        alt: 'CraneBoost seasonal campaign design for New Year audience engagement',
-        caption: 'Seasonal brand greeting integrated with the core Cobalt and Sky visual language.',
+        alt: 'CraneBoost seasonal New Year engagement social graphic',
+        caption: 'Seasonal announcement built directly inside the unified brand system.',
         aspect: 'square',
       },
       {
         url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/22c383250097091.6a16e87ce5a87.jpg',
-        alt: 'CraneBoost brand awareness social graphic featuring layered cobalt accents',
+        alt: 'CraneBoost brand awareness social media graphic with cobalt visual framing',
         aspect: 'square',
       },
       {
         url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/63f15c250097091.6a16e87ce9c32.jpg',
-        alt: 'CraneBoost product positioning flyer with depth-of-field social media icons',
+        alt: 'CraneBoost digital platform positioning flyer with layered social icons',
         aspect: 'square',
       },
       {
         url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/53c696250097091.6a16e87cec03f.jpg',
-        alt: 'CraneBoost weekday engagement graphic in high-contrast cobalt blue',
+        alt: 'CraneBoost weekday social media engagement graphic',
         aspect: 'square',
       },
       {
         url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/0dfc4b250097091.6a16e87cee48b.jpg',
-        alt: 'CraneBoost weekend campaign artwork highlighting seamless platform access',
+        alt: 'CraneBoost weekend social campaign graphic highlighting platform access',
         aspect: 'square',
       },
       {
         url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/24e4a8250097091.6a16e87cef350.jpg',
-        alt: 'CraneBoost promotional flyer from the 31-piece social media series',
+        alt: 'CraneBoost promotional flyer from the 31-piece social media campaign',
         aspect: 'square',
       },
       {
         url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/ae084d250097091.6a16e87ce713e.jpg',
-        alt: 'CraneBoost digital presence flyer featuring clean headline hierarchy',
+        alt: 'CraneBoost promotional social post with crisp display typography',
         aspect: 'square',
       },
     ],
     designDecisions: [
-      'Anchored every graphic in a disciplined Cobalt Blue (#004AAD), Midnight Navy (#03245A), and Sky Mist (#E6F4FF) palette for immediate feed recognition.',
-      'Paired tight-tracked bold geometric headlines with expressive script accents and consistent bottom-left contact architecture.',
-      'Color-graded portrait photography to integrate seamlessly with the light-blue wave motif across all 31 campaign slides.',
+      'Anchored every visual in Cobalt Blue (#004AAD), Midnight Navy (#03245A), and Sky Mist (#E6F4FF) for immediate feed recognition.',
+      'Paired tight-tracked bold geometric headlines with consistent bottom-left contact architecture so offers scan cleanly on mobile.',
+      'Colour-graded lifestyle portraits to harmonize with the light-blue wave backdrop across all 31 deliverables.',
     ],
-    seoTitle: 'Brand Identity Designs — CraneBoost Case Study',
+    seoTitle: 'Brand Identity Designs Case Study — Social Media Design Nigeria',
     seoDescription:
-      'A 31-piece brand identity and social media visual campaign created by CraneBoost.',
+      'Explore CraneBoost Studio’s 31-piece social media design and brand identity campaign crafted in Lagos, Nigeria.',
   },
   {
-    _id: 'project-inside-craneboost',
-    title: 'Inside Craneboost',
-    slug: 'inside-craneboost',
-    categories: ['Creative Direction', 'Brand Identity'],
+    _id: 'project-video-animations',
+    title: 'Video & Animations',
+    slug: 'video-animations',
+    categories: ['Motion Graphics', 'Campaign Design'],
     summary:
-      'Studio brand presentation outlining CraneBoost’s philosophy, capabilities, tool stack, incorporation, and visual direction.',
+      'Commercial 2D animations, promotional motion graphics, and short-form video edits produced for brands across digital channels.',
     introduction:
-      'CraneBoost is a founder-led brand focused on helping businesses build a stronger digital presence through strategic social media management, content creation, branding, and creative design. Founded with the goal of combining professional brand strategy with high-quality visual execution, CraneBoost works as a growth partner for businesses seeking long-term visibility and audience engagement.',
-    publishedDate: 'May 29, 2026',
-    tools: ['Adobe Photoshop'],
-    creativeFields: ['Art Direction', 'Graphic Design'],
-    behanceUrl: 'https://www.behance.net/gallery/250213987/Inside-Craneboost',
+      'This collection showcases commercial video edits and 2D brand animations designed to help businesses explain offers quickly and capture attention on social platforms. Produced across Adobe After Effects, Illustrator, and CapCut, each piece focuses on crisp pacing, brand legibility, and engaging visual transitions.',
+    clientIndustry: 'Commercial Brands & Digital Campaigns',
+    projectObjective:
+      'Transform static brand elements and promotional messages into dynamic motion graphics and short-form video adverts built to hold viewer attention.',
+    creativeDirection:
+      'Clean kinetic typography, sharp vector animation, intentional scene pacing, and high-contrast visual framing optimised for modern screens.',
+    designProcess:
+      'Prepared clean vector layers in Adobe Illustrator, animated transitions and motion curves in After Effects, and completed final social-ready video pacing and audio sync in CapCut.',
+    deliverables: [
+      'Commercial 2D brand animations',
+      'Short-form promotional video edits',
+      'Social-ready motion graphics reels',
+    ],
+    relatedServiceTitle: 'Motion and Advertising',
+    relatedServiceHref: '/services#motion-and-advertising',
+    publishedDate: 'May 28, 2026',
+    tools: ['Adobe After Effects', 'Adobe Illustrator', 'CapCut'],
+    creativeFields: ['Motion Graphics', 'Animation'],
+    behanceUrl: 'https://www.behance.net/gallery/250164129/Video-Animations',
     featured: true,
     order: 2,
     thumbnail: {
-      url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9eff4a250213987.6a19a159dff8c.jpg',
-      alt: 'Inside Craneboost presentation opening slide reading What we do',
-      aspect: 'wide',
+      url: 'https://mir-s3-cdn-cf.behance.net/projects/404/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
+      alt: 'CraneBoost Studio Video and Animations motion graphics showcase cover',
+      aspect: 'landscape',
     },
     coverImage: {
-      url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9eff4a250213987.6a19a159dff8c.jpg',
-      alt: 'Inside Craneboost studio presentation cover slide',
-      aspect: 'wide',
+      url: 'https://mir-s3-cdn-cf.behance.net/projects/404/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
+      alt: 'Video & Animations showcase cover by CraneBoost Studio',
+      aspect: 'landscape',
     },
-    gallery: [
+    gallery: [],
+    videoEmbeds: [
       {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9eff4a250213987.6a19a159dff8c.jpg',
-        alt: 'Inside Craneboost Slide 1 — Creative Presentation cover titled What we do',
-        caption: 'Editorial typography-led opening slide setting the studio register.',
-        aspect: 'wide',
+        title: 'Motion Reel 01 — Brand Animation',
+        embedUrl:
+          'https://www-ccv.adobe.io/v1/player/ccv/LzZsJFtc2kq/embed?api_key=behance1&bgcolor=%2303245A',
+        description: 'Hosted via Behance / Adobe Media Player. Play inline or view on Behance.',
       },
       {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c81f92250213987.6a22ece94a905.jpg',
-        alt: 'Inside Craneboost Slide 2 — Founder introduction featuring Favour Ajayi',
-        caption: 'Founder introduction uniting multidisciplinary design and social media leadership.',
-        aspect: 'wide',
+        title: 'Motion Reel 02 — Video Edit & Motion Graphics',
+        embedUrl:
+          'https://www-ccv.adobe.io/v1/player/ccv/TwJPYVWPhvL/embed?api_key=behance1&bgcolor=%2303245A',
+        description: 'Hosted via Behance / Adobe Media Player. Play inline or view on Behance.',
       },
       {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e2e5f0250213987.6a19c32c614a7.jpg',
-        alt: 'Inside Craneboost Slide 3 — Core design and management disciplines',
-        aspect: 'wide',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/f4a234250213987.6a19c32c61c8f.jpg',
-        alt: 'Inside Craneboost Slide 4 — Why Craneboost and corporate incorporation RC 8173314',
-        aspect: 'wide',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/59410a250213987.6a19c32c63474.jpg',
-        alt: 'Inside Craneboost Slide 5 — Adobe Creative Suite, CapCut, and Canva tool fluency',
-        aspect: 'wide',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9c18f8250213987.6a19c32c62cb1.jpg',
-        alt: 'Inside Craneboost Slide 6 — Experience timeline from 2018 to present',
-        aspect: 'wide',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/4be9ae250213987.6a19c60643cbf.jpg',
-        alt: 'Inside Craneboost Slide 7 — The Craneboost Edge positioning statement',
-        aspect: 'wide',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/190d7f250213987.6a19c606441a2.jpg',
-        alt: 'Inside Craneboost Slide 8 — Closing invitation and studio contact details',
-        aspect: 'wide',
+        title: 'Motion Reel 03 — Campaign Animation',
+        embedUrl:
+          'https://www-ccv.adobe.io/v1/player/ccv/Iq2o6joVnJb/embed?api_key=behance1&bgcolor=%2303245A',
+        description: 'Hosted via Behance / Adobe Media Player. Play inline or view on Behance.',
       },
     ],
     designDecisions: [
-      'Used an unornamented pure-white editorial canvas with tight-tracked neo-grotesque typography so every statement reads with clarity.',
-      'Balanced generous negative space with structured 2:1 widescreen slide framing to present studio credentials cleanly.',
-      'Paired minimal monochrome geometric forms with grounded brand accountability copy.',
+      'Engineered motion pacing to establish the core brand message within the opening seconds of playback.',
+      'Combined scalable Illustrator artwork with clean After Effects keyframes for crisp playback across mobile and desktop screens.',
     ],
-    seoTitle: 'Inside Craneboost — Studio Identity & Direction',
+    seoTitle: 'Video & Animations Case Study — Motion Graphics Nigeria',
     seoDescription:
-      'Explore the studio presentation behind CraneBoost: founder vision, creative disciplines, tools, and brand philosophy.',
+      'Watch commercial motion graphics, 2D animations, and short-form video adverts produced by CraneBoost Studio in Nigeria.',
+  },
+  {
+    _id: 'project-flyer-aesthetics',
+    title: 'Flyer & Aesthetics',
+    slug: 'flyer-aesthetics',
+    categories: ['Flyers and Advertising', 'Social Media Designs'],
+    summary:
+      'Commercial flyers, product packaging labels, event posters, and promotional graphics designed for scroll-stopping visual clarity.',
+    introduction:
+      'This 45-piece portfolio collection highlights promotional flyers, retail campaign graphics, product labels, and formal event designs created for growing businesses and brands. Every composition balances expressive imagery with structured hierarchy so offers, dates, and calls to action remain immediately readable.',
+    clientIndustry: 'Retail, Beauty, Fragrance, FMCG & Events',
+    projectObjective:
+      'Communicate commercial offers, product features, and event announcements clearly across social feeds, print flyers, and product packaging.',
+    creativeDirection:
+      'Sector-matched colour palettes, studio lighting compositing, crisp display typography, and disciplined layout breathing room.',
+    designProcess:
+      'Structured each brief around primary focal hierarchy—product or portrait subject first, clear headline offer second, and cleanly aligned contact/ordering details below.',
+    deliverables: [
+      'Commercial promotional flyers (4:5 & 1:1)',
+      'Retail & fragrance campaign graphics',
+      'Product packaging labels & formal event posters',
+    ],
+    relatedServiceTitle: 'Social Media Design',
+    relatedServiceHref: '/services#social-media-design',
+    publishedDate: 'May 28, 2026',
+    tools: ['Adobe Photoshop'],
+    creativeFields: ['Graphic Design', 'Illustration'],
+    behanceUrl: 'https://www.behance.net/gallery/250168551/Flyer-Aesthetics',
+    featured: true,
+    order: 3,
+    thumbnail: {
+      url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/cf8826250168551.6a1876c9de991.png',
+      alt: 'Commercial event and promotional flyer designed by CraneBoost Studio',
+      aspect: 'portrait',
+    },
+    coverImage: {
+      url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/cf8826250168551.6a1876c9de991.png',
+      alt: 'Flyer & Aesthetics portfolio showcase poster',
+      aspect: 'portrait',
+    },
+    gallery: [
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/cf8826250168551.6a1876c9de991.png',
+        alt: 'Formal ceremony announcement flyer with layered typography and metallic detail',
+        aspect: 'portrait',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/4faae6250168551.6a1876c9dcb86.png',
+        alt: 'Fragrance Collections promotional retail flyer with studio product composition',
+        aspect: 'portrait',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/218282250168551.6a1876c9da862.jpg',
+        alt: 'Multi-purpose scented liquid soap product packaging label design',
+        aspect: 'portrait',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/5bcb0a250168551.6a1dc012d241d.png',
+        alt: 'Square social media promotional graphic designed by CraneBoost Studio',
+        aspect: 'square',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/25af7a250168551.6a1876c9db708.png',
+        alt: 'Commercial promotional flyer with structured offer layout',
+        aspect: 'portrait',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/968285250168551.6a1876c9dc4ae.jpg',
+        alt: 'Social media campaign graphic from CraneBoost Studio archive',
+        aspect: 'square',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/7751e2250168551.6a189f0b61d69.png',
+        alt: 'Digital marketing flyer engineered for mobile feed clarity',
+        aspect: 'square',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/972642250168551.6a189f0b63e19.png',
+        alt: 'Commercial advertising visual from the Flyer & Aesthetics showcase',
+        aspect: 'square',
+      },
+    ],
+    designDecisions: [
+      'Prioritised immediate mobile readability—putting the core offer, product focal point, and contact details in clear reading order.',
+      'Adapted visual layouts purposefully across square feeds (1:1), portrait flyers (4:5), product packaging labels, and headers.',
+    ],
+    seoTitle: 'Flyer & Aesthetics Case Study — Graphic Design Services Lagos',
+    seoDescription:
+      'View promotional flyers, advertising graphics, and product packaging labels created by CraneBoost Studio in Lagos, Nigeria.',
   },
   {
     _id: 'project-logos-and-info-card',
@@ -204,15 +305,29 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
     slug: 'logos-and-info-card',
     categories: ['Brand Identity'],
     summary:
-      'A curated collection of bespoke brand marks, wordmarks, and identity info-cards crafted across tech, fashion, beauty, and retail.',
+      'A curated showcase of original brand logos, monograms, and identity info-cards crafted across tech, retail, beauty, and fashion.',
     introduction:
-      'This group of work showcases the logos and info-card designed for brands. From CraneBoost’s own brush-script mark to geometric tokens for fintech, editorial wordmarks for beauty houses, and bold retail icons, each mark is crafted for legibility across social avatars, packaging, and digital touchpoints.',
+      'This group of work showcases logos and info-cards designed for businesses and emerging brands. From CraneBoost’s own stacked script wordmark to geometric emblems for fintech, minimal device marks for electronics retail, and refined crests for beauty houses, every mark is engineered for clarity from social avatars to print.',
+    clientIndustry: 'Technology, Retail, Fashion, Beauty & Events',
+    projectObjective:
+      'Give startups and growing businesses distinctive, memorable brand marks that hold visual authority across digital profiles and print collateral.',
+    creativeDirection:
+      'Tailored visual symbolism—moving effortlessly between crisp geometric minimalism, luxury serif emblems, and expressive custom lettering.',
+    designProcess:
+      'Developed clean vector concepts in Illustrator and presented each identity on structured info-cards in Photoshop to test contrast across light and dark applications.',
+    deliverables: [
+      'Custom primary logo marks & wordmarks',
+      'Light & dark background identity lockups',
+      'Branded business info-card layouts',
+    ],
+    relatedServiceTitle: 'Social Media Design',
+    relatedServiceHref: '/services#social-media-design',
     publishedDate: 'May 28, 2026',
     tools: ['Adobe Photoshop', 'Adobe Illustrator'],
     creativeFields: ['Logo Design'],
     behanceUrl: 'https://www.behance.net/gallery/250169273/Logos-and-Info-card',
     featured: true,
-    order: 3,
+    order: 4,
     thumbnail: {
       url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/c5878b250169273.6a187a0b97028.png',
       alt: 'CraneBoost official white script logo mark centered on solid Cobalt Blue',
@@ -233,7 +348,7 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
       {
         url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/493907250169273.6a189e5f7d8df.jpg',
         alt: 'The Humanity Coin geometric emerald hexagon logo mark',
-        caption: 'The Humanity Coin — Geometric emblem paired with tracked sans-serif typography.',
+        caption: 'The Humanity Coin — Geometric token emblem paired with tracked sans-serif typography.',
         aspect: 'square',
       },
       {
@@ -257,7 +372,7 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
       {
         url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/8dced7250169273.6a187a0b97c74.jpg',
         alt: 'Micro Sparkles apparel hanger and diamond wordmark logo',
-        caption: 'Micro Sparkles — Retail mark integrating apparel and sparkle iconography.',
+        caption: 'Micro Sparkles — Retail identity integrating apparel and diamond motifs.',
         aspect: 'square',
       },
       {
@@ -274,97 +389,36 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
       },
     ],
     designDecisions: [
-      'Tailored visual tone strictly to each client sector—ranging from crisp monochrome geometric marks to metallic luxury emblems.',
-      'Ensured every mark scales cleanly down to social media profile avatars and expands crisply onto info-cards and print collateral.',
+      'Matched mark geometry and typographic weight strictly to each business category and target customer.',
+      'Validated legibility down to small circular profile avatars as well as full info-card headers.',
     ],
-    seoTitle: 'Logos and Info-card — CraneBoost Portfolio',
+    seoTitle: 'Logos & Brand Identity Case Study — CraneBoost Studio',
     seoDescription:
-      'Original brand marks, monograms, and info-cards designed by CraneBoost for growing businesses.',
-  },
-  {
-    _id: 'project-flyer-aesthetics',
-    title: 'Flyer & Aesthetics',
-    slug: 'flyer-aesthetics',
-    categories: ['Advertising Design', 'Social Media Design'],
-    summary:
-      'Commercial flyers, product labels, event announcements, and social promotional graphics crafted for high scroll-stopping clarity.',
-    introduction:
-      'This group of work showcases flyers and other aesthetics designed for brands. Spanning retail promotions, beauty and fragrance campaigns, product packaging labels, and formal event announcements, the 45-piece collection balances bold visual storytelling with clear call-to-action hierarchy.',
-    publishedDate: 'May 28, 2026',
-    tools: ['Adobe Photoshop'],
-    creativeFields: ['Graphic Design', 'Illustration'],
-    behanceUrl: 'https://www.behance.net/gallery/250168551/Flyer-Aesthetics',
-    featured: true,
-    order: 4,
-    thumbnail: {
-      url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/cf8826250168551.6a1876c9de991.png',
-      alt: 'Event announcement flyer designed by CraneBoost with layered typography and metallic detail',
-      aspect: 'portrait',
-    },
-    coverImage: {
-      url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/cf8826250168551.6a1876c9de991.png',
-      alt: 'Flyer & Aesthetics lead showcase poster',
-      aspect: 'portrait',
-    },
-    gallery: [
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/cf8826250168551.6a1876c9de991.png',
-        alt: 'Formal induction ceremony flyer with purple-magenta lighting and gold typography',
-        aspect: 'portrait',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/4faae6250168551.6a1876c9dcb86.png',
-        alt: 'Fragrance Collections promotional campaign flyer with studio product composition',
-        aspect: 'portrait',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/218282250168551.6a1876c9da862.jpg',
-        alt: 'Multi-purpose scented liquid soap packaging label design',
-        aspect: 'portrait',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/5bcb0a250168551.6a1dc012d241d.png',
-        alt: 'Square social media promotional graphic designed for brand visibility',
-        aspect: 'square',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/25af7a250168551.6a1876c9db708.png',
-        alt: 'Editorial promotional flyer with clear pricing and product framing',
-        aspect: 'portrait',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/968285250168551.6a1876c9dc4ae.jpg',
-        alt: 'Social media campaign graphic from the Flyer & Aesthetics collection',
-        aspect: 'square',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/7751e2250168551.6a189f0b61d69.png',
-        alt: 'Digital marketing flyer structured for mobile feed legibility',
-        aspect: 'square',
-      },
-      {
-        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/972642250168551.6a189f0b63e19.png',
-        alt: 'Commercial advertising visual from the CraneBoost Behance gallery',
-        aspect: 'square',
-      },
-    ],
-    designDecisions: [
-      'Structured every promotional layout around immediate mobile readability—putting the core offer, product visual, and contact details in clear reading order.',
-      'Adapted visual dimensions across square feeds (1:1), portrait stories/flyers (4:5), print packaging labels, and widescreen headers.',
-    ],
-    seoTitle: 'Flyer & Aesthetics — CraneBoost Advertising Design',
-    seoDescription:
-      'Commercial flyers, social media graphics, and product packaging aesthetics by CraneBoost.',
+      'Original logos, brand marks, and info-cards designed by CraneBoost Studio for Nigerian and international businesses.',
   },
   {
     _id: 'project-music-art-covers',
     title: 'Music Art Covers',
     slug: 'music-art-covers',
-    categories: ['Creative Direction', 'Advertising Design'],
+    categories: ['Campaign Design', 'Flyers and Advertising'],
     summary:
-      'Atmospheric album and single cover art created for independent recording artists and music labels.',
+      'Atmospheric album and single cover art crafted for recording artists and music labels across digital streaming platforms.',
     introduction:
-      'This group of work showcases music art covers designed for individuals and labels. Each 1:1 release cover translates an artist’s sound into a distinctive visual world using photo manipulation, dramatic lighting, custom illustration, and expressive display typography.',
+      'This group of work showcases music art covers designed for independent artists and labels. Each square release sleeve translates sonic mood into strong visual storytelling using studio retouching, custom illustration, atmospheric lighting, and display lettering.',
+    clientIndustry: 'Music, Entertainment & Independent Labels',
+    projectObjective:
+      'Create striking, memorable release artwork that commands attention on streaming playlists and promotional social feeds.',
+    creativeDirection:
+      'Cinematic lighting, editorial portrait compositing, genre-authentic colour grading, and custom display typography.',
+    designProcess:
+      'Built custom visual compositions in Adobe Photoshop from artist photography and bespoke illustration layers, testing readability at streaming thumbnail scales.',
+    deliverables: [
+      'High-resolution square cover artwork (1:1)',
+      'Digital streaming & promotional release assets',
+      'Custom typographic title treatments',
+    ],
+    relatedServiceTitle: 'Social Media Design',
+    relatedServiceHref: '/services#social-media-design',
     publishedDate: 'May 28, 2026',
     tools: ['Adobe Photoshop'],
     creativeFields: ['Graphic Design', 'Illustration'],
@@ -378,7 +432,7 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
     },
     coverImage: {
       url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/18c558250170055.6a187d3b3b7b6.jpg',
-      alt: 'Music Art Covers lead artwork LARMA EDEN',
+      alt: 'Music Art Covers lead showcase LARMA EDEN',
       aspect: 'square',
     },
     gallery: [
@@ -432,103 +486,140 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
       },
     ],
     designDecisions: [
-      'Designed every square release sleeve to hold strong contrast and silhouette clarity even at small streaming-platform thumbnail sizes.',
-      'Matched mood lighting, retouching, and custom display lettering to each track’s genre and emotional tone.',
+      'Engineered strong tonal contrast and silhouette clarity so covers stay unmistakable even at small streaming thumbnail sizes.',
+      'Matched retouching, mood lighting, and display lettering to each release’s genre.',
     ],
-    seoTitle: 'Music Art Covers — CraneBoost Creative Direction',
+    seoTitle: 'Music Art Covers Case Study — CraneBoost Studio',
     seoDescription:
-      'Original album and single cover art designed by CraneBoost for recording artists and labels.',
+      'Original album and single cover art created by CraneBoost Studio for independent artists and music labels.',
   },
   {
-    _id: 'project-video-animations',
-    title: 'Video & Animations',
-    slug: 'video-animations',
-    categories: ['Motion Graphics', 'Digital Campaigns'],
+    _id: 'project-inside-craneboost',
+    title: 'Inside Craneboost',
+    slug: 'inside-craneboost',
+    categories: ['Brand Identity', 'Campaign Design'],
     summary:
-      'Short-form brand animations, motion graphics, and commercial video edits built for social feeds and digital campaigns.',
+      'Official studio brand presentation outlining CraneBoost’s philosophy, creative capabilities, incorporation, and visual discipline.',
     introduction:
-      'This group of work showcases both video edits and animations for brands. Produced in Adobe After Effects, Illustrator, and CapCut, these motion pieces bring brand identities to life with tight pacing and clear visual storytelling. Watch the embedded reels below or open the full presentation directly on Behance.',
-    publishedDate: 'May 28, 2026',
-    tools: ['Adobe After Effects', 'Adobe Illustrator', 'CapCut'],
-    creativeFields: ['Motion Graphics', 'Animation'],
-    behanceUrl: 'https://www.behance.net/gallery/250164129/Video-Animations',
+      'CraneBoost is a founder-led creative agency focused on helping businesses build a stronger digital presence through strategic social media management, content creation, branding, and creative design. This 8-slide brand presentation establishes CraneBoost’s clean editorial positioning.',
+    clientIndustry: 'Creative Agency & Digital Media',
+    projectObjective:
+      'Present CraneBoost’s agency positioning, service pillars, corporate legitimacy (RC: 8173314), and software fluency in a refined editorial format.',
+    creativeDirection:
+      'Pure white editorial canvas, tightly tracked black neo-grotesque headlines, disciplined negative space, and crisp widescreen 2:1 framing.',
+    designProcess:
+      'Designed an 8-slide narrative architecture in Adobe Photoshop emphasizing clarity, accountability, and direct visual hierarchy.',
+    deliverables: [
+      '8-slide widescreen brand presentation deck (2:1)',
+      'Studio positioning & credentials layout system',
+      'Editorial typography & monochrome geometric motif',
+    ],
+    relatedServiceTitle: 'Social Media Management',
+    relatedServiceHref: '/services#social-media-management',
+    publishedDate: 'May 29, 2026',
+    tools: ['Adobe Photoshop'],
+    creativeFields: ['Art Direction', 'Graphic Design'],
+    behanceUrl: 'https://www.behance.net/gallery/250213987/Inside-Craneboost',
     featured: false,
     order: 6,
     thumbnail: {
-      url: 'https://mir-s3-cdn-cf.behance.net/projects/404/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
-      alt: 'Video edits & Animations official Behance project cover for CraneBoost',
-      aspect: 'landscape',
+      url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9eff4a250213987.6a19a159dff8c.jpg',
+      alt: 'Inside Craneboost presentation opening slide reading What we do',
+      aspect: 'wide',
     },
     coverImage: {
-      url: 'https://mir-s3-cdn-cf.behance.net/projects/404/443380250164129.Y3JvcCw4MDgsNjMyLDAsMA.jpg',
-      alt: 'Video & Animations showcase cover',
-      aspect: 'landscape',
+      url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9eff4a250213987.6a19a159dff8c.jpg',
+      alt: 'Inside Craneboost studio presentation cover slide',
+      aspect: 'wide',
     },
-    gallery: [],
-    videoEmbeds: [
+    gallery: [
       {
-        title: 'Motion Reel 01 — Brand Animation',
-        embedUrl:
-          'https://www-ccv.adobe.io/v1/player/ccv/LzZsJFtc2kq/embed?api_key=behance1&bgcolor=%2303245A',
-        description: 'Hosted on Behance / Adobe Media Player. Click play or view on Behance.',
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9eff4a250213987.6a19a159dff8c.jpg',
+        alt: 'Inside Craneboost Slide 1 — Creative Presentation cover titled What we do',
+        caption: 'Editorial typography-led opening slide establishing the agency register.',
+        aspect: 'wide',
       },
       {
-        title: 'Motion Reel 02 — Video Edit & Motion Graphics',
-        embedUrl:
-          'https://www-ccv.adobe.io/v1/player/ccv/TwJPYVWPhvL/embed?api_key=behance1&bgcolor=%2303245A',
-        description: 'Hosted on Behance / Adobe Media Player. Click play or view on Behance.',
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c81f92250213987.6a22ece94a905.jpg',
+        alt: 'Inside Craneboost Slide 2 — Founder introduction featuring Favour Ajayi',
+        caption: 'Founder introduction uniting multidisciplinary design and social media leadership.',
+        aspect: 'wide',
       },
       {
-        title: 'Motion Reel 03 — Campaign Animation',
-        embedUrl:
-          'https://www-ccv.adobe.io/v1/player/ccv/Iq2o6joVnJb/embed?api_key=behance1&bgcolor=%2303245A',
-        description: 'Hosted on Behance / Adobe Media Player. Click play or view on Behance.',
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e2e5f0250213987.6a19c32c614a7.jpg',
+        alt: 'Inside Craneboost Slide 3 — Core design and management disciplines',
+        aspect: 'wide',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/f4a234250213987.6a19c32c61c8f.jpg',
+        alt: 'Inside Craneboost Slide 4 — Why Craneboost and corporate incorporation RC 8173314',
+        aspect: 'wide',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/59410a250213987.6a19c32c63474.jpg',
+        alt: 'Inside Craneboost Slide 5 — Adobe Creative Suite, CapCut, and Canva tool fluency',
+        aspect: 'wide',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9c18f8250213987.6a19c32c62cb1.jpg',
+        alt: 'Inside Craneboost Slide 6 — Experience timeline from 2018 to present',
+        aspect: 'wide',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/4be9ae250213987.6a19c60643cbf.jpg',
+        alt: 'Inside Craneboost Slide 7 — The Craneboost Edge positioning statement',
+        aspect: 'wide',
+      },
+      {
+        url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/190d7f250213987.6a19c606441a2.jpg',
+        alt: 'Inside Craneboost Slide 8 — Closing agency invitation slide',
+        aspect: 'wide',
       },
     ],
     designDecisions: [
-      'Built clean 16:9 and social-ready motion rhythms engineered to hold attention within the first two seconds.',
-      'Combined vector asset preparation in Illustrator with kinetic timing in After Effects and editorial finishing in CapCut.',
+      'Used an unornamented pure-white editorial canvas with tight-tracked neo-grotesque typography so every statement reads with authority.',
+      'Balanced generous negative space with structured 2:1 widescreen framing.',
     ],
-    seoTitle: 'Video & Animations — CraneBoost Motion Graphics',
+    seoTitle: 'Inside Craneboost — Agency Brand Presentation',
     seoDescription:
-      'Brand animations, 2D motion graphics, and commercial video edits by CraneBoost.',
+      'Explore the brand presentation behind CraneBoost Studio — creative agency credentials, capabilities, and design philosophy.',
   },
 ];
 
 export const FALLBACK_SERVICES: ServiceItem[] = [
   {
-    _id: 'service-social-media-management',
-    title: 'Social Media Management',
-    slug: 'social-media-management',
-    category: 'Social Growth',
+    _id: 'service-motion-graphics',
+    title: 'Motion Graphics',
+    slug: 'motion-graphics',
+    category: 'Motion and Advertising',
     shortSummary:
-      'Consistent day-to-day publishing, visual coordination, and channel oversight built for active business growth.',
+      'Promotional motion graphics, animated adverts, logo reveals, and product animations built to capture attention.',
     description:
-      'We take full creative and operational ownership of your brand’s social media calendar—planning, designing, writing captions, scheduling posts, and keeping your presence consistent so you can focus on running your business.',
+      'Motion elevates how audiences understand your offers. Using After Effects, Premiere Pro, Illustrator, and CapCut, we craft animated adverts, product animations, logo animations, and short-form social video content.',
     deliverables: [
-      'Monthly content calendar & publishing schedule',
-      'Platform-tailored post designs & captions',
-      'Hashtag research & monthly performance reporting',
+      'Promotional motion graphics & animated advertisements',
+      'Product animations & logo animations',
+      'Short-form video adverts & campaign animations',
     ],
-    enquiryLabel: 'Enquire about Social Media Management',
+    enquiryLabel: 'Request Motion Quote',
     order: 1,
     published: true,
   },
   {
-    _id: 'service-social-media-strategy',
-    title: 'Social Media Strategy',
-    slug: 'social-media-strategy',
-    category: 'Strategy',
+    _id: 'service-advertising-creatives',
+    title: 'Advertising Creatives',
+    slug: 'advertising-creatives',
+    category: 'Motion and Advertising',
     shortSummary:
-      'Clear content pillars, audience positioning, and platform roadmaps tailored to your brand goals.',
+      'Scroll-stopping static and animated ad visuals engineered to communicate commercial offers clearly.',
     description:
-      'Before designing a single post, we define what your brand stands for, who you are speaking to, and how every platform works together. You get a practical, repeatable strategy built around your real business objectives.',
+      'Paid campaigns and product launches perform best when the creative stops the scroll and communicates value in seconds. We design conversion-focused flyers, video adverts, and campaign creative sets.',
     deliverables: [
-      'Audience & competitor positioning audit',
-      'Content pillars & brand voice framework',
-      'Monthly roadmap & review consultations',
+      'Static & animated ad creative variations',
+      'Offer-focused visual hierarchy',
+      'Facebook & Instagram ad management support (ad spend separate)',
     ],
-    enquiryLabel: 'Request a Strategy Proposal',
+    enquiryLabel: 'Request Ad Creatives',
     order: 2,
     published: true,
   },
@@ -536,89 +627,89 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
     _id: 'service-graphic-design',
     title: 'Graphic Design',
     slug: 'graphic-design',
-    category: 'Creative Design',
+    category: 'Social Media Design',
     shortSummary:
-      'Polished flyers, info-cards, campaign graphics, packaging labels, and promotional visuals with strong visual hierarchy.',
+      'Promotional flyers, product graphics, campaign designs, and packaging labels built with crisp visual hierarchy.',
     description:
-      'Every visual piece represents your standard. We craft clean, scroll-stopping graphic design—from promotional flyers and announcement posters to packaging labels and release covers—aligned tightly with your brand identity.',
+      'Every graphic reflects your company’s standard. We produce clean promotional flyers, social graphics, product visuals, and print/digital collateral aligned tightly with your brand identity.',
     deliverables: [
-      'Promotional flyers & campaign layouts',
-      'Social post templates & info-cards',
-      'Product labels, posters & digital art',
+      'Promotional flyers & product graphics',
+      'Instagram carousels & social post designs',
+      'Packaging labels, info-cards & release visuals',
     ],
-    enquiryLabel: 'Start a Graphic Design Brief',
+    enquiryLabel: 'Request Flyer or Design Quote',
     order: 3,
-    published: true,
-  },
-  {
-    _id: 'service-motion-graphics',
-    title: 'Motion Graphics',
-    slug: 'motion-graphics',
-    category: 'Motion & Video',
-    shortSummary:
-      'Short-form video edits, 2D animations, and kinetic brand pieces built to hold attention across modern feeds.',
-    description:
-      'Motion elevates how audiences experience your brand. Using After Effects, Premiere Pro, Illustrator, and CapCut, we turn static brand elements and client-supplied footage into crisp reels, explainers, and animated promos.',
-    deliverables: [
-      'Short-form social video edits (TikTok, Reels, Shorts)',
-      '2D brand animations & animated typography',
-      'Promotional product and launch motion cuts',
-    ],
-    enquiryLabel: 'Discuss a Motion Project',
-    order: 4,
     published: true,
   },
   {
     _id: 'service-content-creation',
     title: 'Content Creation',
     slug: 'content-creation',
-    category: 'Creative Design',
+    category: 'Social Media Design',
     shortSummary:
-      'End-to-end visual content packs, stories, carousels, and copywriting crafted for regular audience engagement.',
+      'Cohesive monthly or campaign-based graphic bundles, carousels, stories, and visual assets for active feeds.',
     description:
-      'We produce cohesive monthly libraries of visual posts, stories, and edited short videos paired with thoughtful captions—ensuring your brand shows up with clarity and purpose every week.',
+      'We build coordinated sets of social media graphics, multi-slide carousels, stories, and short edited videos paired with clear captions so your brand shows up consistently every week.',
     deliverables: [
-      'Branded graphic posts & multi-slide carousels',
-      'Stories & short-form vertical content edits',
-      'Copywriting & structured campaign themes',
+      'Social media design bundles & carousels',
+      'Branded story graphics & vertical video edits',
+      'Structured campaign content themes',
     ],
-    enquiryLabel: 'Request Content Creation',
-    order: 5,
+    enquiryLabel: 'Request Content Bundle',
+    order: 4,
     published: true,
   },
   {
     _id: 'service-brand-identity-design',
     title: 'Brand Identity Design',
     slug: 'brand-identity-design',
-    category: 'Branding',
+    category: 'Social Media Design',
     shortSummary:
-      'Distinctive logos, colour palettes, typography systems, and brand collateral that make your business unmistakable.',
+      'Distinctive logos, colour palettes, typography direction, and brand collateral that establish business credibility.',
     description:
-      'We build cohesive visual identities from the ground up—combining custom logo design, colour direction, typography pairing, and real-world templates so every customer touchpoint feels unified and credible.',
+      'We craft unified brand identities combining custom logo design, colour systems, typography pairing, and info-cards so startups, SMEs, and established companies look cohesive at every touchpoint.',
     deliverables: [
-      'Primary & secondary logo suite',
+      'Primary & inverse logo suite',
       'Brand colour & typography direction',
-      'Info-cards & social profile visual kit',
+      'Info-cards & social profile visual consistency kit',
     ],
-    enquiryLabel: 'Build Your Brand Identity',
+    enquiryLabel: 'Request Brand Identity Quote',
+    order: 5,
+    published: true,
+  },
+  {
+    _id: 'service-social-media-management',
+    title: 'Social Media Management',
+    slug: 'social-media-management',
+    category: 'Social Media Management',
+    shortSummary:
+      'Structured monthly content planning, post design, caption writing, scheduling, and performance reporting.',
+    description:
+      'We take structured operational ownership of your brand’s social presence—combining monthly content calendars, visual design, caption writing, scheduling where supported, and clear performance reporting.',
+    deliverables: [
+      'Monthly content calendar & content planning',
+      'Designed posts, stories & researched captions',
+      'Scheduling & monthly performance reporting',
+    ],
+    enquiryLabel: 'View Monthly Packages',
     order: 6,
     published: true,
   },
   {
-    _id: 'service-advertising-creatives',
-    title: 'Advertising Creatives',
-    slug: 'advertising-creatives',
-    category: 'Paid Media',
+    _id: 'service-social-media-strategy',
+    title: 'Social Media Strategy',
+    slug: 'social-media-strategy',
+    category: 'Social Media Management',
     shortSummary:
-      'Conversion-focused ad visuals, campaign variations, and Facebook & Instagram ad management support.',
+      'Clear content pillars, audience positioning, and competitor insights built around real business goals.',
     description:
-      'Paid campaigns perform best when the creative stops the scroll and communicates the offer in seconds. We design high-clarity static and motion ad creatives and manage Facebook and Instagram ad setup alongside your strategy.',
+      'Before designing content, we align on what your business sells, who you serve, and how each channel supports growth—delivering a practical content roadmap and regular strategy check-ins.',
     deliverables: [
-      'Static & short-video ad creative sets',
-      'Offer-focused headline & visual hierarchy',
-      'Facebook & Instagram campaign management (ad spend separate)',
+      'Audience & competitor research',
+      'Content pillars & brand tone framework',
+      'Monthly or twice-monthly strategy consultations',
     ],
-    enquiryLabel: 'Request Ad Creatives',
+    enquiryLabel: 'Request Strategy Support',
     order: 7,
     published: true,
   },
@@ -626,181 +717,62 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
     _id: 'service-social-media-account-management',
     title: 'Social Media Account Management',
     slug: 'social-media-account-management',
-    category: 'Social Growth',
+    category: 'Social Media Management',
     shortSummary:
-      'Profile setup, bio optimisation, weekday comment and message responsiveness, and ongoing account stewardship.',
+      'Account setup, profile alignment, weekday comment and message responsiveness, and ongoing channel consistency.',
     description:
-      'Beyond publishing, active presence requires attentive stewardship. We handle professional profile setup, visual alignment, weekday comment and inbox management, and structured reporting to keep your channels responsive and well-managed.',
+      'Active channels require consistent oversight. We manage branded profile setup, weekday comment and inbox responses (on Growth & Growth Plus), and structured account consistency.',
     deliverables: [
-      'Profile optimisation & branded visual setup',
+      'Professional social profile setup & optimisation',
       'Weekday comment & direct message management',
-      'Scheduled reporting & account health oversight',
+      'Consistent publishing cadence & reporting',
     ],
-    enquiryLabel: 'Enquire about Account Management',
+    enquiryLabel: 'Enquire About Account Management',
     order: 8,
     published: true,
   },
 ];
 
-export const FALLBACK_PRICING_PACKAGES: PricingPackage[] = [
-  {
-    _id: 'package-starter',
-    name: 'Starter',
-    slug: 'starter',
-    priceDisplay: '₦50,000',
-    billingPeriod: '/month',
-    recommended: false,
-    description: 'Perfect for small businesses getting started on social media.',
-    features: [
-      '1 social media platform',
-      '8 designed posts per month',
-      'Caption writing',
-      'Hashtag research',
-      'Content planning',
-      'Post scheduling',
-      'Basic brand strategy',
-      'Monthly performance report',
-    ],
-    ctaLabel: 'Get Started',
-    order: 1,
-    published: true,
-  },
-  {
-    _id: 'package-growth',
-    name: 'Growth',
-    slug: 'growth',
-    priceDisplay: '₦90,000',
-    billingPeriod: '/month',
-    badge: 'Recommended',
-    recommended: true,
-    description: 'Ideal for growing businesses looking to increase visibility and engagement.',
-    features: [
-      '2 social media platforms',
-      '12 designed posts per month',
-      '2 short video edits per month',
-      '4 stories per month',
-      'Caption writing',
-      'Hashtag research',
-      'Content planning and scheduling',
-      'Weekday comment and message management',
-      'Basic competitor research',
-      'Monthly strategy consultation',
-      'Monthly performance report',
-    ],
-    ctaLabel: 'Get Started',
-    order: 2,
-    published: true,
-  },
-  {
-    _id: 'package-premium',
-    name: 'Premium',
-    slug: 'premium',
-    priceDisplay: '₦150,000',
-    billingPeriod: '/month',
-    recommended: false,
-    description: 'Designed for established brands seeking comprehensive social media management.',
-    features: [
-      '3 social media platforms',
-      '20 designed posts per month',
-      '4 short video edits per month',
-      '8 stories per month',
-      'Caption writing',
-      'Hashtag research',
-      'Content planning and scheduling',
-      'Weekday comment and message management',
-      'Advanced brand strategy',
-      'Detailed competitor research',
-      'Facebook and Instagram ad management',
-      'Twice-monthly performance reports',
-      'Twice-monthly strategy consultations',
-    ],
-    ctaLabel: 'Get Started',
-    order: 3,
-    published: true,
-  },
-];
-
-export const FALLBACK_PRICING_SETTINGS: PricingSettings = {
-  sectionTitle: 'Social Media Management Packages',
-  subtitle:
-    'Choose the right package to build your online presence, engage your audience, and grow your business.',
-  addOnsTitle: 'Optional Add-Ons',
-  addOns: [
-    { title: 'Additional platform', price: '₦20,000/month' },
-    { title: 'Extra graphic design', price: '₦3,000/post' },
-    { title: 'Extra short video editing', price: '₦7,500/video' },
-    { title: 'Social media account setup', price: '₦15,000 one-time' },
-    { title: 'Ad management for Starter and Growth', price: '₦20,000/month' },
-    { title: 'Brand identity design', price: 'From ₦35,000' },
-  ],
-  importantInfoTitle: 'Important Information',
-  importantNotes: [
-    'Advertising budgets are paid separately by clients.',
-    'Photography and on-location filming are quoted separately.',
-    'Each content item includes one revision.',
-    'Monthly post counts refer to total content pieces, which may be adapted across platforms.',
-    'Short video editing uses client-supplied footage.',
-  ],
-  ctaHeading: 'Ready to grow your brand?',
-  ctaText: 'Choose a CraneBoost package and let us handle your social media presence.',
-  ctaButtonLabel: 'Get Started',
-};
+export const FALLBACK_PRICING_PACKAGES: PricingPackage[] = MONTHLY_PACKAGES;
+export const FALLBACK_PRICING_SETTINGS: PricingSettings = PRICING_SETTINGS_DEFAULTS;
 
 export const FALLBACK_HOMEPAGE: HomepageData = {
-  seoTitle: 'CraneBoost — Creative Design & Social Media Management Studio',
+  seoTitle: 'CraneBoost Studio — Design, Motion & Social Media Management in Lagos, Nigeria',
   seoDescription:
-    'Creative work. Strategic thinking. Social growth. CraneBoost partners with brands to build distinctive visual identities and consistent social media presence.',
+    'Design, motion graphics, and social media management for growing Nigerian and international businesses. View real agency work, transparent Naira pricing, and request a project quote.',
   sections: [
     {
       _key: 'sec-hero',
       sectionType: 'hero',
       enabled: true,
       layoutVariant: 'editorial',
-      eyebrow: 'Social Media Management & Creative Design Studio',
-      heading: 'Creative work. Strategic thinking. Social growth.',
+      eyebrow: 'Creative Agency · Lagos, Nigeria & International',
+      heading: 'Design, Motion and Social Media Management for Growing Businesses.',
       subheading:
-        'CraneBoost partners with ambitious businesses to craft distinctive brand identities, scroll-stopping visual campaigns, and consistent social media management.',
-      primaryCtaLabel: 'Start a Project',
+        'We help businesses build a stronger online presence through strategic visual design, motion graphics and consistent social media content.',
+      primaryCtaLabel: 'Request a Project Quote',
       primaryCtaHref: '/contact',
       secondaryCtaLabel: 'Explore Our Work',
       secondaryCtaHref: '/work',
       heroImages: [
         {
           url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/94112f250097091.6a16e87cee91e.jpg',
-          alt: 'CraneBoost Brand Identity Designs showcase visual',
+          alt: 'CraneBoost Studio social media design campaign visual',
           caption: 'Brand Identity Designs',
           aspect: 'square',
         },
         {
           url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/18c558250170055.6a187d3b3b7b6.jpg',
-          alt: 'LARMA — EDEN music art cover designed by CraneBoost',
+          alt: 'Campaign cover artwork created by CraneBoost Studio',
           caption: 'Music Art Covers',
           aspect: 'square',
         },
         {
-          url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/493907250169273.6a189e5f7d8df.jpg',
-          alt: 'The Humanity Coin brand logo designed by CraneBoost',
-          caption: 'Logos & Info-card',
+          url: 'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/c5878b250169273.6a187a0b97028.png',
+          alt: 'Brand identity logo card designed by CraneBoost Studio',
+          caption: 'Logos and Info-card',
           aspect: 'square',
         },
-      ],
-    },
-    {
-      _key: 'sec-selected-work',
-      sectionType: 'selectedWork',
-      enabled: true,
-      layoutVariant: 'editorial',
-      eyebrow: 'Selected Work',
-      heading: 'Real client work built for clarity and presence.',
-      subheading:
-        'Every project below comes directly from our official Behance portfolio—spanning brand systems, logos, advertising flyers, music covers, and motion.',
-      primaryCtaLabel: 'View All Projects',
-      primaryCtaHref: '/work',
-      featuredProjectSlugs: [
-        'brand-identity-designs',
-        'logos-and-info-card',
-        'flyer-aesthetics',
-        'music-art-covers',
       ],
     },
     {
@@ -808,41 +780,59 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       sectionType: 'whatWeDo',
       enabled: true,
       layoutVariant: 'minimal',
-      eyebrow: 'What We Do',
-      heading: 'Design craftsmanship paired with active social strategy.',
+      eyebrow: 'Core Agency Services',
+      heading: 'Three focused disciplines built to help your business stand out and convert.',
       subheading:
-        'Brands do not just need a look—they need a disciplined creative partner managing how they appear across every touchpoint.',
-      primaryCtaLabel: 'Explore All Services & Packages',
+        'Serving startups, SMEs, personal brands, and established companies across Nigeria and internationally.',
+      primaryCtaLabel: 'Explore All Services & Deliverables',
       primaryCtaHref: '/services',
+    },
+    {
+      _key: 'sec-selected-work',
+      sectionType: 'selectedWork',
+      enabled: true,
+      layoutVariant: 'editorial',
+      eyebrow: 'Selected Portfolio Projects',
+      heading: 'Creative work that builds authority before you say a word.',
+      subheading:
+        'Explore real agency projects across motion graphics, social media designs, commercial flyers, brand identity, and campaigns.',
+      primaryCtaLabel: 'Explore Full Portfolio',
+      primaryCtaHref: '/work',
+      featuredProjectSlugs: [
+        'brand-identity-designs',
+        'video-animations',
+        'flyer-aesthetics',
+        'logos-and-info-card',
+      ],
     },
     {
       _key: 'sec-why-craneboost',
       sectionType: 'whyCraneBoost',
       enabled: true,
       layoutVariant: 'split',
-      eyebrow: 'Why CraneBoost',
-      heading: 'We bridge the gap between aesthetics and consistent execution.',
-      body: 'By combining professional art direction with active social media management, we ensure your brand maintains a cohesive voice across every post, campaign, and customer touchpoint. As an incorporated studio (CRANEBOOST LIMITED, RC: 8173314), our work is built on accountability, precision, and clear communication.',
-      primaryCtaLabel: 'About CraneBoost',
+      eyebrow: 'Why Choose CraneBoost Studio',
+      heading: 'Built as a serious creative partner — not a one-off freelancer.',
+      body: 'Growing businesses often struggle with scattered visuals, inconsistent posting, and designers who do not understand commercial positioning. CraneBoost Studio (CRANEBOOST LIMITED, RC: 8173314) unites brand direction, motion production, and structured social media execution under one accountable roof.',
+      primaryCtaLabel: 'About CraneBoost Studio',
       primaryCtaHref: '/about',
       points: [
         {
           number: '01',
-          title: 'Founder-Led Art Direction',
+          title: 'Visual Clarity That Commands Trust',
           description:
-            'Direct senior creative oversight on every identity, campaign graphic, and motion asset—no hand-offs to generic templates.',
+            'Minimal, deliberate graphic and motion direction tailored to make SMEs and established companies look credible on first impression.',
         },
         {
           number: '02',
-          title: 'Unified Visual & Social Systems',
+          title: 'Design, Motion & Management Under One Roof',
           description:
-            'Your logos, flyers, video edits, captions, and posting cadence work together as one recognizable brand language.',
+            'No disjointed hand-offs between separate designers, video editors, and social media managers — every asset speaks one cohesive brand language.',
         },
         {
           number: '03',
-          title: 'Corporate Accountability',
+          title: 'Transparent Pricing & Registered Accountability',
           description:
-            'Fully incorporated in Nigeria (RC: 8173314) with transparent monthly packages, clear deliverables, and dependable timelines.',
+            'Incorporated in Nigeria (RC: 8173314) with upfront Naira starting rates, clear deposit terms, defined deliverables, and direct communication.',
         },
       ],
     },
@@ -851,59 +841,43 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       sectionType: 'ourApproach',
       enabled: true,
       layoutVariant: 'editorial',
-      eyebrow: 'Our Approach',
-      heading: 'Structured creative process from first brief to monthly publishing.',
+      eyebrow: 'Our Creative Process',
+      heading: 'Four structured steps from project brief to final delivery.',
       subheading:
-        'Clear stages keep expectations aligned, revisions purposeful, and brand quality consistent week after week.',
-      points: [
-        {
-          number: '01',
-          title: 'Discover & Position',
-          description:
-            'We study your business, audience, platforms, and competitors to establish clear messaging and visual direction.',
-        },
-        {
-          number: '02',
-          title: 'Direct & Design',
-          description:
-            'We craft the core identity assets, visual systems, flyers, and short-form video edits tailored to your channels.',
-        },
-        {
-          number: '03',
-          title: 'Plan & Publish',
-          description:
-            'We pair visual assets with researched captions, hashtags, and structured content calendars scheduled on time.',
-        },
-        {
-          number: '04',
-          title: 'Manage & Refine',
-          description:
-            'We stay active across weekday engagement, deliver performance reports, and evolve strategy with every cycle.',
-        },
-      ],
-    },
-    {
-      _key: 'sec-featured-projects',
-      sectionType: 'featuredProjects',
-      enabled: true,
-      layoutVariant: 'dark',
-      eyebrow: 'Studio Spotlight',
-      heading: 'Inside the studio & motion craft.',
-      subheading:
-        'Explore our studio brand presentation alongside our motion graphics and video editing reels.',
-      featuredProjectSlugs: ['inside-craneboost', 'video-animations'],
-      primaryCtaLabel: 'Open Full Behance Portfolio',
-      primaryCtaHref: 'https://www.behance.net/cranebostudios',
+        'A clear, dependable workflow so you always know what happens next, what is required, and how revisions are handled.',
+      points: CREATIVE_PROCESS_STEPS.map((s) => ({
+        number: s.number,
+        title: s.title,
+        description: s.description,
+      })),
     },
     {
       _key: 'sec-pricing',
       sectionType: 'pricing',
       enabled: true,
       layoutVariant: 'editorial',
-      eyebrow: 'Transparent Pricing',
-      heading: 'Social Media Management Packages',
+      eyebrow: 'Monthly Retainers',
+      heading: PRICING_SETTINGS_DEFAULTS.sectionTitle,
+      subheading: PRICING_SETTINGS_DEFAULTS.subtitle,
+    },
+    {
+      _key: 'sec-one-time',
+      sectionType: 'oneTimeProjects',
+      enabled: true,
+      layoutVariant: 'minimal',
+      eyebrow: 'Project-Based Work',
+      heading: PRICING_SETTINGS_DEFAULTS.oneTimeTitle,
+      subheading: PRICING_SETTINGS_DEFAULTS.oneTimeSubtitle,
+    },
+    {
+      _key: 'sec-trust-clarity',
+      sectionType: 'trustClarity',
+      enabled: true,
+      layoutVariant: 'editorial',
+      eyebrow: 'Working With Us',
+      heading: 'Clear expectations before production starts.',
       subheading:
-        'Choose the right package to build your online presence, engage your audience, and grow your business.',
+        'Straightforward terms covering deliverables, revisions, deposits, and how monthly management differs from one-time projects.',
     },
     {
       _key: 'sec-testimonials',
@@ -911,7 +885,7 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       enabled: true,
       layoutVariant: 'minimal',
       eyebrow: 'Client Feedback',
-      heading: 'Verified client perspectives.',
+      heading: 'Verified client testimonials.',
     },
     {
       _key: 'sec-enquiry-cta',
@@ -919,10 +893,10 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       enabled: true,
       layoutVariant: 'dark',
       eyebrow: 'Start a Project',
-      heading: 'Let’s create something meaningful for your brand.',
+      heading: 'Ready to upgrade how your business looks and communicates online?',
       subheading:
-        'Tell us what you are building—whether you need a brand identity, campaign creatives, or monthly social media management.',
-      primaryCtaLabel: 'Start a Project',
+        'Tell us what you need — a single flyer, motion advert, brand identity, or full monthly social media management — and receive a clear project quote.',
+      primaryCtaLabel: 'Request a Project Quote',
       primaryCtaHref: '/contact',
       secondaryCtaLabel: 'Message on Telegram',
       secondaryCtaHref: 'https://t.me/+2348161545269',
@@ -931,45 +905,45 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
 };
 
 export const FALLBACK_ABOUT_PAGE: AboutPageData = {
-  eyebrow: 'About CraneBoost',
-  headline: 'Visual craftsmanship meets strategic social media leadership.',
+  eyebrow: 'About CraneBoost Studio',
+  headline: 'A creative agency built for businesses that take their brand seriously.',
   introduction:
-    'CraneBoost is a founder-led social media management and creative design studio based in Lagos, Nigeria. Founded to unite strategic brand positioning with disciplined visual execution, we act as a dependable creative partner for startups, entrepreneurs, and growing businesses.',
+    'CraneBoost Studio is a registered creative design, motion graphics, and social media management agency based in Lagos, Nigeria, serving startups, SMEs, personal brands, and established companies locally and internationally.',
   founderName: 'Favour Ajayi',
-  founderRole: 'Founder, Senior Creative Designer & Social Media Manager',
+  founderRole: 'Founder & Creative Director',
   founderBio:
-    'I am a multidisciplinary designer and social media manager dedicated to crafting visual systems at the crossroads of culture, emotion, and aesthetics. Beyond design, I manage digital presence for brands and companies, using storytelling to navigate identities and find the right balance between enduring values and constant change.',
+    'A multidisciplinary creative designer and social media strategist dedicated to building visual systems at the intersection of clarity, culture, and commercial impact. Under Favour’s direction, CraneBoost Studio helps brands replace scattered visuals with cohesive design, motion, and reliable monthly execution.',
   founderPortrait: {
     url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c81f92250213987.6a22ece94a905.jpg',
-    alt: 'Favour Ajayi — Founder of CraneBoost from Inside Craneboost presentation',
+    alt: 'Favour Ajayi — Founder and Creative Director of CraneBoost Studio',
     aspect: 'wide',
   },
   incorporationNote:
-    'CraneBoost is a fully incorporated entity in Nigeria — CRANEBOOST LIMITED (RC: 8173314) — built on creative excellence and corporate accountability.',
+    'CraneBoost Studio operates as a fully incorporated Nigerian company — CRANEBOOST LIMITED (RC: 8173314) — built on creative discipline and corporate accountability.',
   philosophyHeading: 'Creative Philosophy',
   philosophyBody:
-    'We craft identities that move—striking a deliberate balance between the polished and the raw, while always remaining functional. Every visual choice is grounded in clarity, strong typography, and cohesive storytelling so brands earn trust at first glance.',
-  approachHeading: 'How We Work With Clients',
+    'Good agency work is never decoration for its own sake. We design minimal, intentional graphics, motion adverts, and content calendars that clarify your offer, earn immediate visual trust, and make customers confident choosing your business.',
+  approachHeading: 'How We Partner With Businesses',
   approachPoints: [
     {
-      title: 'Ecosystem Thinking',
+      title: 'Business-First Direction',
       description:
-        'Brands do not just need an isolated flyer or logo—they need a partner that keeps identity, content, captions, and channel management aligned.',
+        'Every flyer, motion reel, and monthly calendar starts with what you are selling, who you serve, and the action you want customers to take.',
     },
     {
-      title: 'Clarity Over Noise',
+      title: 'Agency Consistency',
       description:
-        'We strip away visual clutter so your offer, story, and brand signature stand out naturally across mobile feeds and digital touchpoints.',
+        'From logos and social posts to animated adverts and captions, we keep every brand touchpoint disciplined and unmistakable.',
     },
     {
-      title: 'Dependable Delivery',
+      title: 'Transparent Scope & Terms',
       description:
-        'Structured planning, defined deliverables, transparent Naira pricing packages, and responsive communication via email and Telegram.',
+        'Upfront Nigerian Naira pricing, clear deposit milestones, defined deliverables, and responsive communication without guesswork.',
     },
   ],
   edgeHeading: 'The CraneBoost Edge',
   edgeBody:
-    'We bridge the gap between aesthetics and results. By combining professional art direction with active social media management, we ensure your brand maintains a cohesive voice across every touchpoint. Our approach is built on accountability, precision, and a deep understanding of what makes a brand thrive in the digital age.',
+    'We bridge the gap between strong visual aesthetics and dependable execution. By combining art direction, motion graphics production, and structured social media management, we give growing companies an accountable creative partner built for long-term digital credibility.',
   tools: [
     'Adobe Photoshop',
     'Adobe Illustrator',
@@ -986,12 +960,11 @@ export const FALLBACK_ABOUT_PAGE: AboutPageData = {
     { period: '2020 — 2021', role: 'Graphics Designer & Illustrator', organization: 'Free Daily Odds' },
     { period: '2018 — 2019', role: 'Graphics Designer & Illustrator', organization: 'Omaycrun Beauty' },
   ],
-  ctaHeading: 'Ready to build a stronger digital presence?',
+  ctaHeading: 'Ready to discuss your next project or monthly retainer?',
   ctaText:
-    'Share your goals with CraneBoost and we will put together a clear creative or social media management plan for your brand.',
-  ctaButtonLabel: 'Work With Us',
+    'Share your goals with CraneBoost Studio and we will respond with a tailored scope and quotation.',
+  ctaButtonLabel: 'Request a Project Quote',
 };
 
-// Strictly empty by default — never populate with fabricated testimonials.
-// Owner can publish verified client feedback anytime from Sanity Studio.
+// Strictly empty unless genuine verified testimonials are published in Sanity CMS.
 export const FALLBACK_TESTIMONIALS: TestimonialItem[] = [];

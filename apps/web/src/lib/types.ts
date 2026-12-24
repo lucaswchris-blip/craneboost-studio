@@ -1,10 +1,9 @@
 export type PortfolioCategory =
-  | 'Brand Identity'
-  | 'Social Media Design'
-  | 'Advertising Design'
   | 'Motion Graphics'
-  | 'Digital Campaigns'
-  | 'Creative Direction';
+  | 'Social Media Designs'
+  | 'Flyers and Advertising'
+  | 'Brand Identity'
+  | 'Campaign Design';
 
 export type ApprovedAccentToken = 'cobalt' | 'navy' | 'deep-cobalt';
 
@@ -31,6 +30,13 @@ export interface ProjectItem {
   categories: PortfolioCategory[];
   summary: string;
   introduction: string;
+  clientIndustry: string;
+  projectObjective: string;
+  creativeDirection: string;
+  designProcess: string;
+  deliverables: string[];
+  relatedServiceTitle: string;
+  relatedServiceHref: string;
   publishedDate: string;
   tools: string[];
   creativeFields: string[];
@@ -60,6 +66,27 @@ export interface ServiceItem {
   image?: MediaImage;
 }
 
+export interface ServiceCategoryGroup {
+  id: string;
+  code: string;
+  number: string;
+  title: string;
+  headline: string;
+  description: string;
+  deliverables: string[];
+  intendedAudience: string;
+  portfolioPreview: {
+    projectSlug: string;
+    projectTitle: string;
+    caption: string;
+    imageUrl: string;
+    imageAlt: string;
+  };
+  ctaLabel: string;
+  ctaHref: string;
+  relatedServiceSlugs: string[];
+}
+
 export interface PricingPackage {
   _id: string;
   name: string;
@@ -68,11 +95,27 @@ export interface PricingPackage {
   billingPeriod: string;
   badge?: string;
   recommended: boolean;
+  postsSummary?: string;
+  storiesSummary?: string;
+  platformsSummary?: string;
   description: string;
   features: string[];
+  notIncluded?: string[];
+  howToRequest?: string;
   ctaLabel: string;
   order: number;
   published: boolean;
+}
+
+export interface OneTimeOffer {
+  code: string;
+  name: string;
+  slug: string;
+  startingPrice: string;
+  serviceValue: string;
+  summary: string;
+  deliverables: string[];
+  idealFor: string;
 }
 
 export interface PricingAddOn {
@@ -83,6 +126,10 @@ export interface PricingAddOn {
 export interface PricingSettings {
   sectionTitle: string;
   subtitle: string;
+  oneTimeTitle?: string;
+  oneTimeSubtitle?: string;
+  oneTimeDisclaimer?: string;
+  oneTimeOffers?: OneTimeOffer[];
   addOnsTitle: string;
   addOns: PricingAddOn[];
   importantInfoTitle: string;
@@ -118,6 +165,8 @@ export interface SiteSettings {
   contactEmail: string;
   telegramNumber: string;
   telegramUrl: string;
+  whatsappNumber?: string;
+  whatsappUrl?: string;
   tiktokHandle: string;
   tiktokUrl: string;
   behanceUrl: string;
@@ -140,6 +189,8 @@ export interface HomepageSection {
     | 'ourApproach'
     | 'featuredProjects'
     | 'pricing'
+    | 'oneTimeProjects'
+    | 'trustClarity'
     | 'testimonials'
     | 'enquiryCta';
   enabled: boolean;

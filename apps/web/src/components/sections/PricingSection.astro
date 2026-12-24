@@ -9,6 +9,7 @@ interface Props {
   pricingSettings: PricingSettings;
   id?: string;
   showBottomCta?: boolean;
+  showAddOns?: boolean;
   eyebrow?: string;
 }
 
@@ -17,7 +18,8 @@ const {
   pricingSettings,
   id = 'packages',
   showBottomCta = true,
-  eyebrow = 'Social Media Pricing',
+  showAddOns = true,
+  eyebrow = 'Monthly Social Media Management',
 } = Astro.props;
 
 const activePackages = packages.filter((p) => p.published !== false);
@@ -32,7 +34,7 @@ const activePackages = packages.filter((p) => p.published !== false);
       align="center"
     />
 
-    <!-- Three Pricing Cards: Side-by-Side on Desktop, Stacked on Mobile -->
+    <!-- Three Pricing Cards Side by Side on Desktop, Stacked on Mobile -->
     <div class="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-3 lg:items-stretch">
       {
         activePackages.map((pkg) => {
@@ -43,70 +45,134 @@ const activePackages = packages.filter((p) => p.published !== false);
           return (
             <article
               data-reveal
-              class={`relative flex flex-col rounded-[16px] p-7 sm:p-8 transition-all duration-200 ${
+              class={`relative flex flex-col rounded-[10px] p-7 sm:p-8 transition-all duration-200 ${
                 isRecommended
-                  ? 'border-2 border-[var(--color-brand-primary)] bg-white shadow-[var(--shadow-featured)] lg:-translate-y-1.5'
-                  : 'border border-[var(--color-border)] bg-white shadow-[var(--shadow-card)] hover:border-[var(--color-border-strong)]'
+                  ? 'border-2 border-[var(--color-brand-primary)] bg-white shadow-[var(--shadow-featured)] lg:-translate-y-1'
+                  : 'border border-[var(--color-border-strong)]/80 bg-white shadow-[var(--shadow-subtle)] hover:border-[var(--color-brand-primary)]/50'
               }`}
             >
-              {isRecommended && (
-                <div class="mb-5 flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center rounded-full bg-[var(--color-brand-primary)] px-3.5 py-1 font-display text-xs font-bold uppercase tracking-[0.1em] text-white">
+              <div class="flex items-center justify-between gap-2 min-h-[26px]">
+                <span class="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
+                  Monthly Retainer
+                </span>
+                {isRecommended && (
+                  <span class="inline-flex items-center rounded-[4px] bg-[var(--color-brand-primary)] px-2.5 py-1 font-display text-[0.7rem] font-bold uppercase tracking-[0.1em] text-white">
                     {pkg.badge || 'Recommended'}
                   </span>
-                </div>
-              )}
+                )}
+              </div>
 
-              <div>
+              <div class="mt-3">
                 <h3 class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--color-ink)]">
                   {pkg.name}
                 </h3>
-                <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
+                <p class="mt-2 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
                   {pkg.description}
                 </p>
               </div>
 
-              <!-- Prominent Price -->
-              <div class="mt-6 pb-6 border-b border-[var(--color-border)]">
+              <!-- Prominent Monthly Price -->
+              <div class="mt-6 pb-5 border-b border-[var(--color-border)]">
                 <div class="flex items-baseline gap-1">
-                  <span class="font-display text-4xl sm:text-[2.65rem] font-extrabold tracking-[-0.04em] text-[var(--color-brand-navy)]">
+                  <span class="font-display text-4xl sm:text-[2.6rem] font-extrabold tracking-[-0.04em] text-[var(--color-brand-navy)]">
                     {pkg.priceDisplay}
                   </span>
                   <span class="text-sm font-medium text-[var(--color-ink-subtle)]">
                     {pkg.billingPeriod}
                   </span>
                 </div>
+                <p class="mt-1.5 text-xs text-[var(--color-ink-subtle)]">
+                  Invoiced monthly · No automatic card billing
+                </p>
               </div>
 
-              <!-- Features List -->
-              <ul class="mt-6 flex-1 space-y-3.5 text-[0.9375rem] text-[var(--color-ink)]">
-                {pkg.features.map((feature) => (
-                  <li class="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      class={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                        isRecommended
-                          ? 'bg-[var(--color-brand-primary)] text-white'
-                          : 'bg-[var(--color-surface-sky)] text-[var(--color-brand-primary)]'
-                      }`}
-                    >
-                      ✓
-                    </span>
-                    <span class="leading-snug">{feature}</span>
-                  </li>
-                ))}
-              </ul>
+              <!-- Scannable Monthly Output Snapshot (Posts, Stories, Platforms) -->
+              {
+                (pkg.postsSummary || pkg.storiesSummary) && (
+                  <dl class="mt-5 grid grid-cols-1 gap-2 rounded-[8px] bg-[var(--color-surface-paper)] border border-[var(--color-border)] p-3.5 text-xs">
+                    {pkg.postsSummary && (
+                      <div class="flex items-baseline justify-between gap-2">
+                        <dt class="font-semibold text-[var(--color-ink-subtle)] uppercase tracking-[0.06em]">
+                          Posts
+                        </dt>
+                        <dd class="font-display font-bold text-[var(--color-ink)] text-right">
+                          {pkg.postsSummary}
+                        </dd>
+                      </div>
+                    )}
+                    {pkg.storiesSummary && (
+                      <div class="flex items-baseline justify-between gap-2 pt-1.5 border-t border-[var(--color-border)]">
+                        <dt class="font-semibold text-[var(--color-ink-subtle)] uppercase tracking-[0.06em]">
+                          Stories
+                        </dt>
+                        <dd class="font-display font-bold text-[var(--color-ink)] text-right">
+                          {pkg.storiesSummary}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                )
+              }
 
-              <!-- Card Action -->
-              <div class="mt-8 pt-2">
+              <!-- Included Services -->
+              <div class="mt-6 flex-1">
+                <p class="font-display text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[var(--color-brand-primary)]">
+                  Included Services
+                </p>
+                <ul class="mt-3.5 space-y-2.5 text-[0.925rem] text-[var(--color-ink)]">
+                  {pkg.features.map((feature) => (
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        class={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm text-[11px] font-bold ${
+                          isRecommended
+                            ? 'bg-[var(--color-brand-primary)] text-white'
+                            : 'bg-[var(--color-surface-sky)] text-[var(--color-brand-primary)]'
+                        }`}
+                      >
+                        ✓
+                      </span>
+                      <span class="leading-snug">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <!-- Clear Exclusions (What Package Does Not Include) -->
+                {pkg.notIncluded && pkg.notIncluded.length > 0 && (
+                  <div class="mt-5 pt-4 border-t border-[var(--color-border)]">
+                    <p class="font-display text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
+                      Not Included
+                    </p>
+                    <ul class="mt-2 space-y-1.5 text-xs text-[var(--color-ink-muted)]">
+                      {pkg.notIncluded.map((excl) => (
+                        <li class="flex items-start gap-2">
+                          <span aria-hidden="true" class="text-[var(--color-ink-subtle)]">—</span>
+                          <span>{excl}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              <!-- How to Request + CTA -->
+              <div class="mt-7 pt-5 border-t border-[var(--color-border)]">
+                {pkg.howToRequest && (
+                  <p class="mb-3.5 text-xs leading-relaxed text-[var(--color-ink-muted)]">
+                    {pkg.howToRequest}
+                  </p>
+                )}
                 <Button
                   href={enquiryHref}
                   variant={isRecommended ? 'primary' : 'secondary'}
                   size="lg"
                   class="w-full"
-                  ariaLabel={`Get Started with the ${pkg.name} package (${pkg.priceDisplay}${pkg.billingPeriod})`}
+                  trackEvent="contact_button_click"
+                  trackLabel={`Pricing ${pkg.name} (${pkg.priceDisplay})`}
+                  trackCategory="Monthly Package"
+                  ariaLabel={`Request the ${pkg.name} package (${pkg.priceDisplay}${pkg.billingPeriod})`}
                 >
-                  {pkg.ctaLabel || 'Get Started'}
+                  {pkg.ctaLabel || 'Request Package'}
                   <span aria-hidden="true">→</span>
                 </Button>
               </div>
@@ -117,88 +183,88 @@ const activePackages = packages.filter((p) => p.published !== false);
     </div>
 
     <!-- Optional Add-Ons & Important Information -->
-    <div class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
-      <!-- Optional Add-Ons -->
-      <div
-        class="lg:col-span-7 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-7 sm:p-8"
-        data-reveal
-      >
-        <h3 class="font-display text-xl font-bold text-[var(--color-ink)]">
-          {pricingSettings.addOnsTitle || 'Optional Add-Ons'}
-        </h3>
-        <p class="mt-1.5 text-sm text-[var(--color-ink-muted)]">
-          Customize any package with additional platforms, creative output, or brand identity support.
-        </p>
+    {
+      showAddOns && (
+        <div class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div
+            class="lg:col-span-7 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-7 sm:p-8"
+            data-reveal
+          >
+            <h3 class="font-display text-xl font-bold text-[var(--color-ink)]">
+              {pricingSettings.addOnsTitle || 'Optional Add-Ons'}
+            </h3>
+            <p class="mt-1.5 text-sm text-[var(--color-ink-muted)]">
+              Add extra platforms, post designs, short video edits, account setup, or brand identity to any monthly package.
+            </p>
 
-        <ul class="mt-6 divide-y divide-[var(--color-border)] border-t border-[var(--color-border)]">
-          {
-            pricingSettings.addOns.map((addon) => (
-              <li class="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                <span class="text-[0.95rem] font-medium text-[var(--color-ink)]">
-                  {addon.title}
-                </span>
-                <span class="font-display text-[0.95rem] font-bold text-[var(--color-brand-primary)] shrink-0">
-                  {addon.price}
-                </span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <!-- Important Information -->
-      <div
-        class="lg:col-span-5 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-surface-sky)]/45 p-7 sm:p-8 flex flex-col justify-between"
-        data-reveal
-      >
-        <div>
-          <h3 class="font-display text-xl font-bold text-[var(--color-brand-navy)]">
-            {pricingSettings.importantInfoTitle || 'Important Information'}
-          </h3>
-          <ul class="mt-5 space-y-3.5 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
-            {
-              pricingSettings.importantNotes.map((note) => (
-                <li class="flex items-start gap-3">
-                  <span
-                    aria-hidden="true"
-                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand-primary)]"
-                  />
-                  <span>{note}</span>
+            <ul class="mt-6 divide-y divide-[var(--color-border)] border-t border-[var(--color-border)]">
+              {pricingSettings.addOns.map((addon) => (
+                <li class="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                  <span class="text-[0.95rem] font-medium text-[var(--color-ink)]">
+                    {addon.title}
+                  </span>
+                  <span class="font-display text-[0.95rem] font-bold text-[var(--color-brand-primary)] shrink-0">
+                    {addon.price}
+                  </span>
                 </li>
-              ))
-            }
-          </ul>
+              ))}
+            </ul>
+          </div>
+
+          <div
+            class="lg:col-span-5 rounded-[10px] border border-[var(--color-border)] bg-white p-7 sm:p-8 flex flex-col justify-between"
+            data-reveal
+          >
+            <div>
+              <h3 class="font-display text-xl font-bold text-[var(--color-brand-navy)]">
+                {pricingSettings.importantInfoTitle || 'Important Information'}
+              </h3>
+              <ul class="mt-5 space-y-3 text-[0.925rem] leading-relaxed text-[var(--color-ink-muted)]">
+                {pricingSettings.importantNotes.map((note) => (
+                  <li class="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand-primary)]"
+                    />
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p class="mt-6 pt-5 border-t border-[var(--color-border)] text-xs font-medium text-[var(--color-ink-muted)]">
+              All monthly prices are in Nigerian Naira (₦). International quotes are available in USD upon enquiry.
+            </p>
+          </div>
         </div>
+      )
+    }
 
-        <p class="mt-6 pt-5 border-t border-[var(--color-border-strong)]/60 text-xs font-medium text-[var(--color-ink-muted)]">
-          All prices are listed in Nigerian Naira (₦). Need a tailored multi-brand scope? Request a custom quote via our enquiry form.
-        </p>
-      </div>
-    </div>
-
-    <!-- Pricing Section Bottom Call to Action -->
+    <!-- Pricing Bottom Call to Action -->
     {
       showBottomCta && (
         <div
-          class="mt-12 rounded-[16px] bg-[var(--color-brand-navy)] px-7 py-10 sm:px-12 sm:py-12 text-white flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
+          class="mt-12 rounded-[10px] bg-[var(--color-brand-navy)] px-7 py-10 sm:px-12 sm:py-12 text-white flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
           data-reveal
         >
           <div class="max-w-xl">
             <h3 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-white">
-              {pricingSettings.ctaHeading || 'Ready to grow your brand?'}
+              {pricingSettings.ctaHeading || 'Not sure which package fits your business?'}
             </h3>
             <p class="mt-2.5 text-base leading-relaxed text-[#d3e4fa]">
               {pricingSettings.ctaText ||
-                'Choose a CraneBoost package and let us handle your social media presence.'}
+                'Tell us your goals and deliverables and we will prepare a clear project quote or monthly recommendation.'}
             </p>
           </div>
           <div class="shrink-0">
             <Button
-              href={`/contact?service=${encodeURIComponent('Social Media Management')}&package=${encodeURIComponent('Social Media Management Package Enquiry')}`}
+              href={`/contact?service=${encodeURIComponent('Social Media Management')}`}
               variant="inverse"
               size="lg"
+              trackEvent="contact_button_click"
+              trackLabel="Pricing Banner Request Quote"
             >
-              {pricingSettings.ctaButtonLabel || 'Get Started'}
+              {pricingSettings.ctaButtonLabel || 'Request a Project Quote'}
               <span aria-hidden="true">→</span>
             </Button>
           </div>

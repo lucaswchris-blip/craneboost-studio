@@ -2,12 +2,14 @@ import { defineField, defineType } from 'sanity';
 
 const SECTION_TYPES = [
   { title: 'Hero Section', value: 'hero' },
-  { title: 'Selected Work Grid', value: 'selectedWork' },
-  { title: 'What We Do (Services Overview)', value: 'whatWeDo' },
-  { title: 'Why CraneBoost', value: 'whyCraneBoost' },
-  { title: 'Our Approach (Process Steps)', value: 'ourApproach' },
+  { title: 'What We Do (3 Agency Service Categories)', value: 'whatWeDo' },
+  { title: 'Selected Portfolio Projects', value: 'selectedWork' },
+  { title: 'Why Choose CraneBoost', value: 'whyCraneBoost' },
+  { title: 'Our Creative Process (4 Steps)', value: 'ourApproach' },
   { title: 'Featured Studio Spotlight', value: 'featuredProjects' },
-  { title: 'Social Media Management Packages (Pricing)', value: 'pricing' },
+  { title: 'Monthly Social Media Management Packages', value: 'pricing' },
+  { title: 'One-Time Creative Projects', value: 'oneTimeProjects' },
+  { title: 'Trust & Clarity (Working With Us)', value: 'trustClarity' },
   { title: 'Verified Client Testimonials', value: 'testimonials' },
   { title: 'Client Enquiry CTA Banner', value: 'enquiryCta' },
 ];

@@ -24,6 +24,7 @@ import type {
   AboutPageData,
   ApprovedAccentToken,
   HomepageData,
+  PortfolioCategory,
   PricingPackage,
   PricingSettings,
   ProjectItem,
@@ -36,6 +37,27 @@ const PROJECT_ID = import.meta.env.PUBLIC_SANITY_PROJECT_ID || '';
 const DATASET = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
 const API_VERSION = import.meta.env.PUBLIC_SANITY_API_VERSION || '2025-03-01';
 
+const CATEGORY_NORMALIZATION: Record<string, PortfolioCategory> = {
+  'Motion Graphics': 'Motion Graphics',
+  'Social Media Designs': 'Social Media Designs',
+  'Social Media Design': 'Social Media Designs',
+  'Flyers and Advertising': 'Flyers and Advertising',
+  'Advertising Design': 'Flyers and Advertising',
+  'Brand Identity': 'Brand Identity',
+  'Campaign Design': 'Campaign Design',
+  'Digital Campaigns': 'Campaign Design',
+  'Creative Direction': 'Campaign Design',
+};
+
+function normalizeCategories(raw: string[] | undefined, fallback: PortfolioCategory[]): PortfolioCategory[] {
+  if (!Array.isArray(raw) || raw.length === 0) return fallback;
+  const mapped = raw
+    .map((c) => CATEGORY_NORMALIZATION[c])
+    .filter((c): c is PortfolioCategory => Boolean(c));
+  const unique = Array.from(new Set(mapped));
+  return unique.length > 0 ? unique : fallback;
+}
+
 export function isSanityConfigured(): boolean {
   return Boolean(PROJECT_ID && PROJECT_ID !== 'your_sanity_project_id' && /^[a-z0-9-]+$/.test(PROJECT_ID));
 }
@@ -47,9 +69,6 @@ export function getSanityClient(options?: { preview?: boolean; token?: string })
     projectId: PROJECT_ID,
     dataset: DATASET,
     apiVersion: API_VERSION,
-    // Always query Sanity's live API during static builds & draft previews so
-    // webhook-triggered rebuilds never read stale apicdn cache after Publish.
-    // Images still load from Sanity's global Image CDN (cdn.sanity.io).
     useCdn: false,
     perspective: usePreview ? 'previewDrafts' : 'published',
     token: usePreview ? options?.token : undefined,
@@ -109,9 +128,19 @@ async function fetchFromSanity<T>(
 
 export async function getSiteSettings(options?: { preview?: boolean; token?: string }): Promise<SiteSettings> {
   const cms = await fetchFromSanity<Partial<SiteSettings>>(SITE_SETTINGS_QUERY, {}, options);
+  // Protect against previously expired craneboost.com domain email if CMS still holds it
+  const resolvedEmail =
+    import.meta.env.PUBLIC_CONTACT_EMAIL ||
+    (cms.contactEmail && cms.contactEmail.toLowerCase() !== 'info@craneboost.com'
+      ? cms.contactEmail
+      : FALLBACK_SITE_SETTINGS.contactEmail);
+
   return {
     ...FALLBACK_SITE_SETTINGS,
     ...cms,
+    contactEmail: resolvedEmail,
+    whatsappNumber: cms.whatsappNumber || FALLBACK_SITE_SETTINGS.whatsappNumber,
+    whatsappUrl: cms.whatsappUrl || FALLBACK_SITE_SETTINGS.whatsappUrl,
     logoCobaltUrl: cms.logoCobaltUrl || FALLBACK_SITE_SETTINGS.logoCobaltUrl,
     logoWhiteUrl: cms.logoWhiteUrl || FALLBACK_SITE_SETTINGS.logoWhiteUrl,
     faviconUrl: cms.faviconUrl || FALLBACK_SITE_SETTINGS.faviconUrl,
@@ -134,23 +163,52 @@ export async function getHomepageData(options?: { preview?: boolean; token?: str
   };
 }
 
+const SERVICE_HREF_NORMALIZATION: Record<string, string> = {
+  '/services#category-motion': '/services#motion-and-advertising',
+  '/services#category-social-design': '/services#social-media-design',
+  '/services#category-social-management': '/services#social-media-management',
+};
+
+function normalizeServiceHref(raw: string | undefined, fallback: string): string {
+  if (!raw) return fallback;
+  return SERVICE_HREF_NORMALIZATION[raw] || raw;
+}
+
 export async function getProjects(options?: { preview?: boolean; token?: string }): Promise<ProjectItem[]> {
-  const cms = await fetchFromSanity<ProjectItem[]>(PROJECTS_QUERY, FALLBACK_PROJECTS, options);
-  return cms.map((p) => ({
-    ...p,
-    thumbnail: {
-      ...p.thumbnail,
-      url: getOptimizedImageUrl(p.thumbnail, 1200) || p.thumbnail?.url || '',
-    },
-    coverImage: {
-      ...p.coverImage,
-      url: getOptimizedImageUrl(p.coverImage, 1600) || p.coverImage?.url || '',
-    },
-    gallery: (p.gallery || []).map((img) => ({
-      ...img,
-      url: getOptimizedImageUrl(img, 1600) || img.url || '',
-    })),
-  }));
+  const cms = await fetchFromSanity<Partial<ProjectItem>[]>(PROJECTS_QUERY, FALLBACK_PROJECTS, options);
+  return cms.map((raw) => {
+    const fallbackMatch = FALLBACK_PROJECTS.find((fp) => fp.slug === raw.slug || fp._id === raw._id);
+    const base = fallbackMatch || FALLBACK_PROJECTS[0];
+    return {
+      ...base,
+      ...raw,
+      categories: normalizeCategories(raw.categories as string[] | undefined, base.categories),
+      clientIndustry: raw.clientIndustry || base.clientIndustry,
+      projectObjective: raw.projectObjective || base.projectObjective,
+      creativeDirection: raw.creativeDirection || base.creativeDirection,
+      designProcess: raw.designProcess || base.designProcess,
+      deliverables:
+        raw.deliverables && raw.deliverables.length > 0 ? raw.deliverables : base.deliverables,
+      relatedServiceTitle: raw.relatedServiceTitle || base.relatedServiceTitle,
+      relatedServiceHref: normalizeServiceHref(raw.relatedServiceHref, base.relatedServiceHref),
+      thumbnail: {
+        ...(raw.thumbnail || base.thumbnail),
+        url: getOptimizedImageUrl(raw.thumbnail, 1200) || raw.thumbnail?.url || base.thumbnail.url,
+      },
+      coverImage: {
+        ...(raw.coverImage || base.coverImage),
+        url: getOptimizedImageUrl(raw.coverImage, 1600) || raw.coverImage?.url || base.coverImage.url,
+      },
+      gallery: (raw.gallery || base.gallery || []).map((img) => ({
+        ...img,
+        url: getOptimizedImageUrl(img, 1600) || img.url || '',
+      })),
+      designDecisions:
+        raw.designDecisions && raw.designDecisions.length > 0
+          ? raw.designDecisions
+          : base.designDecisions,
+    };
+  });
 }
 
 export async function getServices(options?: { preview?: boolean; token?: string }): Promise<ServiceItem[]> {
@@ -161,7 +219,27 @@ export async function getPricingPackages(options?: {
   preview?: boolean;
   token?: string;
 }): Promise<PricingPackage[]> {
-  return fetchFromSanity<PricingPackage[]>(PRICING_PACKAGES_QUERY, FALLBACK_PRICING_PACKAGES, options);
+  const cms = await fetchFromSanity<Partial<PricingPackage>[]>(
+    PRICING_PACKAGES_QUERY,
+    FALLBACK_PRICING_PACKAGES,
+    options,
+  );
+  return cms.map((pkg, idx) => {
+    const fb =
+      FALLBACK_PRICING_PACKAGES.find(
+        (f) => f._id === pkg._id || f.slug === pkg.slug || f.order === pkg.order,
+      ) || FALLBACK_PRICING_PACKAGES[idx] || FALLBACK_PRICING_PACKAGES[0];
+    return {
+      ...fb,
+      ...pkg,
+      postsSummary: pkg.postsSummary || fb.postsSummary,
+      storiesSummary: pkg.storiesSummary || fb.storiesSummary,
+      platformsSummary: pkg.platformsSummary || fb.platformsSummary,
+      notIncluded: pkg.notIncluded && pkg.notIncluded.length > 0 ? pkg.notIncluded : fb.notIncluded,
+      howToRequest: pkg.howToRequest || fb.howToRequest,
+      features: pkg.features && pkg.features.length > 0 ? pkg.features : fb.features,
+    };
+  });
 }
 
 export async function getPricingSettings(options?: {
@@ -169,9 +247,39 @@ export async function getPricingSettings(options?: {
   token?: string;
 }): Promise<PricingSettings> {
   const cms = await fetchFromSanity<Partial<PricingSettings>>(PRICING_SETTINGS_QUERY, {}, options);
+  const fallbackOffers = FALLBACK_PRICING_SETTINGS.oneTimeOffers || [];
+  const rawOffers =
+    cms.oneTimeOffers && cms.oneTimeOffers.length > 0
+      ? cms.oneTimeOffers.map((offer, idx) => {
+          const fb =
+            fallbackOffers.find(
+              (f) => f.code === offer.code || f.slug === offer.slug,
+            ) || fallbackOffers[idx] || fallbackOffers[0];
+          return {
+            ...fb,
+            ...offer,
+            code: offer.code || fb?.code || '',
+            name: offer.name || fb?.name || '',
+            slug: offer.slug || fb?.slug || '',
+            startingPrice: offer.startingPrice || fb?.startingPrice || '',
+            serviceValue: offer.serviceValue || fb?.serviceValue || 'Other',
+            summary: offer.summary || fb?.summary || '',
+            deliverables:
+              offer.deliverables && offer.deliverables.length > 0
+                ? offer.deliverables
+                : fb?.deliverables || [],
+            idealFor: offer.idealFor || fb?.idealFor || '',
+          };
+        })
+      : fallbackOffers;
+
   return {
     ...FALLBACK_PRICING_SETTINGS,
     ...cms,
+    oneTimeTitle: cms.oneTimeTitle || FALLBACK_PRICING_SETTINGS.oneTimeTitle,
+    oneTimeSubtitle: cms.oneTimeSubtitle || FALLBACK_PRICING_SETTINGS.oneTimeSubtitle,
+    oneTimeDisclaimer: cms.oneTimeDisclaimer || FALLBACK_PRICING_SETTINGS.oneTimeDisclaimer,
+    oneTimeOffers: rawOffers,
     addOns: cms.addOns && cms.addOns.length > 0 ? cms.addOns : FALLBACK_PRICING_SETTINGS.addOns,
     importantNotes:
       cms.importantNotes && cms.importantNotes.length > 0

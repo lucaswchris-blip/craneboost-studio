@@ -18,10 +18,10 @@ function isActive(href: string, path: string): boolean {
 
 <header
   id="site-header"
-  class="sticky top-0 z-50 border-b border-[var(--color-border)]/80 bg-white/92 backdrop-blur-md"
+  class="sticky top-0 z-50 border-b border-[var(--color-border)] bg-white/95 backdrop-blur-md"
 >
   <Container as="div" class="flex h-[74px] items-center justify-between gap-6">
-    <!-- Official CraneBoost Logo -->
+    <!-- Official CraneBoost Studio Logo -->
     <a
       href="/"
       aria-label={`${settings.brandName} — Home`}
@@ -47,7 +47,7 @@ function isActive(href: string, path: string): boolean {
             <a
               href={item.href}
               aria-current={active ? 'page' : undefined}
-              class={`px-3.5 py-2 rounded-lg text-[0.9375rem] font-medium tracking-[-0.01em] transition-colors ${
+              class={`px-3.5 py-2 rounded-[6px] text-[0.9375rem] font-medium tracking-[-0.01em] transition-colors ${
                 active
                   ? 'text-[var(--color-brand-primary)] bg-[var(--color-surface-sky)]/75 font-semibold'
                   : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface-paper)]'
@@ -62,8 +62,14 @@ function isActive(href: string, path: string): boolean {
 
     <!-- Desktop Primary CTA -->
     <div class="hidden md:flex items-center gap-3">
-      <Button href="/contact" variant="primary" size="sm">
-        Start a Project
+      <Button
+        href="/contact"
+        variant="primary"
+        size="sm"
+        trackEvent="contact_button_click"
+        trackLabel="Header Request a Quote"
+      >
+        Request a Quote
       </Button>
     </div>
 
@@ -74,7 +80,7 @@ function isActive(href: string, path: string): boolean {
       aria-controls="mobile-nav-drawer"
       aria-expanded="false"
       aria-label="Open navigation menu"
-      class="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-ink)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)]"
+      class="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-[8px] border border-[var(--color-border)] text-[var(--color-ink)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)]"
     >
       <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path d="M4 7h16M4 12h16M4 17h16" />
@@ -100,7 +106,7 @@ function isActive(href: string, path: string): boolean {
               <a
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                class={`min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-lg text-base font-medium ${
+                class={`min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-[8px] text-base font-medium ${
                   active
                     ? 'bg-[var(--color-surface-sky)] text-[var(--color-brand-primary)] font-semibold'
                     : 'text-[var(--color-ink)] hover:bg-[var(--color-surface-paper)]'
@@ -117,8 +123,15 @@ function isActive(href: string, path: string): boolean {
       </nav>
 
       <div class="mt-4 pt-4 border-t border-[var(--color-border)] flex flex-col gap-2.5">
-        <Button href="/contact" variant="primary" size="md" class="w-full">
-          Start a Project
+        <Button
+          href="/contact"
+          variant="primary"
+          size="md"
+          class="w-full"
+          trackEvent="contact_button_click"
+          trackLabel="Mobile Drawer Request a Quote"
+        >
+          Request a Project Quote
         </Button>
         <div class="flex items-center justify-between px-1 pt-2 text-sm text-[var(--color-ink-muted)]">
           <a href={`mailto:${settings.contactEmail}`} class="hover:text-[var(--color-brand-primary)]">

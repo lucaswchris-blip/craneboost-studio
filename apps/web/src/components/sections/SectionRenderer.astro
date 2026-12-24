@@ -6,6 +6,8 @@ import WhyCraneBoostSection from './WhyCraneBoostSection.astro';
 import OurApproachSection from './OurApproachSection.astro';
 import FeaturedProjectsSection from './FeaturedProjectsSection.astro';
 import PricingSection from './PricingSection.astro';
+import OneTimeProjectsSection from './OneTimeProjectsSection.astro';
+import TrustClaritySection from './TrustClaritySection.astro';
 import TestimonialsSection from './TestimonialsSection.astro';
 import EnquiryCtaSection from './EnquiryCtaSection.astro';
 import type {
@@ -65,7 +67,25 @@ const activeSections = sections.filter((s) => s.enabled !== false);
               sectionTitle: section.heading || pricingSettings.sectionTitle,
               subtitle: section.subheading || pricingSettings.subtitle,
             }}
-            eyebrow={section.eyebrow || 'Transparent Pricing'}
+            eyebrow={section.eyebrow || 'Monthly Social Media Management'}
+          />
+        );
+      case 'oneTimeProjects':
+        return (
+          <OneTimeProjectsSection
+            pricingSettings={{
+              ...pricingSettings,
+              oneTimeTitle: section.heading || pricingSettings.oneTimeTitle,
+              oneTimeSubtitle: section.subheading || pricingSettings.oneTimeSubtitle,
+            }}
+          />
+        );
+      case 'trustClarity':
+        return (
+          <TrustClaritySection
+            eyebrow={section.eyebrow || 'Trust & Clarity'}
+            heading={section.heading || 'Clear expectations before production starts.'}
+            subheading={section.subheading}
           />
         );
       case 'testimonials':

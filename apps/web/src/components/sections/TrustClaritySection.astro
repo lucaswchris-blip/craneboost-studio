@@ -1,0 +1,43 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { TRUST_AND_CLARITY_ITEMS } from '../../config/trust';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  subheading?: string;
+  id?: string;
+}
+
+const {
+  eyebrow = 'Trust & Clarity',
+  heading = 'Clear expectations before production starts.',
+  subheading = 'Straightforward studio terms covering what you receive, how revisions and project deposits work, and how monthly management compares to one-time projects.',
+  id = 'how-we-work',
+} = Astro.props;
+---
+
+<section id={id} class="py-[var(--section-space-md)] bg-white border-b border-[var(--color-border)] scroll-mt-24">
+  <Container as="div">
+    <SectionHeading eyebrow={eyebrow} heading={heading} subheading={subheading} />
+
+    <div class="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+      {
+        TRUST_AND_CLARITY_ITEMS.map((item) => (
+          <div class="pt-5 border-t border-[var(--color-border-strong)]" data-reveal>
+            <span class="font-display text-xs font-bold tracking-[0.14em] text-[var(--color-brand-primary)]">
+              {item.number}
+            </span>
+            <h3 class="mt-2 font-display text-lg font-bold text-[var(--color-ink)]">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
+              {item.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>

@@ -85,7 +85,7 @@ export const siteSettingsSchema = defineType({
       title: 'Contact Email',
       type: 'string',
       group: 'contact',
-      initialValue: 'info@craneboost.com',
+      initialValue: 'craneboost@gmail.com',
       validation: (Rule) => Rule.required().email(),
     }),
     defineField({
@@ -101,6 +101,20 @@ export const siteSettingsSchema = defineType({
       type: 'url',
       group: 'contact',
       initialValue: 'https://t.me/+2348161545269',
+    }),
+    defineField({
+      name: 'whatsappNumber',
+      title: 'WhatsApp Business Number (Optional — Display)',
+      type: 'string',
+      group: 'contact',
+      description: 'Leave blank until your dedicated WhatsApp business number is confirmed.',
+    }),
+    defineField({
+      name: 'whatsappUrl',
+      title: 'WhatsApp Direct Link (Optional — e.g. https://wa.me/234...)',
+      type: 'url',
+      group: 'contact',
+      description: 'When populated, activates direct WhatsApp contact links across the site.',
     }),
     defineField({
       name: 'tiktokHandle',

@@ -111,11 +111,9 @@
   text-transform: uppercase;
 }
 
-/* Subtle CraneBoost Behance-inspired organic wave surface */
+/* Minimal agency light surface — flat pure white with crisp tonal restraint (no heavy gradients) */
 .cb-sky-surface {
-  background:
-    radial-gradient(ellipse 80% 70% at 88% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(230, 244, 255, 0.45) 55%, rgba(216, 238, 252, 0.72) 100%),
-    linear-gradient(150deg, #e6f4ff 0%, #f5faff 56%, #ffffff 100%);
+  background-color: #ffffff;
 }
 
 /* Subtle Progressive Scroll Reveal (visible by default; JS only hides strictly below-fold elements) */

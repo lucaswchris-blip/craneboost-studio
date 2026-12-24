@@ -8,14 +8,12 @@ interface Props {
 
 const { projects } = Astro.props;
 
-// Only surface categories that actually exist on real CraneBoost projects
 const orderedCategories: PortfolioCategory[] = [
-  'Brand Identity',
-  'Social Media Design',
-  'Advertising Design',
   'Motion Graphics',
-  'Digital Campaigns',
-  'Creative Direction',
+  'Social Media Designs',
+  'Flyers and Advertising',
+  'Brand Identity',
+  'Campaign Design',
 ];
 
 const presentCategories = orderedCategories.filter((cat) =>
@@ -34,7 +32,7 @@ const presentCategories = orderedCategories.filter((cat) =>
       type="button"
       data-filter="all"
       aria-pressed="true"
-      class="filter-pill min-h-[40px] rounded-full px-4 py-2 font-display text-sm font-semibold border border-[var(--color-brand-primary)] bg-[var(--color-brand-primary)] text-white hover:bg-[var(--color-brand-hover)] hover:text-white cursor-pointer"
+      class="filter-pill min-h-[40px] rounded-[6px] px-4 py-2 font-display text-sm font-semibold border border-[var(--color-brand-primary)] bg-[var(--color-brand-primary)] text-white hover:bg-[var(--color-brand-hover)] hover:text-white cursor-pointer"
     >
       All Work ({projects.length})
     </button>
@@ -46,7 +44,7 @@ const presentCategories = orderedCategories.filter((cat) =>
             type="button"
             data-filter={cat}
             aria-pressed="false"
-            class="filter-pill min-h-[40px] rounded-full px-4 py-2 font-display text-sm font-semibold border border-[var(--color-border-strong)] bg-white text-[var(--color-ink-muted)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] cursor-pointer"
+            class="filter-pill min-h-[40px] rounded-[6px] px-4 py-2 font-display text-sm font-semibold border border-[var(--color-border-strong)] bg-white text-[var(--color-ink-muted)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] cursor-pointer"
           >
             {cat} ({count})
           </button>
@@ -56,10 +54,7 @@ const presentCategories = orderedCategories.filter((cat) =>
   </div>
 
   <!-- Editorial Portfolio Grid -->
-  <div
-    id="portfolio-grid"
-    class="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-12"
-  >
+  <div id="portfolio-grid" class="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-12">
     {
       projects.map((project, idx) => {
         const isWideSpan = idx % 3 === 0;
@@ -82,7 +77,7 @@ const presentCategories = orderedCategories.filter((cat) =>
   <p
     id="portfolio-empty-state"
     hidden
-    class="mt-12 rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-8 text-center text-[var(--color-ink-muted)]"
+    class="mt-12 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-8 text-center text-[var(--color-ink-muted)]"
   >
     No projects match this category right now.
   </p>

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /preview
 Disallow: /api/
 
-Sitemap: https://craneboost.studio/sitemap-index.xml
+Sitemap: https://craneboost-studio.pages.dev/sitemap-index.xml

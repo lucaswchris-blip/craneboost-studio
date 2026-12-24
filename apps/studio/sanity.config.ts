@@ -6,7 +6,7 @@ import { structure } from './structure';
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'x0ql6e1n';
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production';
-const previewBaseUrl = process.env.SANITY_STUDIO_PREVIEW_URL || 'https://craneboost-web.pages.dev';
+const previewBaseUrl = process.env.SANITY_STUDIO_PREVIEW_URL || 'https://craneboost-studio.pages.dev';
 
 const PreviewDraftAction: DocumentActionComponent = (props) => {
   const doc = (props.draft || props.published) as Record<string, unknown> | null;

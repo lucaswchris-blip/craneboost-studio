@@ -18,7 +18,48 @@ export const pricingSettingsSchema = defineType({
       type: 'text',
       rows: 2,
       initialValue:
-        'Choose the right package to build your online presence, engage your audience, and grow your business.',
+        'Structured monthly creative and account management for Nigerian and international businesses. No automatic billing or hidden subscriptions.',
+    }),
+    defineField({
+      name: 'oneTimeTitle',
+      title: 'One-Time Creative Projects Title',
+      type: 'string',
+      initialValue: 'One-Time Creative Projects',
+    }),
+    defineField({
+      name: 'oneTimeSubtitle',
+      title: 'One-Time Creative Projects Subtitle',
+      type: 'text',
+      rows: 2,
+    }),
+    defineField({
+      name: 'oneTimeDisclaimer',
+      title: 'Starting Price & Custom Quote Note',
+      type: 'text',
+      rows: 2,
+    }),
+    defineField({
+      name: 'oneTimeOffers',
+      title: 'One-Time Starting Offers',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            defineField({ name: 'code', title: 'Code (A, B, C, D)', type: 'string' }),
+            defineField({ name: 'name', title: 'Offer Name', type: 'string', validation: (R) => R.required() }),
+            defineField({ name: 'slug', title: 'Slug', type: 'string' }),
+            defineField({ name: 'startingPrice', title: 'Starting Price Display', type: 'string', validation: (R) => R.required() }),
+            defineField({ name: 'serviceValue', title: 'Pre-filled Form Service', type: 'string' }),
+            defineField({ name: 'summary', title: 'Summary', type: 'text', rows: 2 }),
+            defineField({ name: 'deliverables', title: 'Deliverables', type: 'array', of: [{ type: 'string' }] }),
+            defineField({ name: 'idealFor', title: 'Ideal For', type: 'string' }),
+          ],
+          preview: {
+            select: { title: 'name', subtitle: 'startingPrice' },
+          },
+        },
+      ],
     }),
     defineField({
       name: 'addOnsTitle',

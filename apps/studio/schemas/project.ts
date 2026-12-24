@@ -1,12 +1,11 @@
 import { defineField, defineType } from 'sanity';
 
 const CATEGORIES = [
-  { title: 'Brand Identity', value: 'Brand Identity' },
-  { title: 'Social Media Design', value: 'Social Media Design' },
-  { title: 'Advertising Design', value: 'Advertising Design' },
   { title: 'Motion Graphics', value: 'Motion Graphics' },
-  { title: 'Digital Campaigns', value: 'Digital Campaigns' },
-  { title: 'Creative Direction', value: 'Creative Direction' },
+  { title: 'Social Media Designs', value: 'Social Media Designs' },
+  { title: 'Flyers and Advertising', value: 'Flyers and Advertising' },
+  { title: 'Brand Identity', value: 'Brand Identity' },
+  { title: 'Campaign Design', value: 'Campaign Design' },
 ];
 
 export const projectSchema = defineType({
@@ -179,6 +178,55 @@ export const projectSchema = defineType({
           ],
         },
       ],
+    }),
+    defineField({
+      name: 'clientIndustry',
+      title: 'Client Industry',
+      type: 'string',
+      group: 'details',
+      description: 'e.g., Retail, Beauty & FMCG, Technology, Music & Entertainment.',
+    }),
+    defineField({
+      name: 'projectObjective',
+      title: 'Project Objective',
+      type: 'text',
+      rows: 3,
+      group: 'details',
+    }),
+    defineField({
+      name: 'creativeDirection',
+      title: 'Creative Direction',
+      type: 'text',
+      rows: 3,
+      group: 'details',
+    }),
+    defineField({
+      name: 'designProcess',
+      title: 'Design or Animation Process',
+      type: 'text',
+      rows: 3,
+      group: 'details',
+    }),
+    defineField({
+      name: 'deliverables',
+      title: 'Final Deliverables',
+      type: 'array',
+      group: 'details',
+      of: [{ type: 'string' }],
+    }),
+    defineField({
+      name: 'relatedServiceTitle',
+      title: 'Related CraneBoost Service Name',
+      type: 'string',
+      group: 'details',
+      description: 'e.g., Motion and Advertising, Social Media Design, or Social Media Management',
+    }),
+    defineField({
+      name: 'relatedServiceHref',
+      title: 'Related Service Link',
+      type: 'string',
+      group: 'details',
+      description: 'e.g., /services#motion-and-advertising',
     }),
     defineField({
       name: 'creativeFields',

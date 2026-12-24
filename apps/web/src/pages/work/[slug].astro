@@ -34,6 +34,17 @@ const relatedProjects = allProjects
 
 const hasGallery = project.gallery && project.gallery.length > 0;
 const hasVideos = project.videoEmbeds && project.videoEmbeds.length > 0;
+
+// Map project category cleanly to Contact Form service option
+const formServiceMap: Record<string, string> = {
+  'Motion Graphics': 'Motion Graphics',
+  'Social Media Designs': 'Social Media Design',
+  'Flyers and Advertising': 'Flyer Design',
+  'Brand Identity': 'Brand Identity',
+  'Campaign Design': 'Social Media Design',
+};
+const prefillService = formServiceMap[project.categories[0] || ''] || 'Other';
+const similarProjectHref = `/contact?service=${encodeURIComponent(prefillService)}&package=${encodeURIComponent(`Similar to: ${project.title}`)}`;
 ---
 
 <BaseLayout
@@ -42,13 +53,13 @@ const hasVideos = project.videoEmbeds && project.videoEmbeds.length > 0;
   ogImage={project.coverImage?.url}
   settings={settings}
 >
-  <!-- Case Study Hero -->
+  <!-- Case Study Opening & Project Overview -->
   <section class="bg-white border-b border-[var(--color-border)] pt-10 pb-14 sm:pt-14 sm:pb-20">
     <Container as="div">
       <nav aria-label="Breadcrumb" class="mb-8 text-sm font-medium text-[var(--color-ink-muted)]">
         <a href="/work" class="inline-flex items-center gap-2 hover:text-[var(--color-brand-primary)]">
           <span aria-hidden="true">←</span>
-          <span>Back to Our Work</span>
+          <span>Back to Portfolio</span>
         </a>
       </nav>
 
@@ -60,41 +71,48 @@ const hasVideos = project.videoEmbeds && project.videoEmbeds.length > 0;
         </div>
 
         <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+          <Button
+            href={similarProjectHref}
+            variant="primary"
+            size="md"
+            trackEvent="contact_button_click"
+            trackLabel={`Case Study Top CTA: ${project.title}`}
+          >
+            Request Similar Project →
+          </Button>
           {
             project.behanceUrl && (
-              <Button href={project.behanceUrl} variant="primary" size="md" external>
+              <Button href={project.behanceUrl} variant="secondary" size="md" external>
                 View on Behance ↗
               </Button>
             )
           }
-          <Button
-            href={`/contact?service=${encodeURIComponent(project.categories[0] || 'Creative Design')}`}
-            variant="secondary"
-            size="md"
-          >
-            Start a Similar Project
-          </Button>
         </div>
       </div>
 
-      <!-- Structured Project Metadata Strip -->
+      <!-- Structured Case Study Facts Bar -->
       <dl
         class="mt-12 grid grid-cols-2 gap-6 border-t border-[var(--color-border)] pt-7 sm:grid-cols-4"
       >
         <div>
           <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
-            Categories
+            Client Industry
           </dt>
           <dd class="mt-1.5 text-sm font-semibold text-[var(--color-ink)]">
-            {project.categories.join(', ')}
+            {project.clientIndustry}
           </dd>
         </div>
         <div>
           <dt class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-ink-subtle)]">
-            Creative Fields
+            Related CraneBoost Service
           </dt>
-          <dd class="mt-1.5 text-sm font-semibold text-[var(--color-ink)]">
-            {project.creativeFields.join(', ') || 'Creative Direction'}
+          <dd class="mt-1.5 text-sm font-semibold">
+            <a
+              href={project.relatedServiceHref}
+              class="text-[var(--color-brand-primary)] hover:underline"
+            >
+              {project.relatedServiceTitle} →
+            </a>
           </dd>
         </div>
         <div>
@@ -117,15 +135,65 @@ const hasVideos = project.videoEmbeds && project.videoEmbeds.length > 0;
     </Container>
   </section>
 
-  <!-- Video Reels Showcase (for Motion Graphics / Video & Animations) -->
+  <!-- Structured Case Study Breakdown: Objective, Direction, Process & Deliverables -->
+  <section class="py-[var(--section-space-sm)] bg-[var(--color-surface-paper)] border-b border-[var(--color-border)]">
+    <Container as="div">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div class="pt-4 border-t-2 border-[var(--color-brand-primary)]">
+          <h2 class="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-brand-primary)]">
+            Project Objective
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+            {project.projectObjective}
+          </p>
+        </div>
+
+        <div class="pt-4 border-t-2 border-[var(--color-brand-primary)]">
+          <h2 class="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-brand-primary)]">
+            Creative Direction
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+            {project.creativeDirection}
+          </p>
+        </div>
+
+        <div class="pt-4 border-t-2 border-[var(--color-brand-primary)]">
+          <h2 class="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-brand-primary)]">
+            Design / Animation Process
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+            {project.designProcess}
+          </p>
+        </div>
+
+        <div class="pt-4 border-t-2 border-[var(--color-brand-primary)]">
+          <h2 class="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-brand-primary)]">
+            Final Deliverables
+          </h2>
+          <ul class="mt-2.5 space-y-1.5 text-sm text-[var(--color-ink)]">
+            {
+              project.deliverables.map((d) => (
+                <li class="flex items-start gap-2">
+                  <span aria-hidden="true" class="text-[var(--color-brand-primary)] font-bold">·</span>
+                  <span>{d}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Final Visual Presentation: Motion Reels (for Video & Animations) -->
   {
     hasVideos && (
       <section class="py-[var(--section-space-md)] bg-[var(--color-brand-navy)] text-white">
         <Container as="div">
           <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <Eyebrow tone="inverse">Motion & Video Reels</Eyebrow>
-              <h2 class="mt-3 type-h2 text-white">Watch the motion showcase</h2>
+              <Eyebrow tone="inverse">Final Visual Presentation</Eyebrow>
+              <h2 class="mt-3 type-h2 text-white">Motion &amp; video showcase</h2>
             </div>
             {project.behanceUrl && (
               <Button href={project.behanceUrl} variant="inverse-outline" size="sm" external>
@@ -136,7 +204,7 @@ const hasVideos = project.videoEmbeds && project.videoEmbeds.length > 0;
 
           <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
             {project.videoEmbeds!.map((vid) => (
-              <div class="overflow-hidden rounded-[14px] border border-white/15 bg-[var(--color-brand-abyss)]">
+              <div class="overflow-hidden rounded-[8px] border border-white/15 bg-[var(--color-brand-abyss)]">
                 <div class="aspect-video w-full bg-black">
                   <iframe
                     src={vid.embedUrl}
@@ -159,18 +227,21 @@ const hasVideos = project.videoEmbeds && project.videoEmbeds.length > 0;
     )
   }
 
-  <!-- Large Original Artwork Presentation -->
+  <!-- Final Visual Presentation: High-Resolution Artwork Gallery -->
   {
     hasGallery && (
-      <section class="py-[var(--section-space-md)] bg-[var(--color-surface-paper)]">
+      <section class="py-[var(--section-space-md)] bg-white">
         <Container as="div">
+          <div class="mb-8">
+            <Eyebrow>Final Visual Presentation</Eyebrow>
+            <h2 class="mt-2 type-h3 text-[var(--color-ink)]">Selected artwork from this project</h2>
+          </div>
+
           <div class="space-y-8">
             {project.gallery[0]?.aspect === 'wide' ? (
               <div class="space-y-8">
                 {project.gallery.map((item) => (
-                  <figure
-                    class="overflow-hidden rounded-[14px] border border-[var(--color-border)] bg-white shadow-[var(--shadow-subtle)]"
-                  >
+                  <figure class="overflow-hidden rounded-[8px] border border-[var(--color-border)] bg-white">
                     <img
                       src={item.url}
                       alt={item.alt}
@@ -190,7 +261,7 @@ const hasVideos = project.videoEmbeds && project.videoEmbeds.length > 0;
               <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
                 {project.gallery.map((item, idx) => (
                   <figure
-                    class={`overflow-hidden rounded-[14px] border border-[var(--color-border)] bg-white shadow-[var(--shadow-subtle)] ${
+                    class={`overflow-hidden rounded-[8px] border border-[var(--color-border)] bg-white ${
                       idx === 0 ? 'md:col-span-2' : ''
                     }`}
                   >
@@ -218,47 +289,51 @@ const hasVideos = project.videoEmbeds && project.videoEmbeds.length > 0;
     )
   }
 
-  <!-- Verified Design Decisions & Behance Attribution -->
-  {
-    project.designDecisions && project.designDecisions.length > 0 && (
-      <section class="py-[var(--section-space-sm)] bg-white border-y border-[var(--color-border)]">
-        <Container as="div">
-          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div class="lg:col-span-4">
-              <Eyebrow>Design Notes</Eyebrow>
-              <h2 class="mt-3 type-h3 text-[var(--color-ink)]">Craft & direction highlights</h2>
-            </div>
+  <!-- Related CraneBoost Service & Request Similar Project Conversion Band -->
+  <section class="py-[var(--section-space-sm)] bg-[var(--color-surface-paper)] border-y border-[var(--color-border)]">
+    <Container as="div">
+      <div class="rounded-[10px] bg-[var(--color-brand-navy)] p-8 sm:p-12 text-white flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <Eyebrow tone="inverse">Related CraneBoost Service: {project.relatedServiceTitle}</Eyebrow>
+          <h2 class="mt-3 type-h2 text-white">Want similar quality for your business?</h2>
+          <p class="mt-3 text-base leading-relaxed text-[#d3e4fa]">
+            Share your business objectives and deliverables to receive a clear project quotation or explore our {project.relatedServiceTitle.toLowerCase()} capabilities.
+          </p>
+        </div>
 
-            <div class="lg:col-span-8">
-              <ul class="space-y-4">
-                {project.designDecisions.map((decision, idx) => (
-                  <li class="flex items-start gap-4 border-b border-[var(--color-border)] pb-4 last:border-b-0">
-                    <span class="font-display text-xs font-bold tracking-[0.12em] text-[var(--color-brand-primary)] pt-1">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <p class="text-[0.975rem] leading-relaxed text-[var(--color-ink-muted)]">
-                      {decision}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <Button
+            href={similarProjectHref}
+            variant="inverse"
+            size="lg"
+            trackEvent="contact_button_click"
+            trackLabel={`Case Study Bottom CTA: ${project.title}`}
+          >
+            Request a Similar Project →
+          </Button>
+          <Button href={project.relatedServiceHref} variant="inverse-outline" size="lg">
+            Explore {project.relatedServiceTitle}
+          </Button>
+        </div>
+      </div>
 
-              {project.behanceUrl && (
-                <div class="mt-7 pt-5 border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-4">
-                  <p class="text-sm text-[var(--color-ink-muted)]">
-                    Want to explore the complete Behance upload for this project?
-                  </p>
-                  <Button href={project.behanceUrl} variant="secondary" size="sm" external>
-                    Open Original Project on Behance ↗
-                  </Button>
-                </div>
-              )}
-            </div>
+      {
+        project.behanceUrl && (
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4 text-sm text-[var(--color-ink-muted)]">
+            <p>View the complete original Behance upload for this project.</p>
+            <a
+              href={project.behanceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-display font-bold text-[var(--color-brand-primary)] hover:underline"
+            >
+              Open Original Project on Behance ↗
+            </a>
           </div>
-        </Container>
-      </section>
-    )
-  }
+        )
+      }
+    </Container>
+  </section>
 
   <!-- Related Projects -->
   {

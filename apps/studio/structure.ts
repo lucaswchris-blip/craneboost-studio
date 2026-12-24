@@ -4,8 +4,10 @@ const SINGLETON_TYPES = new Set(['siteSettings', 'homepage', 'aboutPage', 'prici
 
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title('CraneBoost CMS')
+    .title('CraneBoost Studio CMS')
     .items([
+      S.documentTypeListItem('projectEnquiry').title('Project Enquiries (Inbox)'),
+      S.divider(),
       S.listItem()
         .title('Homepage Builder')
         .id('homepage')
@@ -19,25 +21,25 @@ export const structure: StructureResolver = (S) =>
         .id('aboutPage')
         .child(S.document().schemaType('aboutPage').documentId('aboutPage').title('About CraneBoost Page')),
       S.listItem()
-        .title('Pricing Add-Ons & Terms')
+        .title('Pricing, One-Time Offers & Terms')
         .id('pricingSettings')
         .child(
           S.document()
             .schemaType('pricingSettings')
             .documentId('pricingSettings')
-            .title('Pricing Section, Add-Ons & Terms'),
+            .title('Pricing Section, One-Time Projects, Add-Ons & Terms'),
         ),
       S.divider(),
       S.documentTypeListItem('project').title('Portfolio Projects'),
       S.documentTypeListItem('service').title('Services'),
-      S.documentTypeListItem('pricingPackage').title('Social Media Packages (₦)'),
+      S.documentTypeListItem('pricingPackage').title('Monthly Packages (₦)'),
       S.documentTypeListItem('testimonial').title('Verified Testimonials'),
       ...S.documentTypeListItems().filter((item) => {
         const id = item.getId();
         return (
           id &&
           !SINGLETON_TYPES.has(id) &&
-          !['project', 'service', 'pricingPackage', 'testimonial'].includes(id)
+          !['projectEnquiry', 'project', 'service', 'pricingPackage', 'testimonial'].includes(id)
         );
       }),
     ]);

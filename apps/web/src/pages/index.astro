@@ -24,7 +24,7 @@ const [settings, homepage, projects, services, pricingPackages, pricingSettings,
 ---
 
 <BaseLayout
-  title={homepage.seoTitle ? undefined : undefined}
+  title={homepage.seoTitle || settings.seoDefaultTitle}
   description={homepage.seoDescription || settings.seoDefaultDescription}
   settings={settings}
 >
