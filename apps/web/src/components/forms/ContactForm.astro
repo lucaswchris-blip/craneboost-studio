@@ -757,6 +757,43 @@ const parsedAddOns = (addOns && addOns.length > 0 ? addOns : PRICING_SETTINGS_DE
           lastSentFingerprint = fingerprint;
           lastSentAt = Date.now();
           currentSubmissionId = newSubmissionId();
+
+          // Forward email copy via FormSubmit directly from the visitor's browser (avoids Cloudflare Worker timeouts)
+          if (!data.emailNotified && contactEmail) {
+            const emailSubject = payload.selectedPackage
+              ? `[CraneBoost Studio Quote] ${payload.selectedPackage} — ${payload.businessName}`
+              : `[CraneBoost Studio Quote] ${payload.service} — ${payload.businessName}`;
+            fetch(`https://formsubmit.co/ajax/${encodeURIComponent(contactEmail)}`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+              },
+              keepalive: true,
+              body: JSON.stringify({
+                _subject: emailSubject,
+                _replyto: payload.email,
+                _template: 'table',
+                _captcha: 'false',
+                Name: payload.name,
+                Business: payload.businessName,
+                Email: payload.email,
+                'WhatsApp Number': payload.whatsapp,
+                Service: payload.service,
+                'Selected Package': payload.selectedPackage || 'None selected',
+                'Selected Add-Ons':
+                  payload.selectedAddOns && payload.selectedAddOns.length > 0
+                    ? payload.selectedAddOns.join(', ')
+                    : 'None',
+                'Estimated Total': payload.estimatedTotal || payload.budget,
+                'Estimated Budget': payload.budget,
+                'Preferred Timeline': payload.timeline,
+                'Reference Links': payload.referenceLinks || 'None provided',
+                'Project Description': payload.description,
+              }),
+            }).catch(() => {});
+          }
+
           if (typeof window.craneboostTrack === 'function') {
             window.craneboostTrack('enquiry_form_submission', {
               service: payload.service,
