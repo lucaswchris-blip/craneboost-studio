@@ -12,10 +12,6 @@ const toneMap = {
 };
 ---
 
-<p class={`type-eyebrow inline-flex items-center gap-2.5 ${toneMap[tone]} ${className}`}>
-  <span
-    aria-hidden="true"
-    class={`h-[2px] w-5 rounded-full ${tone === 'inverse' ? 'bg-[var(--color-brand-azure)]' : 'bg-[var(--color-brand-primary)]'}`}
-  ></span>
+<p class={`type-eyebrow inline-block ${toneMap[tone]} ${className}`}>
   <slot />
 </p>

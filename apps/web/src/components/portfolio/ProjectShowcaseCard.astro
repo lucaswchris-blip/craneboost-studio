@@ -11,15 +11,31 @@ interface Props {
 const { project, size = 'standard', tone = 'light', priority = false } = Astro.props;
 const isDark = tone === 'dark';
 const isCompactSource = project.slug === 'video-animations';
+const isWideDeck = project.gallery?.[0]?.aspect === 'wide' || project.thumbnail?.aspect === 'wide';
+
+// Pick up to 2 distinct gallery artworks (strip query params so Sanity ?w=1200 vs ?w=1600 never duplicates)
+const thumbBaseUrl = (project.thumbnail.url || '').split('?')[0];
+const distinctFlanks = (project.gallery || []).filter(
+  (item) => item?.url && item.url.split('?')[0] !== thumbBaseUrl,
+);
+const leftFlank = distinctFlanks[0];
+const rightFlank = distinctFlanks[1];
+const hasTriptych = Boolean(!isWideDeck && leftFlank && rightFlank);
+const hasStackedSlide = Boolean(isWideDeck && leftFlank);
+
+const galleryCount = project.gallery?.length || 0;
+const videoCount = project.videoEmbeds?.length || 0;
+const collectionBadge =
+  videoCount > 0
+    ? `${videoCount} Motion Reels`
+    : galleryCount > 1
+      ? `${galleryCount} Designs`
+      : '';
 
 const stageHeightClass =
   size === 'large'
-    ? 'h-[260px] sm:h-[310px] lg:h-[340px]'
-    : 'h-[240px] sm:h-[280px] lg:h-[300px]';
-
-const imgSizeCapClass = isCompactSource
-  ? 'max-h-[230px] sm:max-h-[255px] max-w-[340px]'
-  : 'max-h-full max-w-full';
+    ? 'h-[275px] sm:h-[315px] lg:h-[340px]'
+    : 'h-[250px] sm:h-[285px] lg:h-[305px]';
 ---
 
 <article class="group flex flex-col" data-reveal data-categories={project.categories.join('|')}>
@@ -35,19 +51,133 @@ const imgSizeCapClass = isCompactSource
     }`}
   >
     <div
-      class={`relative w-full overflow-hidden flex items-center justify-center p-4 sm:p-5 ${stageHeightClass}`}
+      class={`relative w-full overflow-hidden flex items-center justify-center px-3 py-4 sm:px-5 sm:py-5 ${stageHeightClass}`}
     >
+      <!-- Subtle ambient tint derived from the project's own artwork so the frame feels balanced edge-to-edge -->
       <img
         src={project.thumbnail.url}
-        alt={project.thumbnail.alt || `${project.title} — CraneBoost Studio portfolio`}
-        loading={priority ? 'eager' : 'lazy'}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
         decoding="async"
-        class={`${imgSizeCapClass} w-auto h-auto object-contain rounded-[4px] transition-transform duration-500 ease-out group-hover:scale-[1.02] ${
-          isDark
-            ? 'shadow-[0_6px_24px_rgba(0,0,0,0.35)]'
-            : 'shadow-[0_2px_14px_rgba(3,36,90,0.09)]'
+        class={`pointer-events-none absolute inset-0 h-full w-full object-cover scale-125 blur-2xl select-none ${
+          isCompactSource
+            ? isDark
+              ? 'opacity-30'
+              : 'opacity-40'
+            : isDark
+              ? 'opacity-15'
+              : 'opacity-[0.14]'
         }`}
       />
+
+      {
+        hasTriptych ? (
+          <>
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute left-2 sm:left-3.5 top-1/2 -translate-y-1/2 w-[38%] max-w-[190px] h-[76%] flex items-center justify-center opacity-55 transition-all duration-500 ease-out group-hover:opacity-90 group-hover:-translate-x-1 group-hover:scale-[1.03]"
+            >
+              <img
+                src={leftFlank.url}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="max-h-full max-w-full w-auto h-auto object-contain rounded-[4px] shadow-[0_4px_16px_rgba(3,36,90,0.14)]"
+              />
+            </div>
+
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute right-2 sm:right-3.5 top-1/2 -translate-y-1/2 w-[38%] max-w-[190px] h-[76%] flex items-center justify-center opacity-55 transition-all duration-500 ease-out group-hover:opacity-90 group-hover:translate-x-1 group-hover:scale-[1.03]"
+            >
+              <img
+                src={rightFlank.url}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="max-h-full max-w-full w-auto h-auto object-contain rounded-[4px] shadow-[0_4px_16px_rgba(3,36,90,0.14)]"
+              />
+            </div>
+
+            <div class="relative z-10 h-full max-w-[66%] flex items-center justify-center">
+              <img
+                src={project.thumbnail.url}
+                alt={project.thumbnail.alt || `${project.title} — CraneBoost Studio portfolio`}
+                loading={priority ? 'eager' : 'lazy'}
+                decoding="async"
+                class={`max-h-full max-w-full w-auto h-auto object-contain rounded-[5px] transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                  isDark
+                    ? 'ring-1 ring-white/15 shadow-[0_12px_30px_rgba(0,0,0,0.45)]'
+                    : 'ring-1 ring-black/8 shadow-[0_10px_28px_rgba(3,36,90,0.18)]'
+                }`}
+              />
+            </div>
+          </>
+        ) : hasStackedSlide ? (
+          <>
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-6 sm:inset-x-9 top-3 flex items-center justify-center opacity-45 scale-[0.94] transition-all duration-500 ease-out group-hover:opacity-80 group-hover:-translate-y-1"
+            >
+              <img
+                src={leftFlank.url}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="max-h-[165px] sm:max-h-[190px] max-w-full w-auto h-auto object-contain rounded-[4px] shadow-[0_4px_16px_rgba(3,36,90,0.14)]"
+              />
+            </div>
+
+            <div class="relative z-10 mt-6 sm:mt-8 w-full flex items-center justify-center">
+              <img
+                src={project.thumbnail.url}
+                alt={project.thumbnail.alt || `${project.title} — CraneBoost Studio portfolio`}
+                loading={priority ? 'eager' : 'lazy'}
+                decoding="async"
+                class={`max-h-[195px] sm:max-h-[220px] max-w-[96%] w-auto h-auto object-contain rounded-[5px] transition-transform duration-500 ease-out group-hover:scale-[1.02] ${
+                  isDark
+                    ? 'ring-1 ring-white/15 shadow-[0_12px_30px_rgba(0,0,0,0.45)]'
+                    : 'ring-1 ring-black/8 shadow-[0_10px_28px_rgba(3,36,90,0.16)]'
+                }`}
+              />
+            </div>
+          </>
+        ) : (
+          <div class="relative z-10 h-full w-full flex items-center justify-center">
+            <img
+              src={project.thumbnail.url}
+              alt={project.thumbnail.alt || `${project.title} — CraneBoost Studio portfolio`}
+              loading={priority ? 'eager' : 'lazy'}
+              decoding="async"
+              class={`${
+                isCompactSource
+                  ? 'max-h-[225px] sm:max-h-[245px] max-w-[325px]'
+                  : 'max-h-full max-w-full'
+              } w-auto h-auto object-contain rounded-[5px] transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                isDark
+                  ? 'ring-1 ring-white/15 shadow-[0_12px_30px_rgba(0,0,0,0.45)]'
+                  : 'ring-1 ring-black/8 shadow-[0_10px_28px_rgba(3,36,90,0.16)]'
+              }`}
+            />
+          </div>
+        )
+      }
+
+      <!-- Subtle Collection Count Pill -->
+      {
+        collectionBadge && (
+          <span
+            class={`pointer-events-none absolute bottom-2.5 right-2.5 z-20 rounded-[5px] px-2.5 py-1 font-display text-[0.68rem] font-bold tracking-[0.04em] backdrop-blur-sm ${
+              isDark
+                ? 'bg-[var(--color-brand-abyss)]/80 text-white border border-white/15'
+                : 'bg-white/88 text-[var(--color-brand-navy)] border border-[var(--color-border-strong)]/70 shadow-xs'
+            }`}
+          >
+            {collectionBadge}
+          </span>
+        )
+      }
     </div>
   </a>
 
