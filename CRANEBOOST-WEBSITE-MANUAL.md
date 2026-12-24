@@ -9,7 +9,7 @@ Your website is engineered so you never need to edit source code to publish new 
 - **Hosting:** Cloudflare Pages (`$0` free tier — project name `craneboost-studio`)
 - **CMS Backend & Image CDN:** Sanity (`$0` free tier — project `x0ql6e1n` at `sanity.io/manage`)
 - **Primary Contact Email:** `craneboost@gmail.com` *(configurable via environment variables — do not rely on the expired `craneboost.com` domain)*
-- **Client Enquiries Storage & Email Alerts (Live Now — \$0):** Every `/contact` submission is automatically saved into **Cloudflare D1 SQL Database** (`craneboost-enquiries` → `enquiries` table in your Cloudflare Dashboard under **Storage & Databases → D1 SQL Database**) **and** forwarded by email to **`craneboost@gmail.com`** via **FormSubmit** (one-time Gmail activation link on first submission). Can also mirror into **Sanity Studio → Project Enquiries (Inbox)** when `SANITY_WRITE_TOKEN` is added.
+- **Client Enquiries Storage & Instant Alerts (Live Now — \$0):** Every `/contact` submission is automatically saved into **Cloudflare D1 SQL Database** (`craneboost-enquiries` → `enquiries` table in your Cloudflare Dashboard under **Storage & Databases → D1 SQL Database**) **and** sent instantly to your **Telegram** via your CraneBoost Telegram Bot (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`). Can also mirror into **Sanity Studio → Project Enquiries (Inbox)** when `SANITY_WRITE_TOKEN` is added.
 
 ---
 
@@ -43,8 +43,8 @@ Your website is engineered so you never need to edit source code to publish new 
    - Project Description & Optional Reference Links
 3. Update the **Status** dropdown (`New` → `Replied` → `Proposal Sent` → `Project Won` → `Archived`) and add private **Internal Notes** as you follow up with the client.
 
-> **Free Instant Email Alerts to `craneboost@gmail.com`:**  
-> To also receive instant email notifications in `craneboost@gmail.com` whenever someone submits the form, create a free access key at [web3forms.com](https://web3forms.com) using `craneboost@gmail.com`, then add it as a secret named `WEB3FORMS_ACCESS_KEY` in Cloudflare Pages → `craneboost-studio` → **Settings** → **Variables and Secrets**.
+> **Free Instant Telegram Alerts (Recommended):**  
+> Create a free bot with `@BotFather` on Telegram, tap **Start** in your new bot, get your numeric Chat ID from `@userinfobot`, and add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as **Secret** variables in Cloudflare Pages → `craneboost-studio` → **Settings** → **Variables and Secrets**. Every new enquiry will arrive in Telegram in under 1 second with a one-tap WhatsApp reply link.
 
 ---
 
@@ -158,6 +158,8 @@ Configure these in **Cloudflare Dashboard → Workers & Pages → `craneboost-st
 | `CONTACT_TO_EMAIL` | Plaintext | `craneboost@gmail.com` |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Plaintext | Cloudflare Turnstile public site key |
 | `TURNSTILE_SECRET_KEY` | **Secret** | Server-side Turnstile spam verification secret |
+| `TELEGRAM_BOT_TOKEN` | **Secret** | Telegram Bot token from `@BotFather` for instant enquiry alerts |
+| `TELEGRAM_CHAT_ID` | **Secret** | Your numeric Telegram Chat ID from `@userinfobot` (supports comma-separated IDs) |
 | `SANITY_WRITE_TOKEN` | **Secret** | Server-only Sanity Editor token that saves `/contact` enquiries into Sanity Studio Inbox |
 | `WEB3FORMS_ACCESS_KEY` | **Secret** | Optional free email alert key (web3forms.com) sending enquiries to `craneboost@gmail.com` |
 | `RESEND_API_KEY` | **Secret** | Optional Resend email API key (once custom sending domain is verified) |
