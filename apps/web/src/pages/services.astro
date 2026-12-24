@@ -116,7 +116,7 @@ const activeServices = services.filter((s) => s.published !== false);
         {
           activeServices.map((service, index) => (
             <article
-              id={service.slug}
+              id={`service-${service.slug}`}
               class="scroll-mt-28 py-7 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8 items-start"
               data-reveal
             >

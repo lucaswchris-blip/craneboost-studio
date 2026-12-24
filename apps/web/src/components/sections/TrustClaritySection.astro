@@ -1,43 +1,100 @@
 ---
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import ExpandablePanel from '../ui/ExpandablePanel.astro';
 import { TRUST_AND_CLARITY_ITEMS } from '../../config/trust';
+import { PRICING_SETTINGS_DEFAULTS } from '../../config/pricing';
 
 interface Props {
   eyebrow?: string;
   heading?: string;
   subheading?: string;
   id?: string;
+  collapsible?: boolean;
+  importantNotes?: string[];
 }
 
 const {
   eyebrow = 'Working With Us',
   heading = 'Clear terms before we start.',
-  subheading = 'What you receive, how revisions and deposits work, and how monthly plans compare to one-time work.',
+  subheading = 'Every project starts with clear scope, upfront pricing, agreed deposits, and one structured revision round per deliverable.',
   id = 'how-we-work',
+  collapsible = false,
+  importantNotes = PRICING_SETTINGS_DEFAULTS.importantNotes,
 } = Astro.props;
 ---
 
-<section id={id} class="py-[var(--section-space-md)] bg-white border-b border-[var(--color-border)] scroll-mt-24">
-  <Container as="div">
-    <SectionHeading eyebrow={eyebrow} heading={heading} subheading={subheading} />
-
-    <div class="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
-      {
-        TRUST_AND_CLARITY_ITEMS.map((item) => (
-          <div class="pt-5 border-t border-[var(--color-border-strong)]" data-reveal>
-            <span class="font-display text-xs font-bold tracking-[0.14em] text-[var(--color-brand-primary)]">
-              {item.number}
-            </span>
-            <h3 class="mt-2 font-display text-lg font-bold text-[var(--color-ink)]">
-              {item.title}
-            </h3>
-            <p class="mt-2 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
-              {item.description}
-            </p>
+{
+  collapsible ? (
+    <section id={id} class="pt-5 pb-14 sm:pt-6 sm:pb-16 bg-white border-b border-[var(--color-border)] scroll-mt-24">
+      <Container as="div">
+        <ExpandablePanel
+          id="expand-working-terms"
+          eyebrow={eyebrow}
+          summaryTitle={heading}
+          summaryText={subheading}
+          buttonLabel="View Terms of Service"
+          collapseLabel="Hide Terms of Service"
+          surface="white"
+        >
+          <div class="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+            {TRUST_AND_CLARITY_ITEMS.map((item) => (
+              <div class="pt-4 border-t border-[var(--color-border-strong)]">
+                <span class="font-display text-xs font-bold tracking-[0.14em] text-[var(--color-brand-primary)]">
+                  {item.number}
+                </span>
+                <h3 class="mt-2 font-display text-lg font-bold text-[var(--color-ink)]">
+                  {item.title}
+                </h3>
+                <p class="mt-2 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </div>
-        ))
-      }
-    </div>
-  </Container>
-</section>
+
+          {importantNotes && importantNotes.length > 0 && (
+            <div class="mt-10 pt-7 border-t border-[var(--color-border)]">
+              <h3 class="font-display text-sm font-bold uppercase tracking-[0.12em] text-[var(--color-brand-navy)]">
+                Additional Payment, Advertising &amp; Production Conditions
+              </h3>
+              <ul class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 text-[0.925rem] leading-relaxed text-[var(--color-ink-muted)]">
+                {importantNotes.map((note) => (
+                  <li class="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand-primary)]"
+                    />
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </ExpandablePanel>
+      </Container>
+    </section>
+  ) : (
+    <section id={id} class="py-[var(--section-space-md)] bg-white border-b border-[var(--color-border)] scroll-mt-24">
+      <Container as="div">
+        <SectionHeading eyebrow={eyebrow} heading={heading} subheading={subheading} />
+
+        <div class="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+          {TRUST_AND_CLARITY_ITEMS.map((item) => (
+            <div class="pt-5 border-t border-[var(--color-border-strong)]" data-reveal>
+              <span class="font-display text-xs font-bold tracking-[0.14em] text-[var(--color-brand-primary)]">
+                {item.number}
+              </span>
+              <h3 class="mt-2 font-display text-lg font-bold text-[var(--color-ink)]">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )
+}

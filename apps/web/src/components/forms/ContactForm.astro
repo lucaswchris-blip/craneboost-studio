@@ -12,34 +12,48 @@ interface Props {
   packages: PricingPackage[];
   oneTimeOffers?: OneTimeOffer[];
   settings: SiteSettings;
+  idPrefix?: string;
+  compact?: boolean;
 }
 
-const { packages, oneTimeOffers = ONE_TIME_PROJECTS, settings } = Astro.props;
+const {
+  packages,
+  oneTimeOffers = ONE_TIME_PROJECTS,
+  settings,
+  idPrefix = 'page',
+  compact = false,
+} = Astro.props;
+
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const formId = `${idPrefix}-project-enquiry-form`;
+const fieldId = (name: string) => `${idPrefix}-field-${name}`;
 ---
 
 <form
-  id="project-enquiry-form"
+  id={formId}
+  data-cb-contact-form
   action="/api/contact"
   method="POST"
   novalidate
-  class="rounded-[10px] border border-[var(--color-border)] bg-white p-6 sm:p-9 shadow-[var(--shadow-subtle)]"
+  class={compact
+    ? 'rounded-[10px] border border-[var(--color-border)] bg-white p-5 sm:p-6'
+    : 'rounded-[10px] border border-[var(--color-border)] bg-white p-6 sm:p-9 shadow-[var(--shadow-subtle)]'}
 >
   <!-- Pre-selected Package / Project Banner -->
   <div
-    id="selected-package-banner"
+    data-selected-package-banner
     hidden
-    class="mb-7 rounded-[8px] border border-[var(--color-brand-primary)]/30 bg-[var(--color-surface-sky)]/65 px-4 py-3.5 flex items-center justify-between gap-3"
+    class="mb-6 rounded-[8px] border border-[var(--color-brand-primary)]/30 bg-[var(--color-surface-sky)]/65 px-4 py-3 flex items-center justify-between gap-3"
   >
     <div>
       <p class="font-display text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-brand-primary)]">
         Selected Package / Reference
       </p>
-      <p id="selected-package-display" class="mt-0.5 font-display text-base font-bold text-[var(--color-brand-navy)]"></p>
+      <p data-selected-package-display class="mt-0.5 font-display text-sm sm:text-base font-bold text-[var(--color-brand-navy)]"></p>
     </div>
     <button
       type="button"
-      id="clear-package-btn"
+      data-clear-package-btn
       class="text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-brand-primary)] underline cursor-pointer"
     >
       Change
@@ -48,89 +62,95 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
   <!-- Honeypot Anti-Spam Trap -->
   <div class="hidden" aria-hidden="true">
-    <label for="company_website">Leave this field blank</label>
-    <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
+    <label for={fieldId('company_website')}>Leave this field blank</label>
+    <input
+      type="text"
+      id={fieldId('company_website')}
+      name="company_website"
+      tabindex="-1"
+      autocomplete="off"
+    />
   </div>
 
-  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+  <div class={compact ? 'grid grid-cols-1 gap-4 sm:grid-cols-2' : 'grid grid-cols-1 gap-6 sm:grid-cols-2'}>
     <!-- Full Name -->
     <div>
-      <label for="field-name" class="block text-sm font-semibold text-[var(--color-ink)]">
+      <label for={fieldId('name')} class="block text-sm font-semibold text-[var(--color-ink)]">
         Full Name <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
       </label>
       <input
-        id="field-name"
+        id={fieldId('name')}
         name="name"
         type="text"
         required
         autocomplete="name"
         placeholder="Your full name"
-        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+        class="mt-1.5 block w-full min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-3.5 py-2 text-[0.9375rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
       />
       <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="name" hidden></p>
     </div>
 
     <!-- Business Name -->
     <div>
-      <label for="field-business" class="block text-sm font-semibold text-[var(--color-ink)]">
+      <label for={fieldId('business')} class="block text-sm font-semibold text-[var(--color-ink)]">
         Business / Brand Name <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
       </label>
       <input
-        id="field-business"
+        id={fieldId('business')}
         name="businessName"
         type="text"
         required
         autocomplete="organization"
         placeholder="Your company or brand"
-        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+        class="mt-1.5 block w-full min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-3.5 py-2 text-[0.9375rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
       />
       <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="businessName" hidden></p>
     </div>
 
     <!-- Email Address -->
     <div>
-      <label for="field-email" class="block text-sm font-semibold text-[var(--color-ink)]">
+      <label for={fieldId('email')} class="block text-sm font-semibold text-[var(--color-ink)]">
         Email Address <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
       </label>
       <input
-        id="field-email"
+        id={fieldId('email')}
         name="email"
         type="email"
         required
         autocomplete="email"
         placeholder="you@yourbusiness.com"
-        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+        class="mt-1.5 block w-full min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-3.5 py-2 text-[0.9375rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
       />
       <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="email" hidden></p>
     </div>
 
     <!-- WhatsApp Number -->
     <div>
-      <label for="field-whatsapp" class="block text-sm font-semibold text-[var(--color-ink)]">
+      <label for={fieldId('whatsapp')} class="block text-sm font-semibold text-[var(--color-ink)]">
         WhatsApp Number <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
       </label>
       <input
-        id="field-whatsapp"
+        id={fieldId('whatsapp')}
         name="whatsapp"
         type="tel"
         required
         autocomplete="tel"
         placeholder="+234 800 000 0000"
-        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+        class="mt-1.5 block w-full min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-3.5 py-2 text-[0.9375rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
       />
       <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="whatsapp" hidden></p>
     </div>
 
     <!-- Service Required -->
     <div>
-      <label for="field-service" class="block text-sm font-semibold text-[var(--color-ink)]">
+      <label for={fieldId('service')} class="block text-sm font-semibold text-[var(--color-ink)]">
         Service Required <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
       </label>
       <select
-        id="field-service"
+        id={fieldId('service')}
         name="service"
         required
-        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
+        class="mt-1.5 block w-full min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-3.5 py-2 text-[0.9375rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
       >
         <option value="">Select a service...</option>
         {ENQUIRY_SERVICE_OPTIONS.map((opt) => <option value={opt}>{opt}</option>)}
@@ -140,14 +160,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
     <!-- Estimated Budget -->
     <div>
-      <label for="field-budget" class="block text-sm font-semibold text-[var(--color-ink)]">
+      <label for={fieldId('budget')} class="block text-sm font-semibold text-[var(--color-ink)]">
         Estimated Budget <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
       </label>
       <select
-        id="field-budget"
+        id={fieldId('budget')}
         name="budget"
         required
-        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
+        class="mt-1.5 block w-full min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-3.5 py-2 text-[0.9375rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
       >
         <option value="">Select estimated budget...</option>
         {ENQUIRY_BUDGET_OPTIONS.map((opt) => <option value={opt}>{opt}</option>)}
@@ -157,14 +177,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
     <!-- Preferred Delivery Timeline -->
     <div>
-      <label for="field-timeline" class="block text-sm font-semibold text-[var(--color-ink)]">
+      <label for={fieldId('timeline')} class="block text-sm font-semibold text-[var(--color-ink)]">
         Preferred Delivery Timeline <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
       </label>
       <select
-        id="field-timeline"
+        id={fieldId('timeline')}
         name="timeline"
         required
-        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
+        class="mt-1.5 block w-full min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-3.5 py-2 text-[0.9375rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
       >
         <option value="">Select timeline...</option>
         {ENQUIRY_TIMELINE_OPTIONS.map((opt) => <option value={opt}>{opt}</option>)}
@@ -174,13 +194,13 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
     <!-- Selected Package / Starting Offer (Optional) -->
     <div>
-      <label for="field-package" class="block text-sm font-semibold text-[var(--color-ink)]">
+      <label for={fieldId('package')} class="block text-sm font-semibold text-[var(--color-ink)]">
         Package / Starting Offer <span class="text-xs font-normal text-[var(--color-ink-subtle)]">(Optional)</span>
       </label>
       <select
-        id="field-package"
+        id={fieldId('package')}
         name="selectedPackage"
-        class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
+        class="mt-1.5 block w-full min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-3.5 py-2 text-[0.9375rem] text-[var(--color-ink)] focus:border-[var(--color-brand-primary)]"
       >
         <option value="">No specific package selected</option>
         {
@@ -200,39 +220,39 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
   </div>
 
   <!-- Project Description -->
-  <div class="mt-6">
-    <label for="field-description" class="block text-sm font-semibold text-[var(--color-ink)]">
+  <div class={compact ? 'mt-4' : 'mt-6'}>
+    <label for={fieldId('description')} class="block text-sm font-semibold text-[var(--color-ink)]">
       Project Description <span class="text-[var(--color-error)]" aria-hidden="true">*</span>
     </label>
     <textarea
-      id="field-description"
+      id={fieldId('description')}
       name="description"
-      rows="5"
+      rows={compact ? '4' : '5'}
       required
-      placeholder="Describe your business, project goals, required deliverables (e.g., flyers, motion adverts, platforms to manage), and any important details..."
-      class="mt-2 block w-full rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-3 text-[0.95rem] leading-relaxed text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+      placeholder="Describe your business, project goals, required deliverables (flyers, motion adverts, platforms to manage), and any key details..."
+      class="mt-1.5 block w-full rounded-[8px] border border-[var(--color-border-strong)] bg-white px-3.5 py-2.5 text-[0.9375rem] leading-relaxed text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
     ></textarea>
     <p class="field-error mt-1.5 text-xs font-medium text-[var(--color-error)]" data-error-for="description" hidden></p>
   </div>
 
   <!-- Optional Reference Links -->
-  <div class="mt-6">
-    <label for="field-references" class="block text-sm font-semibold text-[var(--color-ink)]">
-      Reference Links <span class="text-xs font-normal text-[var(--color-ink-subtle)]">(Optional — website, social profile, Google Drive or visual inspiration)</span>
+  <div class={compact ? 'mt-4' : 'mt-6'}>
+    <label for={fieldId('references')} class="block text-sm font-semibold text-[var(--color-ink)]">
+      Reference Links <span class="text-xs font-normal text-[var(--color-ink-subtle)]">(Optional)</span>
     </label>
     <input
-      id="field-references"
+      id={fieldId('references')}
       name="referenceLinks"
       type="text"
       placeholder="https://instagram.com/yourbrand or Google Drive link"
-      class="mt-2 block w-full min-h-[46px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
+      class="mt-1.5 block w-full min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-3.5 py-2 text-[0.9375rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-subtle)]/70 focus:border-[var(--color-brand-primary)]"
     />
   </div>
 
   <!-- Cloudflare Turnstile Widget (active when PUBLIC_TURNSTILE_SITE_KEY is configured) -->
   {
     turnstileSiteKey && (
-      <div class="mt-6">
+      <div class={compact ? 'mt-4' : 'mt-6'}>
         <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
       </div>
@@ -241,17 +261,22 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
   <!-- Live Status Feedback (never fakes success) -->
   <div
-    id="form-status-alert"
+    data-form-status-alert
     role="status"
     aria-live="polite"
     hidden
-    class="mt-6 rounded-[8px] p-4 text-sm leading-relaxed"
+    class="mt-5 rounded-[8px] p-4 text-sm leading-relaxed"
   ></div>
 
   <!-- Submit Row -->
-  <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-    <Button id="submit-enquiry-btn" type="submit" variant="primary" size="lg" class="w-full sm:w-auto">
-      <span id="submit-btn-label">Send Enquiry</span>
+  <div class={compact ? 'mt-5 flex flex-col gap-3' : 'mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'}>
+    <Button
+      type="submit"
+      variant="primary"
+      size={compact ? 'md' : 'lg'}
+      class={compact ? 'w-full' : 'w-full sm:w-auto'}
+    >
+      <span data-submit-btn-label>Send Enquiry</span>
       <span aria-hidden="true">→</span>
     </Button>
 
@@ -267,26 +292,28 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 <script
   is:inline
   define:vars={{
+    formId,
     contactEmail: settings.contactEmail,
     telegramUrl: settings.telegramUrl,
     whatsappUrl: settings.whatsappUrl || '',
   }}
 >
   (() => {
-    const form = document.getElementById('project-enquiry-form');
-    if (!form) return;
+    const form = document.getElementById(formId);
+    if (!form || form.dataset.cbBound === 'true') return;
+    form.dataset.cbBound = 'true';
 
-    const serviceSelect = document.getElementById('field-service');
-    const packageSelect = document.getElementById('field-package');
-    const budgetSelect = document.getElementById('field-budget');
-    const timelineSelect = document.getElementById('field-timeline');
-    const descriptionField = document.getElementById('field-description');
-    const banner = document.getElementById('selected-package-banner');
-    const bannerText = document.getElementById('selected-package-display');
-    const clearBtn = document.getElementById('clear-package-btn');
-    const statusBox = document.getElementById('form-status-alert');
-    const submitBtn = document.getElementById('submit-enquiry-btn');
-    const submitLabel = document.getElementById('submit-btn-label');
+    const serviceSelect = form.querySelector('select[name="service"]');
+    const packageSelect = form.querySelector('select[name="selectedPackage"]');
+    const budgetSelect = form.querySelector('select[name="budget"]');
+    const timelineSelect = form.querySelector('select[name="timeline"]');
+    const descriptionField = form.querySelector('textarea[name="description"]');
+    const banner = form.querySelector('[data-selected-package-banner]');
+    const bannerText = form.querySelector('[data-selected-package-display]');
+    const clearBtn = form.querySelector('[data-clear-package-btn]');
+    const statusBox = form.querySelector('[data-form-status-alert]');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitLabel = form.querySelector('[data-submit-btn-label]');
 
     const newSubmissionId = () =>
       (typeof crypto !== 'undefined' && crypto.randomUUID
@@ -308,9 +335,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       }
     };
 
-    // Map incoming ?service= labels cleanly onto our structured 6 service options
     const mapServiceValue = (raw) => {
-      const lower = raw.toLowerCase();
+      const lower = String(raw || '').toLowerCase();
       if (lower.includes('motion') || lower.includes('video') || lower.includes('advert')) return 'Motion Graphics';
       if (lower.includes('flyer')) return 'Flyer Design';
       if (lower.includes('brand') || lower.includes('logo')) return 'Brand Identity';
@@ -323,48 +349,55 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       return 'Other';
     };
 
-    const params = new URLSearchParams(window.location.search);
-    const paramService = params.get('service');
-    const paramPackage = params.get('package');
-
-    if (paramService && serviceSelect) {
-      const exact = Array.from(serviceSelect.options).find(
-        (opt) => opt.value.toLowerCase() === paramService.toLowerCase(),
-      );
-      serviceSelect.value = exact ? exact.value : mapServiceValue(paramService);
-    }
-
-    if (paramPackage && packageSelect) {
-      const exactOpt = Array.from(packageSelect.options).find(
-        (opt) => opt.value.toLowerCase() === paramPackage.toLowerCase(),
-      );
-      if (exactOpt) {
-        packageSelect.value = exactOpt.value;
-      } else {
-        const customOpt = document.createElement('option');
-        customOpt.value = paramPackage;
-        customOpt.textContent = paramPackage;
-        packageSelect.appendChild(customOpt);
-        packageSelect.value = paramPackage;
+    const applyPrefill = (paramService, paramPackage) => {
+      if (paramService && serviceSelect) {
+        const exact = Array.from(serviceSelect.options).find(
+          (opt) => opt.value.toLowerCase() === String(paramService).toLowerCase(),
+        );
+        serviceSelect.value = exact ? exact.value : mapServiceValue(paramService);
       }
-      updatePackageBanner(paramPackage);
 
-      // Auto-suggest matching budget & timeline without locking user choice
-      if (budgetSelect && !budgetSelect.value) {
-        if (paramPackage.includes('100,000')) budgetSelect.value = '₦100,000/month (Starter Package)';
-        else if (paramPackage.includes('175,000')) budgetSelect.value = '₦175,000/month (Growth Package)';
-        else if (paramPackage.includes('250,000')) budgetSelect.value = '₦250,000+/month (Growth Plus / Multi-Channel)';
-        else if (paramPackage.includes('10,000') || paramPackage.includes('15,000')) {
-          budgetSelect.value = '₦10,000 – ₦25,000 (Flyer / Bundle / Short Motion)';
+      if (paramPackage && packageSelect) {
+        const exactOpt = Array.from(packageSelect.options).find(
+          (opt) => opt.value.toLowerCase() === String(paramPackage).toLowerCase(),
+        );
+        if (exactOpt) {
+          packageSelect.value = exactOpt.value;
+        } else {
+          const customOpt = document.createElement('option');
+          customOpt.value = paramPackage;
+          customOpt.textContent = paramPackage;
+          packageSelect.appendChild(customOpt);
+          packageSelect.value = paramPackage;
+        }
+        updatePackageBanner(paramPackage);
+
+        if (budgetSelect) {
+          if (paramPackage.includes('100,000')) budgetSelect.value = '₦100,000/month (Starter Package)';
+          else if (paramPackage.includes('175,000')) budgetSelect.value = '₦175,000/month (Growth Package)';
+          else if (paramPackage.includes('250,000')) budgetSelect.value = '₦250,000+/month (Growth Plus / Multi-Channel)';
+          else if (paramPackage.includes('10,000') || paramPackage.includes('15,000')) {
+            budgetSelect.value = '₦10,000 – ₦25,000 (Flyer / Bundle / Short Motion)';
+          }
+        }
+        if (timelineSelect && paramPackage.includes('/month')) {
+          timelineSelect.value = 'Monthly ongoing management';
+        }
+        if (descriptionField && !descriptionField.value) {
+          descriptionField.placeholder = `Interested in ${paramPackage}. Tell us about your business, platforms, and goals...`;
         }
       }
-      if (timelineSelect && !timelineSelect.value && paramPackage.includes('/month')) {
-        timelineSelect.value = 'Monthly ongoing management';
-      }
-      if (descriptionField && !descriptionField.value) {
-        descriptionField.placeholder = `Interested in ${paramPackage}. Tell us about your business, platforms, and goals...`;
-      }
-    }
+    };
+
+    // Prefill from current page URL query string
+    const params = new URLSearchParams(window.location.search);
+    applyPrefill(params.get('service'), params.get('package'));
+
+    // Also allow Side Panel triggers to prefill this form without page reload
+    form.addEventListener('craneboost:prefill', (evt) => {
+      const detail = evt.detail || {};
+      applyPrefill(detail.service || '', detail.package || '');
+    });
 
     packageSelect?.addEventListener('change', () => {
       updatePackageBanner(packageSelect.value);
@@ -396,8 +429,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       statusBox.hidden = false;
       statusBox.className =
         type === 'success'
-          ? 'mt-6 rounded-[8px] border border-[var(--color-success)]/30 bg-[var(--color-success-bg)] p-4 text-sm text-[var(--color-success)] font-medium'
-          : 'mt-6 rounded-[8px] border border-[var(--color-error)]/30 bg-[var(--color-error-bg)] p-4 text-sm text-[var(--color-error)] font-medium';
+          ? 'mt-5 rounded-[8px] border border-[var(--color-success)]/30 bg-[var(--color-success-bg)] p-4 text-sm text-[var(--color-success)] font-medium'
+          : 'mt-5 rounded-[8px] border border-[var(--color-error)]/30 bg-[var(--color-error-bg)] p-4 text-sm text-[var(--color-error)] font-medium';
       statusBox.innerHTML = html;
     };
 
@@ -405,7 +438,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       const wa = whatsappUrl
         ? ` or <a class="underline font-semibold" target="_blank" rel="noopener noreferrer" href="${whatsappUrl}">WhatsApp</a>`
         : '';
-      return `You can also reach us directly at <a class="underline font-semibold" href="mailto:${contactEmail}">${contactEmail}</a>, on <a class="underline font-semibold" target="_blank" rel="noopener noreferrer" href="${telegramUrl}">Telegram</a>${wa}.`;
+      return `You can also reach us directly at <a class="underline font-semibold" href="mailto:${contactEmail}">${contactEmail}</a> or on <a class="underline font-semibold" target="_blank" rel="noopener noreferrer" href="${telegramUrl}">Telegram</a>${wa}.`;
     };
 
     form.addEventListener('submit', async (event) => {
@@ -472,7 +505,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         return;
       }
 
-      // Prevent duplicate accidental re-submissions of identical form data within 20 seconds
       const fingerprint = `${payload.email}|${payload.service}|${payload.selectedPackage}|${payload.description}`;
       if (fingerprint === lastSentFingerprint && Date.now() - lastSentAt < 20000) {
         setStatus(

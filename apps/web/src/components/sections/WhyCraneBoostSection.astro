@@ -2,61 +2,113 @@
 import Container from '../ui/Container.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import Button from '../ui/Button.astro';
+import ExpandablePanel from '../ui/ExpandablePanel.astro';
 import type { HomepageSection } from '../../lib/types';
 
 interface Props {
   section: HomepageSection;
+  collapsible?: boolean;
 }
 
-const { section } = Astro.props;
+const { section, collapsible = false } = Astro.props;
 const points = section.points || [];
 ---
 
-<section class="py-[var(--section-space-md)] bg-white">
-  <Container as="div">
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
-      <!-- Left Editorial Statement (Inside Craneboost Poise) -->
-      <div class="lg:col-span-6" data-reveal>
-        <Eyebrow>{section.eyebrow || 'Why CraneBoost'}</Eyebrow>
-        <h2 class="mt-4 type-h1 text-[var(--color-ink)]">
-          {section.heading || 'We bridge the gap between aesthetics and consistent execution.'}
-        </h2>
-        {
-          section.body && (
-            <p class="mt-6 text-[1.0625rem] leading-relaxed text-[var(--color-ink-muted)] max-w-[58ch]">
-              {section.body}
-            </p>
-          )
-        }
-        <div class="mt-8">
-          <Button href={section.primaryCtaHref || '/about'} variant="secondary" size="md">
-            {section.primaryCtaLabel || 'About CraneBoost'}
-            <span aria-hidden="true">→</span>
-          </Button>
-        </div>
-      </div>
-
-      <!-- Right Structured Pillars -->
-      <div class="lg:col-span-6 space-y-8 lg:pt-6">
-        {
-          points.map((pt, idx) => (
-            <div
-              class="pl-6 border-l-2 border-[var(--color-brand-primary)]/30 hover:border-[var(--color-brand-primary)] transition-colors"
-              data-reveal
-            >
-              <span class="font-display text-xs font-bold tracking-[0.14em] text-[var(--color-brand-primary)]">
-                {pt.number || String(idx + 1).padStart(2, '0')}
-              </span>
-              <h3 class="mt-1.5 font-display text-xl font-bold text-[var(--color-ink)]">
-                {pt.title}
-              </h3>
-              <p class="mt-2 text-[0.95rem] leading-relaxed text-[var(--color-ink-muted)]">
-                {pt.description}
-              </p>
+{
+  collapsible ? (
+    <section id="why-craneboost" class="py-5 sm:py-6 bg-white scroll-mt-24">
+      <Container as="div">
+        <ExpandablePanel
+          id="expand-why-craneboost"
+          buttonLabel="Why Choose CraneBoost?"
+          collapseLabel="Hide Why CraneBoost"
+          surface="paper"
+        >
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-start">
+            <div class="lg:col-span-6">
+              <Eyebrow>{section.eyebrow || 'Why CraneBoost Studio'}</Eyebrow>
+              <h2 class="mt-3 type-h2 text-[var(--color-ink)]">
+                {section.heading || 'Clear work. No guesswork.'}
+              </h2>
+              {section.body && (
+                <p class="mt-4 text-[1rem] leading-relaxed text-[var(--color-ink-muted)] max-w-[56ch]">
+                  {section.body}
+                </p>
+              )}
+              <div class="mt-6">
+                <Button
+                  href={section.primaryCtaHref || '/about'}
+                  variant="secondary"
+                  size="md"
+                  class="cb-panel-about-trigger"
+                >
+                  {section.primaryCtaLabel || 'About Us'}
+                  <span aria-hidden="true">→</span>
+                </Button>
+              </div>
             </div>
-          ))
-        }
-      </div>
-    </div>
-  </Container>
-</section>
+
+            <div class="lg:col-span-6 space-y-6">
+              {points.map((pt, idx) => (
+                <div class="pl-5 border-l-2 border-[var(--color-brand-primary)]/35">
+                  <span class="font-display text-xs font-bold tracking-[0.14em] text-[var(--color-brand-primary)]">
+                    {pt.number || String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h3 class="mt-1 font-display text-lg font-bold text-[var(--color-ink)]">
+                    {pt.title}
+                  </h3>
+                  <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
+                    {pt.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </ExpandablePanel>
+      </Container>
+    </section>
+  ) : (
+    <section id="why-craneboost" class="py-[var(--section-space-md)] bg-white">
+      <Container as="div">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+          <div class="lg:col-span-6" data-reveal>
+            <Eyebrow>{section.eyebrow || 'Why CraneBoost Studio'}</Eyebrow>
+            <h2 class="mt-4 type-h1 text-[var(--color-ink)]">
+              {section.heading || 'Clear work. No guesswork.'}
+            </h2>
+            {section.body && (
+              <p class="mt-6 text-[1.0625rem] leading-relaxed text-[var(--color-ink-muted)] max-w-[58ch]">
+                {section.body}
+              </p>
+            )}
+            <div class="mt-8">
+              <Button href={section.primaryCtaHref || '/about'} variant="secondary" size="md">
+                {section.primaryCtaLabel || 'About CraneBoost Studio'}
+                <span aria-hidden="true">→</span>
+              </Button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-8 lg:pt-6">
+            {points.map((pt, idx) => (
+              <div
+                class="pl-6 border-l-2 border-[var(--color-brand-primary)]/30 hover:border-[var(--color-brand-primary)] transition-colors"
+                data-reveal
+              >
+                <span class="font-display text-xs font-bold tracking-[0.14em] text-[var(--color-brand-primary)]">
+                  {pt.number || String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3 class="mt-1.5 font-display text-xl font-bold text-[var(--color-ink)]">
+                  {pt.title}
+                </h3>
+                <p class="mt-2 text-[0.95rem] leading-relaxed text-[var(--color-ink-muted)]">
+                  {pt.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}

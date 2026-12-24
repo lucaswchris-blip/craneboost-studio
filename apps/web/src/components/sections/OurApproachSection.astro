@@ -1,15 +1,17 @@
 ---
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import ExpandablePanel from '../ui/ExpandablePanel.astro';
 import { CREATIVE_PROCESS_STEPS } from '../../config/trust';
 import type { HomepageSection } from '../../lib/types';
 
 interface Props {
   section?: HomepageSection;
   id?: string;
+  collapsible?: boolean;
 }
 
-const { section, id = 'process' } = Astro.props;
+const { section, id = 'process', collapsible = false } = Astro.props;
 const steps =
   section?.points && section.points.length === 4
     ? section.points.map((pt, i) => ({
@@ -19,43 +21,85 @@ const steps =
         description: pt.description,
       }))
     : CREATIVE_PROCESS_STEPS;
+
+const heading = section?.heading || 'How we work.';
+const subheading =
+  section?.subheading ||
+  'We learn about your business, plan the content, create the designs, and deliver the final work.';
 ---
 
-<section
-  id={id}
-  class="py-[var(--section-space-md)] bg-[var(--color-surface-paper)] border-y border-[var(--color-border)] scroll-mt-24"
->
-  <Container as="div">
-    <SectionHeading
-      eyebrow={section?.eyebrow || 'Our Process'}
-      heading={section?.heading || 'How we work.'}
-      subheading={
-        section?.subheading ||
-        'We learn about your business, plan the content, create the designs, and deliver the final work.'
-      }
-    />
+{
+  collapsible ? (
+    <section id={id} class="py-5 sm:py-6 bg-white scroll-mt-24">
+      <Container as="div">
+        <ExpandablePanel
+          id="expand-our-process"
+          buttonLabel="View Our Process"
+          collapseLabel="Hide Process"
+          surface="paper"
+        >
+          <SectionHeading
+            eyebrow={section?.eyebrow || 'Our Process'}
+            heading={heading}
+            subheading={subheading}
+          />
 
-    <ol class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        steps.map((step) => (
-          <li class="relative pt-6 border-t-2 border-[var(--color-brand-primary)]" data-reveal>
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--color-brand-primary)]">
-                {step.label}
-              </span>
-              <span class="font-display text-sm font-bold text-[var(--color-ink-subtle)]">
-                {step.number}
-              </span>
-            </div>
-            <h3 class="mt-3 font-display text-xl font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">
-              {step.title}
-            </h3>
-            <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
-              {step.description}
-            </p>
-          </li>
-        ))
-      }
-    </ol>
-  </Container>
-</section>
+          <ol class="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step) => (
+              <li class="pt-5 border-t-2 border-[var(--color-brand-primary)]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--color-brand-primary)]">
+                    {step.label}
+                  </span>
+                  <span class="font-display text-sm font-bold text-[var(--color-ink-subtle)]">
+                    {step.number}
+                  </span>
+                </div>
+                <h3 class="mt-2.5 font-display text-lg font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">
+                  {step.title}
+                </h3>
+                <p class="mt-2 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </ExpandablePanel>
+      </Container>
+    </section>
+  ) : (
+    <section
+      id={id}
+      class="py-[var(--section-space-md)] bg-[var(--color-surface-paper)] border-y border-[var(--color-border)] scroll-mt-24"
+    >
+      <Container as="div">
+        <SectionHeading
+          eyebrow={section?.eyebrow || 'Our Process'}
+          heading={heading}
+          subheading={subheading}
+        />
+
+        <ol class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step) => (
+            <li class="relative pt-6 border-t-2 border-[var(--color-brand-primary)]" data-reveal>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--color-brand-primary)]">
+                  {step.label}
+                </span>
+                <span class="font-display text-sm font-bold text-[var(--color-ink-subtle)]">
+                  {step.number}
+                </span>
+              </div>
+              <h3 class="mt-3 font-display text-xl font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">
+                {step.title}
+              </h3>
+              <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-[var(--color-ink-muted)]">
+                {step.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
+  )
+}

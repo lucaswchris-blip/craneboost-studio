@@ -1,6 +1,5 @@
 ---
 import Container from '../ui/Container.astro';
-import Button from '../ui/Button.astro';
 import type { SiteSettings } from '../../lib/types';
 
 interface Props {
@@ -13,6 +12,19 @@ const { settings, currentPath } = Astro.props;
 function isActive(href: string, path: string): boolean {
   if (href === '/') return path === '/' || path === '';
   return path === href || path.startsWith(`${href}/`);
+}
+
+function getDisplayLabel(item: { label: string; href: string }): string {
+  if (item.href === '/about' && item.label.trim().toLowerCase() === 'about') {
+    return 'About Us';
+  }
+  return item.label;
+}
+
+function getPanelTarget(href: string): 'about' | 'contact' | undefined {
+  if (href === '/about') return 'about';
+  if (href === '/contact') return 'contact';
+  return undefined;
 }
 ---
 
@@ -38,14 +50,16 @@ function isActive(href: string, path: string): boolean {
       />
     </a>
 
-    <!-- Desktop Navigation -->
+    <!-- Desktop Navigation (About Us & Contact open Slide-Out Side Panel) -->
     <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
       {
         settings.navigation.map((item) => {
           const active = isActive(item.href, currentPath);
+          const panelTarget = getPanelTarget(item.href);
           return (
             <a
               href={item.href}
+              data-open-panel={panelTarget}
               aria-current={active ? 'page' : undefined}
               class={`px-3.5 py-2 rounded-[6px] text-[0.9375rem] font-medium tracking-[-0.01em] transition-colors ${
                 active
@@ -53,24 +67,24 @@ function isActive(href: string, path: string): boolean {
                   : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface-paper)]'
               }`}
             >
-              {item.label}
+              {getDisplayLabel(item)}
             </a>
           );
         })
       }
     </nav>
 
-    <!-- Desktop Primary CTA -->
+    <!-- Desktop Primary CTA (Opens Contact Side Panel) -->
     <div class="hidden md:flex items-center gap-3">
-      <Button
+      <a
         href="/contact"
-        variant="primary"
-        size="sm"
-        trackEvent="contact_button_click"
-        trackLabel="Header Get a Quote"
+        data-open-panel="contact"
+        data-track="contact_button_click"
+        data-track-label="Header Get a Quote"
+        class="inline-flex items-center justify-center gap-2 font-display font-semibold tracking-[-0.01em] transition-all duration-200 min-h-[40px] px-4 py-2 text-sm rounded-[8px] bg-[var(--color-brand-primary)] text-white hover:bg-[var(--color-brand-hover)] active:scale-[0.99]"
       >
         Get a Quote
-      </Button>
+      </a>
     </div>
 
     <!-- Mobile Menu Toggle -->
@@ -102,9 +116,11 @@ function isActive(href: string, path: string): boolean {
         {
           settings.navigation.map((item) => {
             const active = isActive(item.href, currentPath);
+            const panelTarget = getPanelTarget(item.href);
             return (
               <a
                 href={item.href}
+                data-open-panel={panelTarget}
                 aria-current={active ? 'page' : undefined}
                 class={`min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-[8px] text-base font-medium ${
                   active
@@ -112,7 +128,7 @@ function isActive(href: string, path: string): boolean {
                     : 'text-[var(--color-ink)] hover:bg-[var(--color-surface-paper)]'
                 }`}
               >
-                <span>{item.label}</span>
+                <span>{getDisplayLabel(item)}</span>
                 {active && (
                   <span class="h-2 w-2 rounded-full bg-[var(--color-brand-primary)]" aria-hidden="true" />
                 )}
@@ -123,16 +139,15 @@ function isActive(href: string, path: string): boolean {
       </nav>
 
       <div class="mt-4 pt-4 border-t border-[var(--color-border)] flex flex-col gap-2.5">
-        <Button
+        <a
           href="/contact"
-          variant="primary"
-          size="md"
-          class="w-full"
-          trackEvent="contact_button_click"
-          trackLabel="Mobile Drawer Start a Project"
+          data-open-panel="contact"
+          data-track="contact_button_click"
+          data-track-label="Mobile Drawer Start a Project"
+          class="inline-flex w-full items-center justify-center gap-2 font-display font-semibold tracking-[-0.01em] transition-all duration-200 min-h-[46px] px-6 py-2.5 text-[0.9375rem] rounded-[8px] bg-[var(--color-brand-primary)] text-white hover:bg-[var(--color-brand-hover)]"
         >
           Start a Project
-        </Button>
+        </a>
         <div class="flex items-center justify-between px-1 pt-2 text-sm text-[var(--color-ink-muted)]">
           <a href={`mailto:${settings.contactEmail}`} class="hover:text-[var(--color-brand-primary)]">
             {settings.contactEmail}

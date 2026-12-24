@@ -37,7 +37,7 @@ export const FALLBACK_SITE_SETTINGS: SiteSettings = {
     { label: 'Home', href: '/' },
     { label: 'Work', href: '/work' },
     { label: 'Services', href: '/services' },
-    { label: 'About', href: '/about' },
+    { label: 'About Us', href: '/about' },
     { label: 'Contact', href: '/contact' },
   ],
   footerTagline:
@@ -806,6 +806,24 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       ],
     },
     {
+      _key: 'sec-pricing',
+      sectionType: 'pricing',
+      enabled: true,
+      layoutVariant: 'editorial',
+      eyebrow: 'Monthly Management Packages',
+      heading: PRICING_SETTINGS_DEFAULTS.sectionTitle,
+      subheading: PRICING_SETTINGS_DEFAULTS.subtitle,
+    },
+    {
+      _key: 'sec-one-time',
+      sectionType: 'oneTimeProjects',
+      enabled: true,
+      layoutVariant: 'minimal',
+      eyebrow: 'One-Time Services',
+      heading: PRICING_SETTINGS_DEFAULTS.oneTimeTitle,
+      subheading: PRICING_SETTINGS_DEFAULTS.oneTimeSubtitle,
+    },
+    {
       _key: 'sec-why-craneboost',
       sectionType: 'whyCraneBoost',
       enabled: true,
@@ -813,7 +831,7 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       eyebrow: 'Why CraneBoost Studio',
       heading: 'Clear work. No guesswork.',
       body: 'We combine graphic design, motion videos, and social media management in one registered Lagos studio (CRANEBOOST LIMITED, RC: 8173314).',
-      primaryCtaLabel: 'About CraneBoost Studio',
+      primaryCtaLabel: 'About Us',
       primaryCtaHref: '/about',
       points: [
         {
@@ -849,24 +867,6 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       })),
     },
     {
-      _key: 'sec-pricing',
-      sectionType: 'pricing',
-      enabled: true,
-      layoutVariant: 'editorial',
-      eyebrow: 'Monthly Management Packages',
-      heading: PRICING_SETTINGS_DEFAULTS.sectionTitle,
-      subheading: PRICING_SETTINGS_DEFAULTS.subtitle,
-    },
-    {
-      _key: 'sec-one-time',
-      sectionType: 'oneTimeProjects',
-      enabled: true,
-      layoutVariant: 'minimal',
-      eyebrow: 'One-Time Services',
-      heading: PRICING_SETTINGS_DEFAULTS.oneTimeTitle,
-      subheading: PRICING_SETTINGS_DEFAULTS.oneTimeSubtitle,
-    },
-    {
       _key: 'sec-trust-clarity',
       sectionType: 'trustClarity',
       enabled: true,
@@ -874,7 +874,7 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       eyebrow: 'Working With Us',
       heading: 'Clear terms before we start.',
       subheading:
-        'What you receive, how revisions and deposits work, and how monthly plans compare to one-time work.',
+        'Every project starts with clear scope, upfront pricing, agreed deposits, and one structured revision round per deliverable.',
     },
     {
       _key: 'sec-testimonials',
@@ -883,20 +883,6 @@ export const FALLBACK_HOMEPAGE: HomepageData = {
       layoutVariant: 'minimal',
       eyebrow: 'Client Feedback',
       heading: 'Verified client testimonials.',
-    },
-    {
-      _key: 'sec-enquiry-cta',
-      sectionType: 'enquiryCta',
-      enabled: true,
-      layoutVariant: 'dark',
-      eyebrow: 'Start a Project',
-      heading: 'Ready to start your project?',
-      subheading:
-        'Send your brief or pick a monthly package. We reply with clear pricing and next steps.',
-      primaryCtaLabel: 'Get a Quote',
-      primaryCtaHref: '/contact',
-      secondaryCtaLabel: 'View Our Work',
-      secondaryCtaHref: '/work',
     },
   ],
 };

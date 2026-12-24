@@ -18,6 +18,10 @@
 }
 
 @layer base {
+  [hidden] {
+    display: none !important;
+  }
+
   html {
     font-family: var(--font-body);
     color: var(--color-ink);

@@ -1,0 +1,192 @@
+---
+interface Props {
+  id: string;
+  buttonLabel: string;
+  collapseLabel?: string;
+  eyebrow?: string;
+  summaryTitle?: string;
+  summaryText?: string;
+  surface?: 'white' | 'paper';
+  class?: string;
+}
+
+const {
+  id,
+  buttonLabel,
+  collapseLabel = 'Show Less',
+  eyebrow,
+  summaryTitle,
+  summaryText,
+  surface = 'white',
+  class: className = '',
+} = Astro.props;
+
+const triggerId = `${id}-trigger`;
+const contentId = `${id}-content`;
+const hasSummary = Boolean(summaryTitle || summaryText || eyebrow);
+const bgClass = surface === 'paper' ? 'bg-[var(--color-surface-paper)]' : 'bg-white';
+---
+
+<div
+  data-expandable-root
+  class={`rounded-[10px] border border-[var(--color-border)] ${bgClass} transition-colors ${className}`}
+>
+  <div
+    class={`flex flex-col gap-4 px-6 py-5 sm:px-8 sm:py-6 ${
+      hasSummary ? 'md:flex-row md:items-center md:justify-between' : 'sm:flex-row sm:items-center sm:justify-between'
+    }`}
+  >
+    {
+      hasSummary ? (
+        <div class="max-w-2xl">
+          {eyebrow && (
+            <p class="type-eyebrow text-[var(--color-brand-primary)]">{eyebrow}</p>
+          )}
+          {summaryTitle && (
+            <h2 class="mt-1.5 font-display text-xl sm:text-2xl font-extrabold tracking-[-0.03em] text-[var(--color-ink)]">
+              {summaryTitle}
+            </h2>
+          )}
+          {summaryText && (
+            <p class="mt-2 text-[0.95rem] leading-relaxed text-[var(--color-ink-muted)]">
+              {summaryText}
+            </p>
+          )}
+        </div>
+      ) : (
+        <div class="flex items-center gap-3">
+          <span class="font-display text-base sm:text-lg font-bold tracking-[-0.02em] text-[var(--color-ink)]">
+            {buttonLabel}
+          </span>
+        </div>
+      )
+    }
+
+    <button
+      id={triggerId}
+      type="button"
+      data-expand-trigger
+      data-label-closed={buttonLabel}
+      data-label-open={collapseLabel}
+      aria-expanded="false"
+      aria-controls={contentId}
+      class="inline-flex shrink-0 items-center justify-center gap-2.5 min-h-[44px] rounded-[8px] border border-[var(--color-brand-primary)] bg-white px-5 py-2.5 font-display text-sm font-semibold text-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary)] hover:text-white transition-colors cursor-pointer"
+    >
+      <span data-expand-label>{buttonLabel}</span>
+      <svg
+        data-expand-chevron
+        class="h-4 w-4 shrink-0 transition-transform duration-300 ease-out"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 7.5L10 12.5L15 7.5" />
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id={contentId}
+    role="region"
+    aria-labelledby={triggerId}
+    data-expand-body
+    hidden
+    class="cb-expand-grid border-t border-[var(--color-border)]"
+  >
+    <div class="cb-expand-inner overflow-hidden">
+      <div class="px-6 py-7 sm:px-8 sm:py-9">
+        <slot />
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .cb-expand-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease;
+  }
+
+  .cb-expand-grid[data-open='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .cb-expand-grid[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cb-expand-grid {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    if (window.__cbExpandableBound) return;
+    window.__cbExpandableBound = true;
+
+    const initRoot = (root) => {
+      const trigger = root.querySelector('[data-expand-trigger]');
+      const body = root.querySelector('[data-expand-body]');
+      const labelEl = root.querySelector('[data-expand-label]');
+      const chevron = root.querySelector('[data-expand-chevron]');
+      if (!trigger || !body) return;
+
+      const closedText = trigger.getAttribute('data-label-closed') || '';
+      const openText = trigger.getAttribute('data-label-open') || 'Show Less';
+      let closeTimer = null;
+
+      trigger.addEventListener('click', () => {
+        const isCurrentlyOpen = trigger.getAttribute('aria-expanded') === 'true';
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+
+        if (!isCurrentlyOpen) {
+          trigger.setAttribute('aria-expanded', 'true');
+          if (labelEl) labelEl.textContent = openText;
+          if (chevron) chevron.style.transform = 'rotate(180deg)';
+          body.hidden = false;
+          // Ensure any scroll-reveal children inside become visible immediately
+          body.querySelectorAll('[data-reveal]').forEach((el) => el.setAttribute('data-reveal', 'visible'));
+          requestAnimationFrame(() => {
+            body.setAttribute('data-open', 'true');
+          });
+        } else {
+          trigger.setAttribute('aria-expanded', 'false');
+          if (labelEl) labelEl.textContent = closedText;
+          if (chevron) chevron.style.transform = 'rotate(0deg)';
+          body.setAttribute('data-open', 'false');
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          closeTimer = setTimeout(() => {
+            if (trigger.getAttribute('aria-expanded') === 'false') {
+              body.hidden = true;
+            }
+          }, reduced ? 0 : 280);
+        }
+      });
+    };
+
+    const bindAll = () => {
+      document.querySelectorAll('[data-expandable-root]').forEach(initRoot);
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindAll);
+    } else {
+      bindAll();
+    }
+  })();
+</script>

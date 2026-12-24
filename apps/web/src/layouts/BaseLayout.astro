@@ -2,7 +2,13 @@
 import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import { APPROVED_ACCENT_MAP } from '../lib/sanity';
+import StudioSidePanel from '../components/layout/StudioSidePanel.astro';
+import {
+  APPROVED_ACCENT_MAP,
+  getAboutPageData,
+  getPricingPackages,
+  getPricingSettings,
+} from '../lib/sanity';
 import { getAnalyticsInitScript } from '../lib/analytics';
 import type { SiteSettings } from '../lib/types';
 
@@ -43,6 +49,11 @@ const ogImageUrl = ogImage
   : new URL(settings.seoOgImageUrl, siteBase).toString();
 
 const accent = APPROVED_ACCENT_MAP[settings.accentToken] || APPROVED_ACCENT_MAP.cobalt;
+const [aboutData, sidePanelPackages, sidePanelPricingSettings] = await Promise.all([
+  getAboutPageData(),
+  getPricingPackages(),
+  getPricingSettings(),
+]);
 
 // Privacy-conscious optional analytics providers (loaded only when explicitly configured via env vars)
 const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
@@ -151,6 +162,14 @@ const organizationLd = {
     </main>
 
     <Footer settings={settings} />
+
+    <StudioSidePanel
+      settings={settings}
+      about={aboutData}
+      packages={sidePanelPackages}
+      pricingSettings={sidePanelPricingSettings}
+      currentPath={currentPath}
+    />
 
     <script is:inline>
       (() => {

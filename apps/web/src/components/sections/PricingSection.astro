@@ -10,6 +10,7 @@ interface Props {
   id?: string;
   showBottomCta?: boolean;
   showAddOns?: boolean;
+  showImportantTerms?: boolean;
   eyebrow?: string;
 }
 
@@ -19,6 +20,7 @@ const {
   id = 'packages',
   showBottomCta = true,
   showAddOns = true,
+  showImportantTerms = true,
   eyebrow = 'Monthly Social Media Management',
 } = Astro.props;
 
@@ -185,9 +187,9 @@ const activePackages = packages.filter((p) => p.published !== false);
     <!-- Optional Add-Ons & Important Information -->
     {
       showAddOns && (
-        <div class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class={`mt-14 grid grid-cols-1 gap-8 ${showImportantTerms ? 'lg:grid-cols-12' : ''}`}>
           <div
-            class="lg:col-span-7 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-7 sm:p-8"
+            class={`${showImportantTerms ? 'lg:col-span-7' : ''} rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-7 sm:p-8`}
             data-reveal
           >
             <h3 class="font-display text-xl font-bold text-[var(--color-ink)]">
@@ -197,9 +199,19 @@ const activePackages = packages.filter((p) => p.published !== false);
               Add extra platforms, posts, short video edits, account setup, or brand identity to any plan.
             </p>
 
-            <ul class="mt-6 divide-y divide-[var(--color-border)] border-t border-[var(--color-border)]">
+            <ul
+              class={`mt-6 ${
+                showImportantTerms
+                  ? 'divide-y divide-[var(--color-border)] border-t border-[var(--color-border)]'
+                  : 'grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-0 divide-y divide-[var(--color-border)] sm:divide-y-0 border-t border-[var(--color-border)]'
+              }`}
+            >
               {pricingSettings.addOns.map((addon) => (
-                <li class="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <li
+                  class={`flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 ${
+                    showImportantTerms ? '' : 'sm:border-b sm:border-[var(--color-border)]'
+                  }`}
+                >
                   <span class="text-[0.95rem] font-medium text-[var(--color-ink)]">
                     {addon.title}
                   </span>
@@ -211,31 +223,33 @@ const activePackages = packages.filter((p) => p.published !== false);
             </ul>
           </div>
 
-          <div
-            class="lg:col-span-5 rounded-[10px] border border-[var(--color-border)] bg-white p-7 sm:p-8 flex flex-col justify-between"
-            data-reveal
-          >
-            <div>
-              <h3 class="font-display text-xl font-bold text-[var(--color-brand-navy)]">
-                {pricingSettings.importantInfoTitle || 'Important Information'}
-              </h3>
-              <ul class="mt-5 space-y-3 text-[0.925rem] leading-relaxed text-[var(--color-ink-muted)]">
-                {pricingSettings.importantNotes.map((note) => (
-                  <li class="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand-primary)]"
-                    />
-                    <span>{note}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {showImportantTerms && (
+            <div
+              class="lg:col-span-5 rounded-[10px] border border-[var(--color-border)] bg-white p-7 sm:p-8 flex flex-col justify-between"
+              data-reveal
+            >
+              <div>
+                <h3 class="font-display text-xl font-bold text-[var(--color-brand-navy)]">
+                  {pricingSettings.importantInfoTitle || 'Important Information'}
+                </h3>
+                <ul class="mt-5 space-y-3 text-[0.925rem] leading-relaxed text-[var(--color-ink-muted)]">
+                  {pricingSettings.importantNotes.map((note) => (
+                    <li class="flex items-start gap-3">
+                      <span
+                        aria-hidden="true"
+                        class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand-primary)]"
+                      />
+                      <span>{note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            <p class="mt-6 pt-5 border-t border-[var(--color-border)] text-xs font-medium text-[var(--color-ink-muted)]">
-              Prices are in Nigerian Naira (₦). International USD quotes are available on request.
-            </p>
-          </div>
+              <p class="mt-6 pt-5 border-t border-[var(--color-border)] text-xs font-medium text-[var(--color-ink-muted)]">
+                Prices are in Nigerian Naira (₦). International USD quotes are available on request.
+              </p>
+            </div>
+          )}
         </div>
       )
     }

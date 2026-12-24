@@ -28,6 +28,7 @@ interface Props {
   pricingSettings: PricingSettings;
   testimonials: TestimonialItem[];
   settings: SiteSettings;
+  isHomepage?: boolean;
 }
 
 const {
@@ -38,6 +39,7 @@ const {
   pricingSettings,
   testimonials,
   settings,
+  isHomepage = true,
 } = Astro.props;
 
 const activeSections = sections.filter((s) => s.enabled !== false);
@@ -53,9 +55,9 @@ const activeSections = sections.filter((s) => s.enabled !== false);
       case 'whatWeDo':
         return <WhatWeDoSection section={section} services={services} />;
       case 'whyCraneBoost':
-        return <WhyCraneBoostSection section={section} />;
+        return <WhyCraneBoostSection section={section} collapsible={isHomepage} />;
       case 'ourApproach':
-        return <OurApproachSection section={section} />;
+        return <OurApproachSection section={section} collapsible={isHomepage} />;
       case 'featuredProjects':
         return <FeaturedProjectsSection section={section} projects={projects} />;
       case 'pricing':
@@ -67,6 +69,8 @@ const activeSections = sections.filter((s) => s.enabled !== false);
               sectionTitle: section.heading || pricingSettings.sectionTitle,
               subtitle: section.subheading || pricingSettings.subtitle,
             }}
+            showBottomCta={!isHomepage}
+            showImportantTerms={!isHomepage}
             eyebrow={section.eyebrow || 'Monthly Social Media Management'}
           />
         );
@@ -78,20 +82,24 @@ const activeSections = sections.filter((s) => s.enabled !== false);
               oneTimeTitle: section.heading || pricingSettings.oneTimeTitle,
               oneTimeSubtitle: section.subheading || pricingSettings.oneTimeSubtitle,
             }}
+            initialVisibleCount={isHomepage ? 1 : undefined}
           />
         );
       case 'trustClarity':
         return (
           <TrustClaritySection
-            eyebrow={section.eyebrow || 'Trust & Clarity'}
-            heading={section.heading || 'Clear expectations before production starts.'}
+            eyebrow={section.eyebrow || 'Working With Us'}
+            heading={section.heading || 'Clear terms before we start.'}
             subheading={section.subheading}
+            collapsible={isHomepage}
+            importantNotes={pricingSettings.importantNotes}
           />
         );
       case 'testimonials':
         return <TestimonialsSection section={section} testimonials={testimonials} />;
       case 'enquiryCta':
-        return <EnquiryCtaSection section={section} settings={settings} />;
+        // On the simplified homepage, Contact lives inside the slide-out Side Panel (no duplicate full block)
+        return isHomepage ? null : <EnquiryCtaSection section={section} settings={settings} />;
       default:
         return null;
     }
