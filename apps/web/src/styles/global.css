@@ -25,7 +25,7 @@
   html {
     font-family: var(--font-body);
     color: var(--color-ink);
-    background-color: var(--color-canvas);
+    background-color: #f3f8ff;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -115,9 +115,134 @@
   text-transform: uppercase;
 }
 
-/* Minimal agency light surface — flat pure white with crisp tonal restraint (no heavy gradients) */
+/* Living CraneBoost Cobalt & Sky Moving Gradient Canvas */
+.cb-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    #f6faff 0%,
+    #e3f0ff 30%,
+    #f2f7ff 58%,
+    #d6e8ff 84%,
+    #edf5ff 100%
+  );
+  background-size: 240% 240%;
+  animation: cb-gradient-shift 16s ease-in-out infinite;
+}
+
+.cb-ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(76px);
+  will-change: transform;
+  opacity: 0.95;
+}
+
+.cb-ambient-orb-1 {
+  top: -18%;
+  left: -12%;
+  width: min(72vw, 760px);
+  height: min(72vw, 760px);
+  background: radial-gradient(
+    circle,
+    rgba(26, 150, 220, 0.28) 0%,
+    rgba(207, 224, 250, 0.18) 46%,
+    transparent 72%
+  );
+  animation: cb-orb-drift-1 20s ease-in-out infinite alternate;
+}
+
+.cb-ambient-orb-2 {
+  top: 8%;
+  right: -14%;
+  width: min(68vw, 720px);
+  height: min(68vw, 720px);
+  background: radial-gradient(
+    circle,
+    rgba(0, 74, 173, 0.2) 0%,
+    rgba(26, 150, 220, 0.12) 48%,
+    transparent 74%
+  );
+  animation: cb-orb-drift-2 24s ease-in-out infinite alternate;
+}
+
+.cb-ambient-orb-3 {
+  bottom: -22%;
+  left: 22%;
+  width: min(78vw, 820px);
+  height: min(78vw, 820px);
+  background: radial-gradient(
+    circle,
+    rgba(168, 212, 255, 0.48) 0%,
+    rgba(0, 74, 173, 0.13) 48%,
+    transparent 74%
+  );
+  animation: cb-orb-drift-3 22s ease-in-out infinite alternate;
+}
+
+@keyframes cb-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes cb-orb-drift-1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(16vw, 10vh, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(8vw, 20vh, 0) scale(0.96);
+  }
+}
+
+@keyframes cb-orb-drift-2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16vw, 14vh, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-6vw, -8vh, 0) scale(0.94);
+  }
+}
+
+@keyframes cb-orb-drift-3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-12vw, -14vh, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(14vw, -6vh, 0) scale(0.97);
+  }
+}
+
+/* Allow the living moving gradient to breathe through page sections while keeping cards crisp white */
+main > section.bg-white {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+main > section[class*="surface-paper"] {
+  background-color: rgba(235, 244, 255, 0.44);
+}
+
 .cb-sky-surface {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.35);
 }
 
 /* Subtle Progressive Scroll Reveal (visible by default; JS only hides strictly below-fold elements) */
