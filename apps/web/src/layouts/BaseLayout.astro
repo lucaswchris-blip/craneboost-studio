@@ -6,6 +6,7 @@ import StudioSidePanel from '../components/layout/StudioSidePanel.astro';
 import {
   APPROVED_ACCENT_MAP,
   getAboutPageData,
+  getHomepageData,
   getPricingPackages,
   getPricingSettings,
 } from '../lib/sanity';
@@ -49,11 +50,14 @@ const ogImageUrl = ogImage
   : new URL(settings.seoOgImageUrl, siteBase).toString();
 
 const accent = APPROVED_ACCENT_MAP[settings.accentToken] || APPROVED_ACCENT_MAP.cobalt;
-const [aboutData, sidePanelPackages, sidePanelPricingSettings] = await Promise.all([
+const [aboutData, homepageData, sidePanelPackages, sidePanelPricingSettings] = await Promise.all([
   getAboutPageData(),
+  getHomepageData(),
   getPricingPackages(),
   getPricingSettings(),
 ]);
+const whySectionData = homepageData.sections.find((s) => s.sectionType === 'whyCraneBoost');
+const processSectionData = homepageData.sections.find((s) => s.sectionType === 'ourApproach');
 
 // Privacy-conscious optional analytics providers (loaded only when explicitly configured via env vars)
 const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
@@ -168,6 +172,8 @@ const organizationLd = {
       about={aboutData}
       packages={sidePanelPackages}
       pricingSettings={sidePanelPricingSettings}
+      whySection={whySectionData}
+      processSection={processSectionData}
       currentPath={currentPath}
     />
 

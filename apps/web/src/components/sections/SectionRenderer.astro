@@ -55,9 +55,9 @@ const activeSections = sections.filter((s) => s.enabled !== false);
       case 'whatWeDo':
         return <WhatWeDoSection section={section} services={services} />;
       case 'whyCraneBoost':
-        return <WhyCraneBoostSection section={section} collapsible={isHomepage} />;
+        return isHomepage ? null : <WhyCraneBoostSection section={section} />;
       case 'ourApproach':
-        return <OurApproachSection section={section} collapsible={isHomepage} />;
+        return isHomepage ? null : <OurApproachSection section={section} />;
       case 'featuredProjects':
         return <FeaturedProjectsSection section={section} projects={projects} />;
       case 'pricing':
@@ -86,12 +86,11 @@ const activeSections = sections.filter((s) => s.enabled !== false);
           />
         );
       case 'trustClarity':
-        return (
+        return isHomepage ? null : (
           <TrustClaritySection
             eyebrow={section.eyebrow || 'Working With Us'}
             heading={section.heading || 'Clear terms before we start.'}
             subheading={section.subheading}
-            collapsible={isHomepage}
             importantNotes={pricingSettings.importantNotes}
           />
         );

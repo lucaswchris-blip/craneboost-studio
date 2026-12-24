@@ -1,25 +1,88 @@
 ---
 import ContactForm from '../forms/ContactForm.astro';
-import type { AboutPageData, PricingPackage, PricingSettings, SiteSettings } from '../../lib/types';
+import { CREATIVE_PROCESS_STEPS, TRUST_AND_CLARITY_ITEMS } from '../../config/trust';
+import { PRICING_SETTINGS_DEFAULTS } from '../../config/pricing';
+import type {
+  AboutPageData,
+  HomepageSection,
+  PricingPackage,
+  PricingSettings,
+  SiteSettings,
+} from '../../lib/types';
 
 interface Props {
   settings: SiteSettings;
   about: AboutPageData;
   packages: PricingPackage[];
   pricingSettings: PricingSettings;
+  whySection?: HomepageSection;
+  processSection?: HomepageSection;
   currentPath: string;
 }
 
-const { settings, about, packages, pricingSettings, currentPath } = Astro.props;
+const {
+  settings,
+  about,
+  packages,
+  pricingSettings,
+  whySection,
+  processSection,
+  currentPath,
+} = Astro.props;
+
 const activePackages = packages.filter((p) => p.published !== false);
 const monthlySummary = activePackages
   .map((pkg) => `${pkg.name} (${pkg.priceDisplay}${pkg.billingPeriod})`)
   .join(' · ');
 const lowestOneTime = pricingSettings.oneTimeOffers?.[0]?.startingPrice || 'Starting from ₦10,000';
 const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
+
+const whyPoints =
+  whySection?.points && whySection.points.length > 0
+    ? whySection.points
+    : [
+        {
+          number: '01',
+          title: 'Built for Clarity',
+          description: 'Clean layouts that help customers understand your offer in seconds.',
+        },
+        {
+          number: '02',
+          title: 'Design, Motion & Social Together',
+          description: 'Your flyers, videos, and monthly posts share one consistent brand style.',
+        },
+        {
+          number: '03',
+          title: 'Transparent Terms',
+          description: 'Upfront Naira rates, agreed deposits, and structured revisions from day one.',
+        },
+      ];
+
+const processSteps =
+  processSection?.points && processSection.points.length === 4
+    ? processSection.points.map((pt, i) => ({
+        number: pt.number || String(i + 1).padStart(2, '0'),
+        label: `Step ${i + 1}`,
+        title: pt.title,
+        description: pt.description,
+      }))
+    : CREATIVE_PROCESS_STEPS;
+
+const importantNotes =
+  pricingSettings.importantNotes && pricingSettings.importantNotes.length > 0
+    ? pricingSettings.importantNotes
+    : PRICING_SETTINGS_DEFAULTS.importantNotes;
+
+const panelTabs = [
+  { id: 'about', label: 'About Us' },
+  { id: 'why', label: 'Why Us' },
+  { id: 'process', label: 'Process' },
+  { id: 'terms', label: 'Terms' },
+  { id: 'contact', label: 'Contact' },
+] as const;
 ---
 
-<!-- Slide-Out Side Panel for About Us & Contact (Desktop Right Drawer, Mobile Full-Screen Drawer) -->
+<!-- Slide-Out Side Panel for About Us, Why CraneBoost, Process, Terms & Contact -->
 <div id="studio-side-panel-root" hidden class="fixed inset-0 z-[70]" aria-hidden="true">
   <!-- Dimmed Backdrop (click outside closes panel) -->
   <div
@@ -34,33 +97,34 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
     aria-modal="true"
     aria-labelledby="studio-side-panel-heading"
     tabindex="-1"
-    class="fixed inset-y-0 right-0 z-10 flex h-[100dvh] w-full max-w-full sm:max-w-[600px] flex-col bg-white border-l border-[var(--color-border)] shadow-2xl translate-x-full transition-transform duration-300 ease-out"
+    class="fixed inset-y-0 right-0 z-10 flex h-[100dvh] w-full max-w-full sm:max-w-[620px] flex-col bg-white border-l border-[var(--color-border)] shadow-2xl translate-x-full transition-transform duration-300 ease-out"
   >
     <!-- Sticky Drawer Navigation Header -->
-    <div class="flex items-center justify-between gap-4 border-b border-[var(--color-border)] bg-white px-5 py-4 sm:px-7">
-      <div role="tablist" aria-label="Studio panel sections" class="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--color-surface-paper)] p-1 border border-[var(--color-border)]">
-        <button
-          id="side-tab-about"
-          type="button"
-          role="tab"
-          data-side-tab="about"
-          aria-selected="true"
-          aria-controls="side-pane-about"
-          class="min-h-[38px] rounded-[6px] px-4 py-1.5 font-display text-sm font-semibold transition-colors cursor-pointer bg-[var(--color-brand-primary)] text-white"
-        >
-          About Us
-        </button>
-        <button
-          id="side-tab-contact"
-          type="button"
-          role="tab"
-          data-side-tab="contact"
-          aria-selected="false"
-          aria-controls="side-pane-contact"
-          class="min-h-[38px] rounded-[6px] px-4 py-1.5 font-display text-sm font-semibold transition-colors cursor-pointer text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
-        >
-          Contact
-        </button>
+    <div class="flex items-center justify-between gap-3 border-b border-[var(--color-border)] bg-white px-4 py-3.5 sm:px-6">
+      <div
+        role="tablist"
+        aria-label="Studio panel sections"
+        class="flex items-center gap-1 overflow-x-auto rounded-[8px] bg-[var(--color-surface-paper)] p-1 border border-[var(--color-border)]"
+      >
+        {
+          panelTabs.map((tab, idx) => (
+            <button
+              id={`side-tab-${tab.id}`}
+              type="button"
+              role="tab"
+              data-side-tab={tab.id}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`side-pane-${tab.id}`}
+              class={`min-h-[36px] shrink-0 rounded-[6px] px-3 py-1.5 font-display text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                idx === 0
+                  ? 'bg-[var(--color-brand-primary)] text-white'
+                  : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
       </div>
 
       <h2 id="studio-side-panel-heading" class="sr-only">CraneBoost Studio Information</h2>
@@ -69,7 +133,7 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
         id="studio-side-panel-close"
         type="button"
         aria-label="Close side panel"
-        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors cursor-pointer"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors cursor-pointer"
       >
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M6 6l12 12M18 6l-12 12" />
@@ -97,7 +161,6 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
           </p>
         </div>
 
-        <!-- Founder & Incorporated Entity -->
         <div class="rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-5 space-y-4">
           <div class="overflow-hidden rounded-[8px] border border-[var(--color-border)] bg-white p-2">
             <img
@@ -136,7 +199,6 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
           </div>
         </div>
 
-        <!-- Philosophy & Edge -->
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div class="pt-4 border-t border-[var(--color-border)]">
             <p class="type-eyebrow text-[var(--color-brand-primary)]">{about.philosophyHeading}</p>
@@ -152,7 +214,6 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
           </div>
         </div>
 
-        <!-- Approach Pillars -->
         <div class="pt-5 border-t border-[var(--color-border)]">
           <p class="type-eyebrow text-[var(--color-brand-primary)]">{about.approachHeading}</p>
           <div class="mt-4 space-y-4">
@@ -171,7 +232,6 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
           </div>
         </div>
 
-        <!-- Tools & Experience -->
         <div class="pt-5 border-t border-[var(--color-border)] space-y-6">
           <div>
             <p class="type-eyebrow text-[var(--color-brand-primary)]">Tools &amp; Workflow</p>
@@ -204,7 +264,6 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
           </div>
         </div>
 
-        <!-- Panel Footer Actions -->
         <div class="pt-4 border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -214,16 +273,207 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
             <span>Start a Project</span>
             <span aria-hidden="true">→</span>
           </button>
-          <a
-            href="/about"
-            class="text-sm font-semibold text-[var(--color-brand-primary)] hover:underline"
-          >
+          <a href="/about" class="text-sm font-semibold text-[var(--color-brand-primary)] hover:underline">
             Open Full About Page ↗
           </a>
         </div>
       </div>
 
-      <!-- PANE 2: CONTACT (Complete Contact Info + Working Enquiry Form) -->
+      <!-- PANE 2: WHY CHOOSE CRANEBOOST? -->
+      <div
+        id="side-pane-why"
+        role="tabpanel"
+        aria-labelledby="side-tab-why"
+        data-side-pane="why"
+        hidden
+        class="space-y-7"
+      >
+        <div>
+          <p class="type-eyebrow text-[var(--color-brand-primary)]">
+            {whySection?.eyebrow || 'Why Choose CraneBoost?'}
+          </p>
+          <h3 class="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.035em] text-[var(--color-ink)] leading-tight">
+            {whySection?.heading || 'Clear work. No guesswork.'}
+          </h3>
+          <p class="mt-3 text-[0.95rem] leading-relaxed text-[var(--color-ink-muted)]">
+            {whySection?.body ||
+              'We combine graphic design, motion videos, and social media management in one registered Lagos studio (CRANEBOOST LIMITED, RC: 8173314).'}
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          {
+            whyPoints.map((pt, idx) => (
+              <div class="rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-5 pl-6 border-l-4 border-l-[var(--color-brand-primary)]">
+                <span class="font-display text-xs font-bold tracking-[0.14em] text-[var(--color-brand-primary)]">
+                  {pt.number || String(idx + 1).padStart(2, '0')}
+                </span>
+                <h4 class="mt-1 font-display text-lg font-bold text-[var(--color-ink)]">
+                  {pt.title}
+                </h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  {pt.description}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="pt-4 border-t border-[var(--color-border)] flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            data-switch-side-tab="contact"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-[8px] bg-[var(--color-brand-primary)] px-5 py-2.5 font-display text-sm font-semibold text-white hover:bg-[var(--color-brand-hover)] transition-colors cursor-pointer"
+          >
+            <span>Start a Project</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button
+            type="button"
+            data-switch-side-tab="process"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 font-display text-sm font-semibold text-[var(--color-ink)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors cursor-pointer"
+          >
+            View Our Process →
+          </button>
+        </div>
+      </div>
+
+      <!-- PANE 3: OUR PROCESS (All 4 Existing Stages) -->
+      <div
+        id="side-pane-process"
+        role="tabpanel"
+        aria-labelledby="side-tab-process"
+        data-side-pane="process"
+        hidden
+        class="space-y-7"
+      >
+        <div>
+          <p class="type-eyebrow text-[var(--color-brand-primary)]">
+            {processSection?.eyebrow || 'Our Process'}
+          </p>
+          <h3 class="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.035em] text-[var(--color-ink)] leading-tight">
+            {processSection?.heading || 'How we work.'}
+          </h3>
+          <p class="mt-3 text-[0.95rem] leading-relaxed text-[var(--color-ink-muted)]">
+            {processSection?.subheading ||
+              'We learn about your business, plan the content, create the designs, and deliver the final work.'}
+          </p>
+        </div>
+
+        <ol class="space-y-4">
+          {
+            processSteps.map((step) => (
+              <li class="rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-5 border-t-2 border-t-[var(--color-brand-primary)]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--color-brand-primary)]">
+                    {step.label}
+                  </span>
+                  <span class="font-display text-xs font-bold text-[var(--color-ink-subtle)]">
+                    {step.number}
+                  </span>
+                </div>
+                <h4 class="mt-2 font-display text-lg font-extrabold tracking-[-0.02em] text-[var(--color-ink)]">
+                  {step.title}
+                </h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  {step.description}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="pt-4 border-t border-[var(--color-border)] flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            data-switch-side-tab="contact"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-[8px] bg-[var(--color-brand-primary)] px-5 py-2.5 font-display text-sm font-semibold text-white hover:bg-[var(--color-brand-hover)] transition-colors cursor-pointer"
+          >
+            <span>Get a Quote</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button
+            type="button"
+            data-switch-side-tab="terms"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] bg-white px-4 py-2.5 font-display text-sm font-semibold text-[var(--color-ink)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors cursor-pointer"
+          >
+            View Terms of Service →
+          </button>
+        </div>
+      </div>
+
+      <!-- PANE 4: WORKING WITH US & TERMS OF SERVICE (Complete Existing Terms) -->
+      <div
+        id="side-pane-terms"
+        role="tabpanel"
+        aria-labelledby="side-tab-terms"
+        data-side-pane="terms"
+        hidden
+        class="space-y-7"
+      >
+        <div>
+          <p class="type-eyebrow text-[var(--color-brand-primary)]">Working With Us</p>
+          <h3 class="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.035em] text-[var(--color-ink)] leading-tight">
+            Clear terms before we start.
+          </h3>
+          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-[var(--color-ink-muted)]">
+            Every project starts with clear scope, upfront pricing, agreed deposits, and one structured revision round per deliverable.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          {
+            TRUST_AND_CLARITY_ITEMS.map((item) => (
+              <div class="rounded-[10px] border border-[var(--color-border)] bg-white p-5">
+                <span class="font-display text-xs font-bold tracking-[0.14em] text-[var(--color-brand-primary)]">
+                  {item.number}
+                </span>
+                <h4 class="mt-1 font-display text-base font-bold text-[var(--color-ink)]">
+                  {item.title}
+                </h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  {item.description}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-5">
+          <h4 class="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-brand-navy)]">
+            Additional Payment, Advertising &amp; Production Conditions
+          </h4>
+          <ul class="mt-3.5 space-y-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+            {
+              importantNotes.map((note) => (
+                <li class="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand-primary)]"
+                  />
+                  <span>{note}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="pt-3 border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            data-switch-side-tab="contact"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-[8px] bg-[var(--color-brand-primary)] px-5 py-2.5 font-display text-sm font-semibold text-white hover:bg-[var(--color-brand-hover)] transition-colors cursor-pointer"
+          >
+            <span>Start a Project</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <a href="/services#how-we-work" class="text-sm font-semibold text-[var(--color-brand-primary)] hover:underline">
+            View on Services Page ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- PANE 5: CONTACT (Complete Contact Info + Working Enquiry Form) -->
       <div
         id="side-pane-contact"
         role="tabpanel"
@@ -242,7 +492,6 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
           </p>
         </div>
 
-        <!-- Direct Contact Channels Bar -->
         <div class="rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface-paper)] p-4 sm:p-5">
           <dl class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 text-sm">
             <div>
@@ -331,7 +580,6 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
           </p>
         </div>
 
-        <!-- Working Enquiry Form (rendered directly inside Side Panel; on /contact links straight to page form to avoid duplicate Turnstile widget) -->
         {
           isContactPage ? (
             <div class="rounded-[10px] border border-[var(--color-brand-primary)]/25 bg-[var(--color-surface-sky)]/45 p-5 text-sm text-[var(--color-ink)] space-y-3">
@@ -382,6 +630,7 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
     const panes = Array.from(document.querySelectorAll('[data-side-pane]'));
     if (!root || !backdrop || !dialog) return;
 
+    const VALID_TABS = new Set(['about', 'why', 'process', 'terms', 'contact']);
     let isOpen = false;
     let lastFocused = null;
     let closeTimer = null;
@@ -390,7 +639,7 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
     const idleTabClasses = ['text-[var(--color-ink-muted)]', 'hover:text-[var(--color-ink)]'];
 
     const selectTab = (tabName) => {
-      const target = tabName === 'contact' ? 'contact' : 'about';
+      const target = VALID_TABS.has(tabName) ? tabName : 'about';
       tabs.forEach((t) => {
         const active = t.getAttribute('data-side-tab') === target;
         t.setAttribute('aria-selected', String(active));
@@ -418,9 +667,10 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
       if (!isOpen) {
         lastFocused = document.activeElement;
       }
-      selectTab(tabName);
+      const target = VALID_TABS.has(tabName) ? tabName : 'about';
+      selectTab(target);
 
-      if (tabName === 'contact' && prefill) {
+      if (target === 'contact' && prefill) {
         const drawerForm = document.getElementById('drawer-project-enquiry-form');
         if (drawerForm) {
           drawerForm.dispatchEvent(new CustomEvent('craneboost:prefill', { detail: prefill }));
@@ -441,7 +691,7 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
       });
 
       setTimeout(() => {
-        const activeTabBtn = dialog.querySelector(`[data-side-tab="${tabName === 'contact' ? 'contact' : 'about'}"]`);
+        const activeTabBtn = dialog.querySelector(`[data-side-tab="${target}"]`);
         if (activeTabBtn) activeTabBtn.focus();
         else closeBtn?.focus();
       }, 60);
@@ -508,7 +758,6 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
       }
     });
 
-    // Global delegated click handler for About Us / Contact side-panel triggers & homepage quote links
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
@@ -519,17 +768,10 @@ const isContactPage = currentPath === '/contact' || currentPath === '/contact/';
         if (panelTarget === 'contact' && onDedicatedContact) return;
 
         e.preventDefault();
-        // Close mobile nav drawer if open
-        const mobileDrawer = document.getElementById('mobile-nav-drawer');
-        const mobileToggle = document.getElementById('mobile-menu-toggle');
-        if (mobileDrawer && !mobileDrawer.hidden && mobileToggle) {
-          mobileToggle.click();
-        }
         openPanel(panelTarget);
         return;
       }
 
-      // On the homepage, open the Contact side panel directly for /contact?... CTA links (no page reload!)
       const isHome = window.location.pathname === '/' || window.location.pathname === '';
       if (!isHome) return;
 
