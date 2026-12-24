@@ -21,6 +21,9 @@ interface RuntimeEnv {
   SANITY_WRITE_TOKEN?: string;
   WEB3FORMS_ACCESS_KEY?: string;
   RESEND_API_KEY?: string;
+  FORMSUBMIT_TARGET?: string;
+  ENABLE_FORMSUBMIT?: string;
+  PUBLIC_SITE_URL?: string;
   CONTACT_TO_EMAIL?: string;
   CONTACT_FROM_EMAIL?: string;
 }
@@ -134,6 +137,16 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const resendApiKey = runtimeEnv.RESEND_API_KEY || import.meta.env.RESEND_API_KEY || '';
   const rawToEmail = runtimeEnv.CONTACT_TO_EMAIL || import.meta.env.CONTACT_TO_EMAIL || 'craneboost@gmail.com';
   const toEmail = rawToEmail.toLowerCase() === 'info@craneboost.com' ? 'craneboost@gmail.com' : rawToEmail;
+  const formSubmitTarget =
+    runtimeEnv.FORMSUBMIT_TARGET || import.meta.env.FORMSUBMIT_TARGET || toEmail;
+  const enableFormSubmit =
+    (runtimeEnv.ENABLE_FORMSUBMIT || import.meta.env.ENABLE_FORMSUBMIT || 'true').toLowerCase() !== 'false';
+  const siteOrigin = (
+    request.headers.get('origin') ||
+    runtimeEnv.PUBLIC_SITE_URL ||
+    import.meta.env.PUBLIC_SITE_URL ||
+    'https://craneboost-studio.pages.dev'
+  ).replace(/\/$/, '');
   const fromEmail =
     runtimeEnv.CONTACT_FROM_EMAIL ||
     import.meta.env.CONTACT_FROM_EMAIL ||
@@ -332,6 +345,50 @@ export const POST: APIRoute = async ({ request, locals }) => {
       }
     } catch (err) {
       console.error('[Contact API] Resend network error:', err);
+    }
+  }
+
+  // 5. Free Zero-Signup Email Notification via FormSubmit -> craneboost@gmail.com
+  if (!emailSent && enableFormSubmit && formSubmitTarget) {
+    try {
+      const fsRes = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(formSubmitTarget)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            Origin: siteOrigin,
+            Referer: `${siteOrigin}/contact`,
+          },
+          body: JSON.stringify({
+            _subject: subject,
+            _replyto: email,
+            _template: 'table',
+            _captcha: 'false',
+            Name: name,
+            Business: businessName,
+            Email: email,
+            'WhatsApp Number': whatsapp,
+            Service: service,
+            'Selected Package': selectedPackage || 'None selected',
+            'Selected Add-Ons': selectedAddOns.length > 0 ? selectedAddOns.join(', ') : 'None',
+            'Estimated Total': estimatedTotal || budget,
+            'Estimated Budget': budget,
+            'Preferred Timeline': timeline,
+            'Reference Links': referenceLinks || 'None provided',
+            'Project Description': description,
+          }),
+        },
+      );
+      const fsData = (await fsRes.json().catch(() => ({}))) as { success?: boolean | string; message?: string };
+      if (fsRes.ok && (fsData.success === true || fsData.success === 'true')) {
+        emailSent = true;
+      } else {
+        console.error('[Contact API] FormSubmit delivery notice:', fsRes.status, fsData);
+      }
+    } catch (err) {
+      console.error('[Contact API] FormSubmit network error:', err);
     }
   }
 
